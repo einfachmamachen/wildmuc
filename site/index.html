@@ -46,11 +46,28 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 <body>
 
 <style>
+.lang{position:absolute;top:18px;right:20px;z-index:5;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;perspective:300px;opacity:.78;transition:opacity .2s}
+.lang:hover,.lang:focus-visible{opacity:1}
+.lang:focus-visible{outline:2px solid var(--terra);outline-offset:4px;border-radius:50%}
+.lang .coin{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.lang .side{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px rgba(40,30,20,.3),0 0 0 1px rgba(46,42,37,.12)}
+.lang .side svg{display:block;width:100%;height:100%}
+.lang .side.b{transform:rotateY(180deg)}
+.lang.en .coin{transform:rotateY(180deg)}
+.enonly{display:none;font-size:13px;color:var(--soft);margin:0 0 14px;text-align:center}
+html[lang="en"] .enonly{display:block}
+@media (prefers-reduced-motion:reduce){.lang .coin{transition:none}}
 .top{padding:26px 28px 34px;text-align:center}
 .logo{width:124px;height:auto;display:block;margin:0 auto 4px}
 .word{font-weight:300;font-size:26px;letter-spacing:.42em;margin:0 0 0 .42em;filter:url(#hand)}
 .lead{font-size:15px;margin:14px auto 0;max-width:30em;text-wrap:balance}
 </style>
+<button type="button" class="lang" id="lang" aria-label="Switch to English" title="English">
+  <span class="coin">
+    <span class="side a"><svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="fl-c"><circle cx="15" cy="15" r="15"></circle></clipPath><g clip-path="url(#fl-c)"><rect width="30" height="30" fill="#33456B"></rect><path d="M-5,0 L35,30 M35,0 L-5,30" stroke="#F4ECDD" stroke-width="6"></path><path d="M-5,0 L35,30 M35,0 L-5,30" stroke="#B8503E" stroke-width="2"></path><path d="M15,0 V30 M0,15 H30" stroke="#F4ECDD" stroke-width="9"></path><path d="M15,0 V30 M0,15 H30" stroke="#B8503E" stroke-width="5"></path></g></svg></span>
+    <span class="side b"><svg viewBox="0 0 30 30" aria-hidden="true"><g clip-path="url(#fl-c)"><rect width="30" height="10" fill="#2E2A25"></rect><rect y="10" width="30" height="10" fill="#B8503E"></rect><rect y="20" width="30" height="10" fill="#D99A3D"></rect></g></svg></span>
+  </span>
+</button>
 <header class="top wrap">
   <svg class="logo" viewBox="0 0 220 130" role="img" aria-label="Gezeichnetes Logo: aufgehende Sonne hinter zwei Wellen, daneben ein Surfbrett">
     <defs>
@@ -76,7 +93,7 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
     </g>
   </svg>
   <h1 class="word">WILDMUC</h1>
-  <p class="lead">Gemeinsam kleine Wunder und wilde Orte in und um München entdecken.</p>
+  <p class="lead" data-en="Discovering small wonders and wild places in and around Munich, together.">Gemeinsam kleine Wunder und wilde Orte in und um München entdecken.</p>
   <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
 </header>
 
@@ -144,142 +161,142 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 <main class="wrap" id="pieces">
 
   <section class="piece" data-src="motifs/fair.html" data-place="Theresienwiese" data-area="München" data-map="Theresienwiese München" data-photo="originals/fair.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">01</p>
       <h2>Servus</h2>
-      <p class="caps">Auf der Wiesn</p>
-      <p class="hand say">Die Wiesn ist ein bisschen wie Hollywood: ein Sehnsuchtsort für die ganze Welt. Prosit beinand!</p>
+      <p class="caps" data-cen="At the Wiesn">Auf der Wiesn</p>
+      <p class="hand say" data-en="The Wiesn is a bit like Hollywood: a place the whole world longs for. Prosit, everyone!">Die Wiesn ist ein bisschen wie Hollywood: ein Sehnsuchtsort für die ganze Welt. Prosit beinand!</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/tiny.html" data-place="Zentralländstraße" data-area="München-Thalkirchen" data-map="Zentralländstraße München" data-photo="originals/tiny.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">02</p>
       <h2>Tinydream</h2>
-      <p class="caps">An der Zentralländstraße</p>
-      <p class="hand say">Ein Haus am Meer? Dieser LKW ist es. Aufstehen direkt an der Isar: priceless.</p>
+      <p class="caps" data-cen="On Zentralländstraße">An der Zentralländstraße</p>
+      <p class="hand say" data-en="A house by the sea? This truck is it. Waking up right by the Isar: priceless.">Ein Haus am Meer? Dieser LKW ist es. Aufstehen direkt an der Isar: priceless.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/river.html" data-place="Standort geheim" data-area="" data-map="" data-photo="originals/river.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">03</p>
       <h2>Isarbreath</h2>
-      <p class="caps">Goldene Stunde am Fluss · Standort geheim</p>
-      <p class="hand say">Früh morgens an der Isar: Eisbaden, Breathwork, sonst ist noch kaum jemand da. Einmal durchatmen, bevor der Rush losgeht.</p>
+      <p class="caps" data-cen="Golden hour by the river · location secret">Goldene Stunde am Fluss · Standort geheim</p>
+      <p class="hand say" data-en="Early morning by the Isar: ice bathing, breathwork, hardly anyone around yet. One deep breath before the rush begins.">Früh morgens an der Isar: Eisbaden, Breathwork, sonst ist noch kaum jemand da. Einmal durchatmen, bevor der Rush losgeht.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/reeds.html" data-place="Rosengarten München" data-area="München" data-map="Rosengarten München" data-photo="originals/reeds.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">04</p>
       <h2>Quitehorizon</h2>
-      <p class="caps">Schilf im Rosengarten</p>
-      <p class="hand say">Das Schilf bewegt sich im Wind, die Sonne strahlt hindurch. Momente, die einen mitnehmen.</p>
+      <p class="caps" data-cen="Reeds in the Rosengarten">Schilf im Rosengarten</p>
+      <p class="hand say" data-en="The reeds sway in the wind, the sun shines through. Moments that carry you away.">Das Schilf bewegt sich im Wind, die Sonne strahlt hindurch. Momente, die einen mitnehmen.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/campfire.html" data-place="Flaucher-Insel" data-area="München" data-map="Flaucher München" data-photo="originals/campfire.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">05</p>
       <h2>Breznonfire</h2>
-      <p class="caps">Flaucher-Insel an der Isar</p>
-      <p class="hand say">Sonntags-Ritual: Feuer entfachen, Stöcke selbst schnitzen, Brezn auf warmen Steinen. Mehr braucht es nicht für eine kleine Auszeit mit Freunden und Kindern.</p>
+      <p class="caps" data-cen="Flaucher island on the Isar">Flaucher-Insel an der Isar</p>
+      <p class="hand say" data-en="Sunday ritual: light a fire, carve your own sticks, pretzels on warm stones. That is all it takes for a little time out with friends and kids.">Sonntags-Ritual: Feuer entfachen, Stöcke selbst schnitzen, Brezn auf warmen Steinen. Mehr braucht es nicht für eine kleine Auszeit mit Freunden und Kindern.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/trails.html" data-place="Isarhochufer" data-area="südlich von München" data-map="" data-photo="originals/trails.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">06</p>
       <h2>Isartrails</h2>
-      <p class="caps">Herbst am Isarhochufer</p>
-      <p class="hand say">Isartrails: Gas geben, Natur wie in Kanada, Adrenalin. Into the wild.</p>
+      <p class="caps" data-cen="Autumn on the high bank of the Isar">Herbst am Isarhochufer</p>
+      <p class="hand say" data-en="Isar trails: full speed, nature like Canada, adrenaline. Into the wild.">Isartrails: Gas geben, Natur wie in Kanada, Adrenalin. Into the wild.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/boat.html" data-place="Auf der Isar" data-area="München" data-map="" data-photo="originals/boat.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">07</p>
       <h2>Isariveride</h2>
-      <p class="caps">Von Wolfratshausen nach München</p>
-      <p class="hand say">Nach München führen viele Wege. Der spektakulärste: im Schlauchboot von Wolfratshausen die Isar hinunter.</p>
+      <p class="caps" data-cen="From Wolfratshausen to Munich">Von Wolfratshausen nach München</p>
+      <p class="hand say" data-en="Many roads lead to Munich. The most spectacular: down the Isar in a rubber dinghy from Wolfratshausen.">Nach München führen viele Wege. Der spektakulärste: im Schlauchboot von Wolfratshausen die Isar hinunter.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/wave.html" data-place="O₂ Surftown MUC" data-area="bei München" data-map="O2 Surftown MUC" data-photo="originals/wave.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">08</p>
       <h2>Mingawave</h2>
-      <p class="caps">Die Welle bei München</p>
-      <p class="hand say">München liegt nicht am Meer. Gesurft wird trotzdem, und zwar an mehr Orten, als man denkt.</p>
+      <p class="caps" data-cen="The wave near Munich">Die Welle bei München</p>
+      <p class="hand say" data-en="Munich is not by the sea. People surf here anyway, and in more places than you would think.">München liegt nicht am Meer. Gesurft wird trotzdem, und zwar an mehr Orten, als man denkt.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/volksbad.html" data-place="Müllersches Volksbad" data-area="Rosenheimer Straße, München-Au" data-map="Müllersches Volksbad München" data-photo="originals/volksbad.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">09</p>
       <h2>Müller’sches</h2>
-      <p class="caps">Müllersches Volksbad</p>
-      <p class="hand say">Tradition. Orte, die damals wie heute besonders sind. Lass dich darauf ein.</p>
+      <p class="caps" data-cen="Müllersches Volksbad">Müllersches Volksbad</p>
+      <p class="hand say" data-en="Tradition. Places that are as special today as they were back then. Take the plunge.">Tradition. Orte, die damals wie heute besonders sind. Lass dich darauf ein.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/dom.html" data-place="Frauenkirche" data-area="Altstadt, München" data-map="Frauenkirche München" data-photo="originals/dom.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">10</p>
       <h2>Zwiebelminga</h2>
-      <p class="caps">Vor der Frauenkirche</p>
-      <p class="hand say">Die echten Türme? Nicht ganz. Das hier ist eine Attrappe, das Wahrzeichen auf dem Dach eines Glühweinstands. Findest du ihn auch?</p>
+      <p class="caps" data-cen="In front of the Frauenkirche">Vor der Frauenkirche</p>
+      <p class="hand say" data-en="The real towers? Not quite. This is a replica, the landmark on the roof of a mulled-wine stall. Can you find it too?">Die echten Türme? Nicht ganz. Das hier ist eine Attrappe, das Wahrzeichen auf dem Dach eines Glühweinstands. Findest du ihn auch?</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/hearts.html" data-place="München zur Wiesn" data-area="" data-map="" data-photo="originals/hearts.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">11</p>
       <h2>Mingaherzl</h2>
-      <p class="caps">Lebkuchenherzen</p>
-      <p class="hand say">Zur Wiesn wird München zur Stadt der Liebe. Du auch?</p>
+      <p class="caps" data-cen="Gingerbread hearts">Lebkuchenherzen</p>
+      <p class="hand say" data-en="During the Wiesn, Munich turns into the city of love. You too?">Zur Wiesn wird München zur Stadt der Liebe. Du auch?</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/dusk.html" data-place="Über den Dächern" data-area="zur blauen Stunde" data-map="" data-photo="originals/dusk.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">12</p>
       <h2>St. Korbinian</h2>
-      <p class="caps">Blaue Stunde über den Dächern</p>
-      <p class="hand say">Der Legende nach riss ein Bär das Lasttier des heiligen Korbinian. Der blieb gelassen und ließ den Bären sein Gepäck bis nach Rom tragen. Seitdem gehören die beiden zusammen.</p>
+      <p class="caps" data-cen="Blue hour above the rooftops">Blaue Stunde über den Dächern</p>
+      <p class="hand say" data-en="Legend has it that a bear killed Saint Corbinian’s pack animal. He stayed calm and made the bear carry his luggage all the way to Rome. The two have belonged together ever since.">Der Legende nach riss ein Bär das Lasttier des heiligen Korbinian. Der blieb gelassen und ließ den Bären sein Gepäck bis nach Rom tragen. Seitdem gehören die beiden zusammen.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/onward.html" data-place="Olympiaberg" data-area="Olympiapark, München" data-map="Olympiaberg München" data-photo="originals/onward.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">13</p>
       <h2>From Sunrise to Sunset</h2>
-      <p class="caps">Olympiaberg, dreimal am Tag</p>
-      <p class="hand say">Der Stadtberg. Von hier siehst du die Alpen, und sie locken. Eine stetige Verführung, einfach loszufahren. Hinter den Bergen heißt München übrigens Monaco.</p>
+      <p class="caps" data-cen="Olympiaberg, three times a day">Olympiaberg, dreimal am Tag</p>
+      <p class="hand say" data-en="The city’s own mountain. From here you can see the Alps, and they are calling. A constant temptation to just drive off. Beyond the mountains, by the way, Munich is called Monaco.">Der Stadtberg. Von hier siehst du die Alpen, und sie locken. Eine stetige Verführung, einfach loszufahren. Hinter den Bergen heißt München übrigens Monaco.</p>
     </div>
   </section>
 
   <section class="piece" data-src="motifs/tower.html" data-place="Olympiaturm" data-area="Olympiapark, München" data-map="Olympiaturm München" data-photo="originals/tower.jpg">
-    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec" data-en="Fine art print · 30 × 40 cm · unframed">Fine-Art-Druck · 30 × 40 cm · ohne Rahmen</p></div></div>
     <div class="note">
       <p class="hand no">14</p>
       <h2>Mingarainbow</h2>
-      <p class="caps">Olympiaturm bei Nacht</p>
-      <p class="hand say">Einmal im Jahr, beim Feuerwerk, leuchtet der Turm in Regenbogenfarben. München ist bunt.</p>
+      <p class="caps" data-cen="Olympic Tower at night">Olympiaturm bei Nacht</p>
+      <p class="hand say" data-en="Once a year, during the fireworks, the tower glows in rainbow colours. Munich is colourful.">Einmal im Jahr, beim Feuerwerk, leuchtet der Turm in Regenbogenfarben. München ist bunt.</p>
     </div>
   </section>
 
@@ -343,23 +360,23 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .maplink:hover,.maplink:focus-visible{color:var(--terra)}
 </style>
 <section class="order" id="bestellen">
-  <p class="caps">Mitnehmen</p>
-  <h2>Bestell deine Munich-Postkarten-Kollektion</h2>
-  <p>Vierzehn Motive. Acht Karten nach Wahl als Set, oder jedes Motiv einzeln, als Karte oder als Poster.</p>
-  <p class="quality"><strong>Fine-Art-Druck.</strong> Jedes Poster entsteht als Giclée-Druck mit zwölf Farben auf mattem Künstlerpapier. Es wird einzeln für dich gedruckt, in der Regel in Deutschland.</p>
+  <p class="caps" data-en="Take one home">Mitnehmen</p>
+  <h2 data-en="Order your Munich postcard collection">Bestell deine Munich-Postkarten-Kollektion</h2>
+  <p data-en="Fourteen motifs. Eight cards of your choice as a set, or any motif on its own, as a card or a poster.">Vierzehn Motive. Acht Karten nach Wahl als Set, oder jedes Motiv einzeln, als Karte oder als Poster.</p>
+  <p class="quality" data-en="&lt;strong&gt;Fine art print.&lt;/strong&gt; Every poster is a twelve-colour giclée print on matte artist paper. It is printed individually for you, usually in Germany."><strong>Fine-Art-Druck.</strong> Jedes Poster entsteht als Giclée-Druck mit zwölf Farben auf mattem Künstlerpapier. Es wird einzeln für dich gedruckt, in der Regel in Deutschland.</p>
   <dl class="prices">
-    <div><dt>Postkarte einzeln</dt><dd>3,50 €</dd></div>
-    <div><dt>Postkarten-Set, acht Motive nach Wahl</dt><dd>24 €</dd></div>
-    <div><dt>Poster 30 × 40 cm, ohne Rahmen, Versand inklusive</dt><dd>39 €</dd></div>
+    <div><dt data-en="Single postcard">Postkarte einzeln</dt><dd data-en="€3.50">3,50 €</dd></div>
+    <div><dt data-en="Postcard set, eight motifs of your choice">Postkarten-Set, acht Motive nach Wahl</dt><dd data-en="€24">24 €</dd></div>
+    <div><dt data-en="Poster 30 × 40 cm, unframed, shipping included">Poster 30 × 40 cm, ohne Rahmen, Versand inklusive</dt><dd data-en="€39">39 €</dd></div>
   </dl>
-  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Startangebot bis 31.03.2027: Poster mit kostenlosem Versand. Nur Postkarten: 1,80 € Versand pro Bestellung.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
-  <div class="btns"><button type="button" class="btn" id="orderset">Postkarten-Set bestellen</button></div>
-  <h3 class="sub">So bestellst du</h3>
+  <p class="fine" data-en="Final prices. No VAT is charged (§ 19 UStG, German small-business rule).&lt;br&gt;Launch offer until 31 March 2027: posters ship free. Postcards only: €1.80 shipping per order.&lt;br&gt;Shipping within Germany, or free pickup in Munich-Untersendling.&lt;br&gt;Printed only once you order, shipped after payment has arrived.">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Startangebot bis 31.03.2027: Poster mit kostenlosem Versand. Nur Postkarten: 1,80 € Versand pro Bestellung.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
+  <div class="btns"><button type="button" class="btn" id="orderset" data-en="Order postcard set">Postkarten-Set bestellen</button></div>
+  <h3 class="sub" data-en="How to order">So bestellst du</h3>
   <ol class="steps">
-    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen bis 31.03.2027 versandkostenfrei.</li>
-    <li>Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
-    <li>Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
-    <li>Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
+    <li data-en="Click “order” on your motif: the template is already filled in. Send it to &lt;a class=&quot;maplink&quot; href=&quot;mailto:servus@wildmuc.de&quot;&gt;servus@wildmuc.de&lt;/a&gt; and add quantity, further motifs and your delivery address or pickup. Posters ship free until 31 March 2027.">Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen bis 31.03.2027 versandkostenfrei.</li>
+    <li data-en="I confirm your order with the total price and payment details. The purchase is only concluded with this confirmation.">Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
+    <li data-en="You pay by bank transfer. The bank details are in my confirmation.">Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
+    <li data-en="Once payment has arrived, your order goes to print and reaches you in 5 to 8 working days. Or you pick it up in Munich-Untersendling.">Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
   </ol>
 </section>
 
@@ -381,8 +398,9 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .footlinks a:hover,.footlinks a:focus-visible{color:var(--terra)}
 </style>
 <section class="legal" aria-label="Bedingungen und rechtliche Angaben">
+  <p class="enonly" lang="en">The legal texts below are in German. The German version is the binding one.</p>
   <details id="bedingungen">
-    <summary>Bedingungen</summary>
+    <summary data-en="Terms (in German)">Bedingungen</summary>
     <div class="body">
       <ul>
         <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Als Startangebot verschicke ich Poster bis einschließlich 31.03.2027 kostenlos. Maßgeblich ist der Tag deiner Bestellung. Ist ein Poster dabei, ist der Versand für die ganze Bestellung kostenlos. Bestellst du nur Postkarten, kommen einmal 1,80 € Versand pro Bestellung dazu. Bei Abholung entfällt der Versand.</li>
@@ -400,7 +418,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     </div>
   </details>
   <details id="widerruf">
-    <summary>Widerruf</summary>
+    <summary data-en="Right of withdrawal (in German)">Widerruf</summary>
     <div class="body">
       <p>Wenn du als Verbraucherin oder Verbraucher bestellst, kannst du den Kauf innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt an dem Tag, an dem du die Ware erhalten hast. Das gilt auch für Poster, die erst auf deine Bestellung gedruckt werden.</p>
       <p>Dafür genügt eine eindeutige Nachricht an Rasmus Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a>, zum Beispiel per E-Mail oder Brief. Du kannst dafür das Muster unten verwenden, musst es aber nicht. Schick die Ware dann innerhalb von 14 Tagen zurück. <strong>Die Kosten der Rücksendung trägst du selbst.</strong></p>
@@ -412,7 +430,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     </div>
   </details>
   <details id="datenschutz">
-    <summary>Datenschutz</summary>
+    <summary data-en="Privacy (in German)">Datenschutz</summary>
     <div class="body">
       <p><strong>Verantwortlich:</strong> Rasmus Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a></p>
       <p><strong>Bestellung:</strong> Wenn du per E-Mail bestellst, verarbeite ich deinen Namen, deine E-Mail-Adresse, deine Lieferadresse und den Inhalt deiner Bestellung. Ich nutze diese Daten nur, um die Bestellung abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO).</p>
@@ -424,7 +442,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     </div>
   </details>
   <details id="impressum">
-    <summary>Impressum</summary>
+    <summary data-en="Legal notice (in German)">Impressum</summary>
     <div class="body">
       <p>Angaben gemäß § 5 DDG</p>
       <p>Rasmus Breyer<br>c/o Impact Hub Munich<br>Gotzinger Straße 8<br>81371 München<br>Deutschland</p>
@@ -442,8 +460,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 </style>
 <footer class="foot">
   <svg class="wave" viewBox="0 0 120 12" aria-hidden="true" style="margin:0 auto 22px"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-  <p class="wish"><span class="hand">Du wünschst dir ein spezielles Motiv?</span><br>Schreib mir: <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a></p>
-  <p class="footlinks"><a href="#bedingungen">Bedingungen</a><a href="#widerruf">Widerruf</a><a href="#datenschutz">Datenschutz</a><a href="#impressum">Impressum</a></p>
+  <p class="wish"><span class="hand" data-en="Wishing for a special motif?">Du wünschst dir ein spezielles Motiv?</span><br><span data-en="Write to me:">Schreib mir:</span> <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a></p>
+  <p class="footlinks"><a href="#bedingungen" data-en="Terms">Bedingungen</a><a href="#widerruf" data-en="Withdrawal">Widerruf</a><a href="#datenschutz" data-en="Privacy">Datenschutz</a><a href="#impressum" data-en="Legal notice">Impressum</a></p>
 </footer>
 
 <style>
@@ -488,15 +506,15 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   <div class="in">
     <button type="button" class="xbtn" id="tplx" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
     <div class="hd"><svg class="mk" viewBox="0 0 60 40" role="img" aria-label="WILDMUC"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><h3>WILDMUC</h3></div>
-    <p class="trust"><span class="hand" id="tplh">Bestell old-school</span>Klick auf „E-Mail öffnen“, trag deine Adresse ein und schick die Mail ab. Dann melde ich mich persönlich bei dir, mit Bestätigung und Zahlungsdaten.</p>
-    <p class="to">An: <span id="tplto">servus@wildmuc.de</span><button type="button" class="cp" id="tplcpmail" aria-label="E-Mail-Adresse kopieren" title="E-Mail-Adresse kopieren"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M10.5 3.2 V2.7 a1.2 1.2 0 0 0 -1.2 -1.2 H3.7 A1.2 1.2 0 0 0 2.5 2.7 v5.6 a1.2 1.2 0 0 0 1.2 1.2 h0.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></button><span class="ok" id="tplcpok" aria-live="polite"></span><br>Betreff: <span id="tplsub"></span></p>
+    <p class="trust" data-en="&lt;span class=&quot;hand&quot; id=&quot;tplh&quot;&gt;Order old-school&lt;/span&gt;Click “Open email”, add your address and send the mail. I will get back to you personally with a confirmation and payment details."><span class="hand" id="tplh">Bestell old-school</span>Klick auf „E-Mail öffnen“, trag deine Adresse ein und schick die Mail ab. Dann melde ich mich persönlich bei dir, mit Bestätigung und Zahlungsdaten.</p>
+    <p class="to"><span data-en="To:">An:</span> <span id="tplto">servus@wildmuc.de</span><button type="button" class="cp" id="tplcpmail" aria-label="E-Mail-Adresse kopieren" title="E-Mail-Adresse kopieren"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M10.5 3.2 V2.7 a1.2 1.2 0 0 0 -1.2 -1.2 H3.7 A1.2 1.2 0 0 0 2.5 2.7 v5.6 a1.2 1.2 0 0 0 1.2 1.2 h0.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></button><span class="ok" id="tplcpok" aria-live="polite"></span><br><span data-en="Subject:">Betreff:</span> <span id="tplsub"></span></p>
     <pre id="tplbody"></pre>
     <div class="acts">
-      <a class="btn" id="tplmail" href="#">E-Mail öffnen</a>
+      <a class="btn" id="tplmail" href="#" data-en="Open email">E-Mail öffnen</a>
       <button type="button" class="lnk" id="tplcopy">Text kopieren</button>
-      <button type="button" class="cls" id="tplclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Schließen</span></button>
+      <button type="button" class="cls" id="tplclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span data-en="Close">Schließen</span></button>
     </div>
-    <p class="terms">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>. Poster druckt und verschickt der Druckdienstleister Gelato; dafür gebe ich deine Lieferadresse an ihn weiter.</p>
+    <p class="terms" data-en="Your order is subject to the &lt;a href=&quot;#bedingungen&quot;&gt;terms&lt;/a&gt;, the &lt;a href=&quot;#widerruf&quot;&gt;right of withdrawal&lt;/a&gt; and the &lt;a href=&quot;#datenschutz&quot;&gt;privacy&lt;/a&gt; notes (in German). Posters are printed and shipped by the print provider Gelato; I pass your delivery address on to them for this.">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>. Poster druckt und verschickt der Druckdienstleister Gelato; dafür gebe ich deine Lieferadresse an ihn weiter.</p>
   </div>
 </dialog>
 
@@ -562,8 +580,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 <aside class="real" id="real" aria-label="Hinweis zum Datenschutz">
   <div class="st" aria-hidden="true"><svg viewBox="0 0 44 44"><g stroke-linecap="round" stroke-linejoin="round"><path d="M23,5 C14,4 5,12 5,22 C5,32 13,40 23,39 C32,38 39,31 39,22 C35,23 31,20 32,16 C28,16 24,12 25,6 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><g fill="#7A4A2A"><circle cx="15" cy="16" r="2.2"></circle><circle cx="22" cy="24" r="2.4"></circle><circle cx="13" cy="27" r="1.8"></circle><circle cx="28" cy="31" r="2"></circle><circle cx="20" cy="33" r="1.4"></circle></g><path d="M6,38 L40,6" fill="none" stroke="#2E2A25" stroke-width="2.2"></path></g></svg></div>
   <h2>Servus</h2>
-  <p>Bei Wildmuc gibt es keine Cookies, kein Tracking, keine Analytics. Hier schaut dir niemand über die Schulter. Versprochen.</p>
-  <button type="button" id="realok">Einverstanden – d’accord</button>
+  <p data-en="At Wildmuc there are no cookies, no tracking, no analytics. Nobody is looking over your shoulder. Promise.">Bei Wildmuc gibt es keine Cookies, kein Tracking, keine Analytics. Hier schaut dir niemand über die Schulter. Versprochen.</p>
+  <button type="button" id="realok" data-en="Alright – d’accord">Einverstanden – d’accord</button>
 </aside>
 
 <script>
@@ -576,20 +594,32 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     setTimeout(bye,16000);
   })();
   // Bestell-Ziele: hier die Shop-Adressen eintragen. Leer = Knopf ist noch nicht aktiv.
+  // Sprache: Deutsch oder Englisch. Gespeichert wird nichts; die Wahl steht höchstens als ?lang=en in der Adresse.
+  var LANG='de',langHooks=[];
+  function T(de,en){return LANG==='en'?en:de;}
   var SHOP={set:'',posters:'',card:{},poster:{}};
-  var PRICE={card:'3,50 €',poster:'39 €'};
+  var PRICE={de:{card:'3,50 €',poster:'39 €'},en:{card:'€3.50',poster:'€39'}};
   // Bestelladresse: hier eintragen, dann füllt sich die Vorlage und der Mail-Link von selbst.
   var ORDER_MAIL='servus@wildmuc.de';
-  var FORMAT={
+  var FORMATS={de:{
     card:{name:'Postkarte',line:'Postkarte',price:'3,50 € pro Stück',ship:'zuzüglich Versand 1,80 €'},
     poster:{name:'Poster',line:'Poster 30 × 40 cm, ohne Rahmen',price:'39 € pro Stück',ship:'Versand kostenlos'},
     set:{name:'Postkarten-Set',line:'Postkarten-Set, acht Motive nach Wahl',price:'24 € pro Set',ship:'zuzüglich Versand 1,80 €'}
-  };
+  },en:{
+    card:{name:'postcard',line:'Postcard',price:'€3.50 each',ship:'plus €1.80 shipping'},
+    poster:{name:'poster',line:'Poster 30 × 40 cm, unframed',price:'€39 each',ship:'free shipping'},
+    set:{name:'postcard set',line:'Postcard set, eight motifs of your choice',price:'€24 per set',ship:'plus €1.80 shipping'}
+  }};
   var dlg=document.getElementById('tpl');
   function openTemplate(title,kind){
-    var f=FORMAT[kind];
-    var subject='Bestellung WILDMUC: '+(kind==='set'?'Postkarten-Set':title+' ('+f.name+')');
-    var body='Hallo,\n\nich möchte bestellen:\n\n'+
+    var f=FORMATS[LANG][kind];
+    var subject=T('Bestellung WILDMUC: ','WILDMUC order: ')+(kind==='set'?T('Postkarten-Set','postcard set'):title+' ('+f.name+')');
+    var body=LANG==='en'?('Hello,\n\nI would like to order:\n\n'+
+      (kind==='set'?'My eight motifs: \n':'Motif: '+title+'\n')+
+      'Format: '+f.line+'\nQuantity: 1\nPrice: '+f.price+', '+f.ship+'\n'+
+      'Further motifs in the same order: \n\n'+
+      'Shipping (within Germany) or pickup in Munich-Untersendling: \n\n'+
+      'Delivery address (for shipping):\nName: \nStreet and house number: \nPostcode and city: \n\nI have read the terms and the notes on the right of withdrawal on https://wildmuc.de.\n\nBest regards\n'):'Hallo,\n\nich möchte bestellen:\n\n'+
       (kind==='set'?'Meine acht Motive: \n':'Motiv: '+title+'\n')+
       'Format: '+f.line+'\nStückzahl: 1\nPreis: '+f.price+', '+f.ship+'\n'+
       'Weitere Motive in derselben Bestellung: \n\n'+
@@ -600,21 +630,21 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var to=document.getElementById('tplto');
     to.textContent=ORDER_MAIL;
     document.getElementById('tplmail').href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    document.getElementById('tplcopy').textContent='Text kopieren';
+    document.getElementById('tplcopy').textContent=T('Text kopieren','Copy text');
     if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
   }
   document.getElementById('tplclose').addEventListener('click',function(){dlg.close();});
   document.getElementById('tplx').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(ev){if(ev.target===dlg){dlg.close();}});
   document.getElementById('tplcopy').addEventListener('click',function(){
-    var btn=this,txt='Betreff: '+document.getElementById('tplsub').textContent+'\n\n'+document.getElementById('tplbody').textContent;
-    function done(ok){btn.textContent=ok?'Kopiert':'Bitte Text markieren und kopieren';}
+    var btn=this,txt=T('Betreff: ','Subject: ')+document.getElementById('tplsub').textContent+'\n\n'+document.getElementById('tplbody').textContent;
+    function done(ok){btn.textContent=ok?T('Kopiert','Copied'):T('Bitte Text markieren und kopieren','Please select and copy the text');}
     try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}
   });
   document.getElementById('tplcpmail').addEventListener('click',function(){
     var ok=document.getElementById('tplcpok');
     function done(t){ok.textContent=t;setTimeout(function(){ok.textContent='';},2200);}
-    try{navigator.clipboard.writeText(ORDER_MAIL).then(function(){done('kopiert');},function(){done('bitte markieren');});}catch(e){done('bitte markieren');}
+    try{navigator.clipboard.writeText(ORDER_MAIL).then(function(){done(T('kopiert','copied'));},function(){done(T('bitte markieren','please select'));});}catch(e){done(T('bitte markieren','please select'));}
   });
   document.getElementById('orderset').addEventListener('click',function(){openTemplate('','set');});
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
@@ -660,9 +690,9 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var note=sec.querySelector('.note'),stage=sec.querySelector('.stage'),poster=sec.querySelector('.poster');
     var pick=document.createElement('div');
     pick.className='pick';pick.setAttribute('role','group');pick.setAttribute('aria-label','Format wählen');
-    pick.innerHTML='<button type="button" class="opt on" data-v="card" aria-pressed="true">Postkarte</button><button type="button" class="opt" data-v="poster" aria-pressed="false">Poster</button>';
+    pick.innerHTML='<button type="button" class="opt on" data-v="card" aria-pressed="true"></button><button type="button" class="opt" data-v="poster" aria-pressed="false">Poster</button>';
     var price=document.createElement('span');price.className='price';
-    var free=document.createElement('span');free.className='free';free.textContent='Kostenloser Versand';free.hidden=true;
+    var free=document.createElement('span');free.className='free';free.hidden=true;
     var buy=document.createElement('a');
     buy.className='buy';buy.setAttribute('data-order','item');
     var wallEl=sec.querySelector('.wall');
@@ -678,8 +708,9 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     function choose(v){
       Array.prototype.forEach.call(pick.children,function(b){var on=b.getAttribute('data-v')===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
       stage.classList.toggle('as-poster',v==='poster');
-      buy.textContent=(v==='poster'?'Poster':'Postkarte')+' bestellen';
-      price.textContent=PRICE[v];
+      pick.firstChild.textContent=T('Postkarte','Postcard');free.textContent=T('Kostenloser Versand','Free shipping');
+      buy.textContent=v==='poster'?T('Poster bestellen','Order poster'):T('Postkarte bestellen','Order postcard');
+      price.textContent=PRICE[LANG][v];
       free.hidden=(v!=='poster');
       var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
       current=v;
@@ -704,15 +735,20 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var q=sec.getAttribute('data-map');
     var place=sec.getAttribute('data-place');
     var where=place;
+    var sub=note.querySelector('.caps'),capDe=sub.textContent,capEn=sub.getAttribute('data-cen')||capDe,map=null;
     if(q){
       // Der Maps-Link gehört zur Webseite, nicht auf die gedruckte Karte: die Ortszeile unter dem Titel führt zu Google Maps.
-      var sub=note.querySelector('.caps');
-      var map=document.createElement('a');
-      map.className='maplink';map.textContent=sub.textContent+' ↗';
+      map=document.createElement('a');
+      map.className='maplink';
       map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);map.target='_blank';map.rel='noopener noreferrer';
-      map.title='Ort auf Google Maps öffnen';
       sub.textContent='';sub.appendChild(map);
     }
+    langHooks.push(function(){
+      if(map){map.textContent=T(capDe,capEn)+' ↗';map.title=T('Ort auf Google Maps öffnen','Open the place on Google Maps');}else{sub.textContent=T(capDe,capEn);}
+      choose(current);
+      print.setAttribute('aria-label',title+T(': Karte umdrehen und Ort zeigen',': turn the card and show the place'));
+      tb.title=T('Karte umdrehen','Turn the card');tb.setAttribute('aria-label',title+': '+tb.title);
+    });
     var rear='<div class="pc"><div class="l"><p class="brand">wildmuc.de</p><div><svg class="wv" viewBox="0 0 120 12" aria-hidden="true"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="#C4623A" stroke-width="2.5" stroke-linecap="round"></path></svg><p class="name">'+title+'</p><p class="where">'+where+'</p></div></div>'+
       '<div class="r"><div class="stamp"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg><span>2027</span></div><div class="addr">'+
       '<p class="ln"></p><p class="ln"></p><p class="ln"></p><p class="ln"></p>'+
@@ -774,6 +810,28 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     if(t.tagName==='DETAILS'){t.open=true;}
     t.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  // Sprachwechsel über die kleine Flagge oben rechts
+  var langBtn=document.getElementById('lang');
+  function setLang(l){
+    LANG=l;document.documentElement.lang=l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'),function(el){
+      if(el._de===undefined){el._de=el.innerHTML;}
+      el.innerHTML=l==='en'?el.getAttribute('data-en'):el._de;
+    });
+    langHooks.forEach(function(h){h();});
+    langBtn.classList.toggle('en',l==='en');
+    langBtn.title=l==='en'?'Deutsch':'English';
+    langBtn.setAttribute('aria-label',l==='en'?'Auf Deutsch wechseln':'Switch to English');
+  }
+  langBtn.addEventListener('click',function(){
+    var l=LANG==='en'?'de':'en';setLang(l);
+    try{history.replaceState(null,'',location.pathname+(l==='en'?'?lang=en':'')+location.hash);}catch(e){}
+  });
+  (function(){
+    var m=/[?&]lang=(en|de)\b/.exec(location.search);
+    var l=m?m[1]:(/^de\b/i.test(navigator.language||'de')?'de':'en');
+    setLang(l);
+  })();
   if(!ro){window.addEventListener('resize',function(){
     Array.prototype.forEach.call(document.querySelectorAll('.print,.thumb'),fitPrint);
     Array.prototype.forEach.call(document.querySelectorAll('.back'),fitBack);
