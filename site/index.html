@@ -46,7 +46,7 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 <body>
 
 <style>
-.top{padding:26px 0 34px;text-align:center}
+.top{padding:26px 28px 34px;text-align:center}
 .logo{width:124px;height:auto;display:block;margin:0 auto 4px}
 .word{font-weight:700;font-size:22px;letter-spacing:.42em;margin:0 0 0 .42em}
 .lead{font-size:15px;margin:14px auto 0;max-width:30em;text-wrap:balance}
@@ -256,9 +256,9 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .opt.on{background:var(--ink);color:var(--sand)}
 .opt:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .back,.print,.wall{transition:opacity .45s}
-.wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E;--spec:#4F4A44;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
+.wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
 body[data-wall="weiss"] .wall{--w1:#FBFAF8;--w2:#F4F2EE;--f1:#E2DDD4;--f2:#DAD4CA}
-body[data-wall="beige"] .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558}
+body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E;--spec:#4F4A44}
 .walls{position:absolute;right:14px;top:14px;display:flex;gap:9px;z-index:2}
 .walls button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(46,42,37,.35);padding:0;cursor:pointer;box-shadow:0 1px 2px rgba(40,30,20,.2)}
 .walls button[aria-pressed="true"]{outline:2px solid var(--terra);outline-offset:2px}
@@ -379,7 +379,7 @@ body[data-wall="beige"] .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CAB
 </footer>
 
 <style>
-.tpl{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(540px,calc(100vw - 28px));max-height:calc(100vh - 28px);box-shadow:0 30px 80px -24px rgba(40,30,20,.55);outline:none}
+.tpl{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(620px,calc(100vw - 20px));max-height:calc(100vh - 20px);box-shadow:0 30px 80px -24px rgba(40,30,20,.55);outline:none}
 .tpl:focus,.tpl:focus-visible{outline:none}
 .tpl::backdrop{background:rgba(46,42,37,.38)}
 .tpl .in{position:relative;padding:44px 44px 36px}
@@ -436,6 +436,41 @@ body[data-wall="beige"] .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CAB
 .real button{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--terra);padding:0 0 3px;cursor:pointer}
 .real button:hover{color:var(--terra)}
 .real button:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+</style>
+<style>
+/* Handy-Ansicht */
+@media (max-width:560px){
+  .top{padding:22px 20px 28px}
+  .wrap{padding:0 20px}
+  .strip{gap:10px}
+  .piece,.piece:nth-child(even){padding:26px 0;gap:22px}
+  .no{font-size:26px}
+  .note h2{font-size:19px}
+  .say{font-size:20px}
+  .choose{margin-top:24px;gap:14px 16px}
+  .opt{padding:13px 16px 11px}
+  .buy{padding-top:6px;padding-bottom:13px}
+  .spec{font-size:10px;letter-spacing:.14em;bottom:6%}
+  .walls{right:12px;top:12px;gap:12px}
+  .walls button{width:30px;height:30px}
+  .order{padding:44px 20px 20px}
+  .order h2{font-size:30px}
+  .btn{padding:15px 20px 12px}
+  .legal{padding:22px 20px 0}
+  .legal summary{padding:17px 0 14px}
+  .footlinks{gap:12px 20px}
+  .tpl{width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+  .tpl .in{padding:30px 26px 26px}
+  .tpl .in::before{inset:8px}
+  .tpl .mk{top:22px;right:24px;width:40px}
+  .tpl h3{padding-right:52px;letter-spacing:.24em}
+  .tpl .trust .hand{font-size:23px}
+  .tpl pre{padding:14px 16px;max-height:30vh}
+  .tpl .acts{gap:14px 22px;margin-top:20px}
+  .tpl .lnk{padding:8px 0 5px}
+  .real{left:12px;bottom:12px;width:calc(100vw - 24px);max-width:340px;padding:16px 16px 14px}
+  .real button{padding:8px 0 5px}
+}
 </style>
 <aside class="real" id="real" aria-label="Hinweis zum Datenschutz">
   <div class="st" aria-hidden="true"><svg viewBox="0 0 60 40"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg></div>
@@ -546,7 +581,7 @@ body[data-wall="beige"] .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CAB
     var walls=document.createElement('div');walls.className='walls';walls.setAttribute('role','group');walls.setAttribute('aria-label','Wandfarbe wählen');
     [['weiss','Weiß','#FBFAF8'],['beige','Beige','#E6E1D8'],['grau','Grau','#C4C4C0']].forEach(function(w){
       var bt=document.createElement('button');bt.type='button';bt.setAttribute('data-wall',w[0]);bt.title='Wandfarbe '+w[1];bt.setAttribute('aria-label','Wandfarbe '+w[1]);bt.style.background=w[2];
-      bt.setAttribute('aria-pressed',w[0]==='grau'?'true':'false');
+      bt.setAttribute('aria-pressed',w[0]==='beige'?'true':'false');
       walls.appendChild(bt);
     });
     wallEl.appendChild(walls);
