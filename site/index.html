@@ -259,15 +259,15 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
 body[data-wall="weiss"] .wall{--w1:#FBFAF8;--w2:#F4F2EE;--f1:#E2DDD4;--f2:#DAD4CA}
 body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E;--spec:#4F4A44}
-.walls{position:absolute;right:14px;top:14px;display:flex;gap:9px;z-index:2}
-.walls button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(46,42,37,.35);padding:0;cursor:pointer;box-shadow:0 1px 2px rgba(40,30,20,.2)}
+.walls{position:absolute;right:14px;bottom:14px;height:46px;padding:0 13px;display:flex;align-items:center;gap:10px;z-index:2;background:#FBF7EE;border-radius:23px;box-shadow:0 1px 2px rgba(40,30,20,.25),0 10px 20px -8px rgba(40,30,20,.5)}
+.walls button{width:22px;height:22px;border-radius:50%;border:1px solid rgba(46,42,37,.35);padding:0;cursor:pointer}
 .walls button[aria-pressed="true"]{outline:2px solid var(--terra);outline-offset:2px}
 .walls button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wall::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
 .frame{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);padding:2.2%;background:#2B2724;box-shadow:0 2px 3px rgba(40,30,20,.3),0 26px 40px -18px rgba(40,30,20,.55)}
 .poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .poster>div{position:absolute;left:0;top:0;transform-origin:0 0}
-.spec{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--spec)}
+.spec{position:absolute;left:14px;right:136px;bottom:14px;height:46px;display:flex;align-items:center;margin:0;text-align:left;line-height:1.5;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--spec)}
 .turn{position:absolute;right:14px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#FBF7EE;color:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(40,30,20,.25),0 10px 20px -8px rgba(40,30,20,.5);transition:opacity .45s,transform .3s;animation:nudge 7s ease-in-out 2s infinite}
 .turn svg{width:24px;height:24px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
 .turn:hover svg,.turn.on svg{transform:rotate(180deg)}
@@ -463,9 +463,9 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   .choose{margin-top:24px;gap:14px 16px}
   .opt{padding:13px 16px 11px}
   .buy{padding-top:6px;padding-bottom:13px}
-  .spec{font-size:10px;letter-spacing:.14em;bottom:6%}
-  .walls{right:12px;top:12px;gap:12px}
-  .walls button{width:30px;height:30px}
+  .spec{font-size:10px;letter-spacing:.14em;left:12px;right:140px;bottom:10px}
+  .walls{right:10px;bottom:10px;gap:12px;padding:0 12px}
+  .walls button{width:26px;height:26px}
   .turn{right:10px;bottom:10px}
   .order{padding:44px 20px 20px}
   .order h2{font-size:30px}
