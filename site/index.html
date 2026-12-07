@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WILDMUC – ein Stück anderes München</title>
 <meta name="description" content="WILDMUC: Postkarten und Poster im Linolschnitt-Look. Kleine Wunder und wilde Orte in und um München.">
+<!-- Der Browser darf nur Inhalte von dieser Seite selbst laden: keine fremden Skripte, Bilder, Schriften oder Verbindungen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://wildmuc.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -329,7 +332,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
       <p><strong>Bestellung:</strong> Wenn du per E-Mail bestellst, verarbeite ich deinen Namen, deine E-Mail-Adresse, deine Lieferadresse und den Inhalt deiner Bestellung. Ich nutze diese Daten nur, um die Bestellung abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO).</p>
       <p><strong>Weitergabe:</strong> Für Druck und Versand gebe ich die nötigen Daten an die Druckerei und den Versanddienstleister weiter. Sonst gebe ich nichts weiter.</p>
       <p><strong>Speicherdauer:</strong> Bestell- und Rechnungsdaten bewahre ich so lange auf, wie es die gesetzlichen Aufbewahrungsfristen verlangen, danach lösche ich sie.</p>
-      <p><strong>Diese Seite:</strong> Sie setzt keine Cookies und nutzt keine Analyse-Werkzeuge. Die Schriften liegen auf dem eigenen Server, es werden keine Inhalte von Dritten nachgeladen. Die Ortslinks führen zu Google Maps, sobald du sie anklickst. Die Seite liegt bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. Beim Aufruf verarbeitet der Anbieter technisch nötige Daten wie deine IP-Adresse in Server-Protokollen.</p>
+      <p><strong>Diese Seite:</strong> Sie setzt keine Cookies, speichert nichts in deinem Browser und nutzt keine Analyse-Werkzeuge. Die Schriften liegen auf dem eigenen Server, es werden keine Inhalte von Dritten nachgeladen. Die Ortslinks führen zu Google Maps, sobald du sie anklickst. Die Seite liegt bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. Damit die Seite bei dir ankommt, muss der Server kurz deine IP-Adresse kennen. Ein Zugriffsprotokoll führe ich nicht.</p>
       <p><strong>Deine Rechte:</strong> Du kannst Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung verlangen, der Verarbeitung widersprechen und dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
     </div>
   </details>
@@ -505,7 +508,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
       price.textContent=PRICE[v];
       var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
       current=v;
-      if(url){buy.href=url;buy.target='_blank';buy.rel='noopener';}else{buy.href='#bestellen';buy.removeAttribute('target');}
+      if(url){buy.href=url;buy.target='_blank';buy.rel='noopener noreferrer';}else{buy.href='#bestellen';buy.removeAttribute('target');}
       if(v==='poster'&&!posterLoaded){
         posterLoaded=true;
         // Das Poster ist die Art-Print-Fassung des Motivs, gezeigt im Rahmen an einer neutralen Wand.
@@ -529,7 +532,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
       var sub=note.querySelector('.caps');
       var map=document.createElement('a');
       map.className='maplink';map.textContent=sub.textContent+' ↗';
-      map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);map.target='_blank';map.rel='noopener';
+      map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);map.target='_blank';map.rel='noopener noreferrer';
       map.title='Ort auf Google Maps öffnen';
       sub.textContent='';sub.appendChild(map);
     }
