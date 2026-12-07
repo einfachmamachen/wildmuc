@@ -365,7 +365,9 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .tpl::backdrop{background:rgba(46,42,37,.45)}
 .tpl .in{padding:26px 26px 22px}
 .tpl h3{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 6px}
-.tpl .to{font-size:14px;margin:0 0 14px;color:var(--soft)}
+.tpl .trust{font-size:14px;line-height:1.5;margin:0 0 12px}
+.tpl .trust .hand{font-size:21px;color:var(--terra);margin-right:4px}
+.tpl .to{font-size:13px;margin:0 0 12px;color:var(--soft)}
 .tpl pre{margin:0;padding:16px;background:#FBF7EE;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow:auto;max-height:46vh;user-select:all}
 .tpl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .tpl .btn{font-size:12px;padding:12px 16px 9px}
@@ -376,7 +378,8 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 </style>
 <dialog class="tpl" id="tpl" aria-labelledby="tplh">
   <div class="in">
-    <h3 id="tplh">Bestellung per E-Mail</h3>
+    <h3 id="tplh">Bestell old-school per Mail</h3>
+    <p class="trust"><span class="hand">Trust the process.</span> Vorlage abschicken, ich antworte dir persönlich mit Bestätigung und Zahlungsdaten.</p>
     <p class="to">An: <span id="tplto">hello@rasmusbreyer.de</span> · Betreff: <span id="tplsub"></span></p>
     <pre id="tplbody"></pre>
     <div class="acts">
