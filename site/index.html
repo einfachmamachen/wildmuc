@@ -269,11 +269,11 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     <div><dt>Postkarten-Set, alle acht Motive</dt><dd>24 €</dd></div>
     <div><dt>Poster 30 × 40 cm, ohne Rahmen</dt><dd>39 €</dd></div>
   </dl>
-  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Zuzüglich Versand: Postkarten 1,80 €, Poster 5,90 €.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
+  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Zuzüglich Versand, pro Bestellung nur einmal: 1,80 € für Postkarten, 5,90 € sobald ein Poster dabei ist.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
   <div class="btns"><button type="button" class="btn" id="orderset">Postkarten-Set bestellen</button></div>
   <h3 class="sub">So bestellst du</h3>
   <ol class="steps">
-    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl und Lieferadresse oder Abholung.</li>
+    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Der Versand fällt pro Bestellung nur einmal an.</li>
     <li>Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
     <li>Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
     <li>Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
@@ -302,7 +302,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     <summary>Bedingungen</summary>
     <div class="body">
       <ul>
-        <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Dazu kommt der Versand: Postkarten 1,80 €, Poster 5,90 €. Bei Abholung entfällt er.</li>
+        <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Dazu kommt der Versand. Er fällt pro Bestellung nur einmal an, egal wie viele Karten oder Poster du nimmst: 1,80 € für Postkarten, 5,90 € sobald ein Poster dabei ist. Bei Abholung entfällt er.</li>
         <li><strong>Vertrag:</strong> Deine E-Mail ist die Bestellung. Der Kauf kommt zustande, sobald ich sie per E-Mail bestätige.</li>
         <li><strong>Zahlung:</strong> Per Überweisung im Voraus, innerhalb von 7 Tagen nach meiner Bestätigung.</li>
         <li><strong>Lieferung:</strong> Versand innerhalb Deutschlands, Lieferzeit 5 bis 8 Werktage nach Zahlungseingang. Poster kommen ohne Rahmen.</li>
@@ -440,7 +440,8 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     var subject='Bestellung WILDMUC: '+(kind==='set'?'Postkarten-Set':title+' ('+f.name+')');
     var body='Hallo,\n\nich möchte bestellen:\n\n'+
       (kind==='set'?'':'Motiv: '+title+'\n')+
-      'Format: '+f.line+'\nStückzahl: 1\nPreis: '+f.price+', zuzüglich Versand '+f.ship+'\n\n'+
+      'Format: '+f.line+'\nStückzahl: 1\nPreis: '+f.price+', zuzüglich Versand '+f.ship+'\n'+
+      'Weitere Motive in derselben Bestellung (Versand fällt nur einmal an): \n\n'+
       'Versand oder Abholung in München-Untersendling: \n\n'+
       'Lieferadresse (bei Versand):\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\nDie Bedingungen und die Hinweise zum Widerruf auf https://wildmuc.de habe ich gelesen.\n\nViele Grüße\n';
     document.getElementById('tplsub').textContent=subject;
