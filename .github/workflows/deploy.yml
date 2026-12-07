@@ -17,7 +17,6 @@ jobs:
       SSH_HOST: ${{ secrets.SSH_HOST }}
       SSH_USER: ${{ secrets.SSH_USER }}
       SSH_KEY: ${{ secrets.SSH_KEY }}
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/wildmuc.de' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,9 +38,11 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
+      # Der Schlüssel ist auf dem Server per rrsync auf den Ordner der Website beschränkt,
+      # deshalb ist das Ziel hier relativ (./) und nicht der volle Pfad.
       - name: Dateien übertragen
         if: steps.check.outputs.ready == 'true'
         run: |
           rsync -az --delete \
             -e "ssh -i ~/.ssh/deploy_key" \
-            site/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+            site/ "$SSH_USER@$SSH_HOST:./"

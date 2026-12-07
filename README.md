@@ -20,7 +20,7 @@ Der Ablauf braucht drei Secrets unter Settings → Secrets and variables → Act
 
 Solange eines davon fehlt, überspringt der Ablauf die Übertragung.
 
-Das Ziel ist `/var/www/wildmuc.de`. Ein anderer Pfad lässt sich über die Repository-Variable `DEPLOY_PATH` setzen. Der Benutzer braucht Schreibrechte auf diesen Ordner.
+Der Schlüssel ist auf dem Server in `authorized_keys` per `rrsync` auf `/var/www/wildmuc.de` beschränkt. Er kann nur Dateien in diesen Ordner übertragen und keine Befehle ausführen. Das Ziel im Ablauf ist deshalb relativ (`./`).
 
 Achtung: Die Übertragung löscht im Zielordner alles, was nicht in `site/` liegt.
 
