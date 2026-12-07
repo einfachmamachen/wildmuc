@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WILDMUC – ein Stück anderes München</title>
 <meta name="description" content="WILDMUC: Postkarten und Poster im Linolschnitt-Look. Kleine Wunder und wilde Orte in und um München.">
+<link rel="canonical" href="https://wildmuc.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F4ECDD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WILDMUC">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://wildmuc.de/">
+<meta property="og:title" content="WILDMUC – ein Stück anderes München">
+<meta property="og:description" content="Postkarten und Poster im Linolschnitt-Look: kleine Wunder und wilde Orte in und um München.">
+<meta property="og:image" content="https://wildmuc.de/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WILDMUC: drei Postkarten mit Isar-Sonnenuntergang, Lagerfeuer und Olympiaturm">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Josefin Sans';font-weight:300;font-display:swap;src:url(fonts/josefin-sans-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
@@ -281,7 +295,6 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .footlinks a:hover,.footlinks a:focus-visible{color:var(--terra)}
 </style>
 <section class="legal" aria-label="Bedingungen und rechtliche Angaben">
-  <span class="draft draftnote">Entwurf: Texte vor Veröffentlichung rechtlich prüfen</span>
   <details id="bedingungen">
     <summary>Bedingungen</summary>
     <div class="body">
@@ -353,6 +366,9 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .tpl pre{margin:0;padding:16px;background:#FBF7EE;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow:auto;max-height:46vh;user-select:all}
 .tpl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .tpl .btn{font-size:12px;padding:12px 16px 9px}
+.tpl .terms{font-size:13px;line-height:1.5;color:var(--soft);margin:16px 0 0}
+.tpl .terms a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--terra)}
+.tpl .terms a:hover{color:var(--terra)}
 .tpl .x{margin-left:auto;background:transparent;border-color:transparent;color:var(--soft)}
 </style>
 <dialog class="tpl" id="tpl" aria-labelledby="tplh">
@@ -365,11 +381,39 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
       <button type="button" class="btn alt" id="tplcopy">Text kopieren</button>
       <button type="button" class="btn x" id="tplclose">Schließen</button>
     </div>
+    <p class="terms">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>.</p>
   </div>
 </dialog>
 
+<style>
+.real{position:fixed;left:20px;bottom:20px;z-index:20;width:min(320px,calc(100vw - 40px));padding:18px 18px 16px;background:#FBF7EE;border:1px solid var(--line);box-shadow:0 2px 3px rgba(40,30,20,.2),0 22px 44px -18px rgba(40,30,20,.5);transform:rotate(-1.2deg);animation:realin .7s cubic-bezier(.3,.7,.2,1) 1.2s both}
+.real[hidden]{display:none}
+.real.bye{opacity:0;transform:translateY(12px) rotate(-1.2deg);transition:opacity .4s,transform .4s}
+@keyframes realin{from{opacity:0;transform:translateY(18px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+.real .st{float:right;margin:-4px -2px 6px 12px;width:44px;height:54px;border:1.5px dashed #B9A88C;display:flex;align-items:center;justify-content:center;transform:rotate(4deg)}
+.real .st svg{width:32px;height:auto}
+.real h2{font-weight:700;font-size:15px;letter-spacing:.26em;text-transform:uppercase;margin:0 0 8px}
+.real p{font-size:14px;line-height:1.5;margin:0 0 12px}
+.real button{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--terra);padding:0 0 3px;cursor:pointer}
+.real button:hover{color:var(--terra)}
+.real button:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+</style>
+<aside class="real" id="real" aria-label="Hinweis zum Datenschutz">
+  <div class="st" aria-hidden="true"><svg viewBox="0 0 60 40"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg></div>
+  <h2>Stay real.</h2>
+  <p>Keine Cookies, kein Tracking, keine Analytics. Hier schaut dir niemand über die Schulter. Versprochen.</p>
+  <button type="button" id="realok">Einfach real</button>
+</aside>
+
 <script>
 (function(){
+  // Hinweis „Stay real": Es wird bewusst nichts im Browser gespeichert, auch nicht, dass der Hinweis geschlossen wurde.
+  (function(){
+    var box=document.getElementById('real');
+    function bye(){if(box.hidden){return;}box.classList.add('bye');setTimeout(function(){box.hidden=true;},450);}
+    document.getElementById('realok').addEventListener('click',bye);
+    setTimeout(bye,16000);
+  })();
   // Bestell-Ziele: hier die Shop-Adressen eintragen. Leer = Knopf ist noch nicht aktiv.
   var SHOP={set:'',posters:'',card:{},poster:{}};
   var PRICE={card:'3,50 €',poster:'39 €'};
@@ -388,7 +432,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
       (kind==='set'?'':'Motiv: '+title+'\n')+
       'Format: '+f.line+'\nStückzahl: 1\nPreis: '+f.price+', zuzüglich Versand '+f.ship+'\n\n'+
       'Versand oder Abholung in München-Untersendling: \n\n'+
-      'Lieferadresse (bei Versand):\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\nViele Grüße\n';
+      'Lieferadresse (bei Versand):\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\nDie Bedingungen und die Hinweise zum Widerruf auf https://wildmuc.de habe ich gelesen.\n\nViele Grüße\n';
     document.getElementById('tplsub').textContent=subject;
     document.getElementById('tplbody').textContent=body;
     var to=document.getElementById('tplto');
@@ -536,6 +580,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     var a=ev.target.closest('a[href^="#"]');if(!a){return;}
     var t=document.getElementById(a.getAttribute('href').slice(1));if(!t){return;}
     ev.preventDefault();
+    if(dlg.open){dlg.close();}
     if(t.tagName==='DETAILS'){t.open=true;}
     t.scrollIntoView({behavior:'smooth',block:'start'});
   });

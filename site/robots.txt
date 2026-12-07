@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /motifs/
+Disallow: /posters/
+
+Sitemap: https://wildmuc.de/sitemap.xml
