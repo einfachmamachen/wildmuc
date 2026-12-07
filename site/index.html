@@ -373,31 +373,38 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 </footer>
 
 <style>
-.tpl{border:0;padding:0;background:var(--sand);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:0 30px 80px -20px rgba(40,30,20,.6)}
-.tpl::backdrop{background:rgba(46,42,37,.45)}
-.tpl .in{padding:26px 26px 22px}
-.tpl h3{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 6px}
-.tpl .trust{font-size:14px;line-height:1.5;margin:0 0 12px}
-.tpl .trust .hand{font-size:21px;color:var(--terra);margin-right:4px}
-.tpl .to{font-size:13px;margin:0 0 12px;color:var(--soft)}
-.tpl pre{margin:0;padding:16px;background:#FBF7EE;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow:auto;max-height:46vh;user-select:all}
-.tpl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.tpl .btn{font-size:12px;padding:12px 16px 9px}
-.tpl .terms{font-size:13px;line-height:1.5;color:var(--soft);margin:16px 0 0}
-.tpl .terms a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--terra)}
+.tpl{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(540px,calc(100vw - 28px));max-height:calc(100vh - 28px);box-shadow:0 30px 80px -24px rgba(40,30,20,.55);outline:none}
+.tpl:focus,.tpl:focus-visible{outline:none}
+.tpl::backdrop{background:rgba(46,42,37,.38)}
+.tpl .in{position:relative;padding:44px 44px 36px}
+/* feiner, leicht unruhiger Rahmen wie die Kante eines Drucks */
+.tpl .in::before{content:"";position:absolute;inset:14px;border:2px solid #C3B291;filter:url(#litho);pointer-events:none}
+.tpl h3{font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px;color:var(--soft)}
+.tpl .trust{font-size:14px;line-height:1.55;margin:0 0 20px;max-width:30em}
+.tpl .trust .hand{display:block;font-size:26px;line-height:1.2;color:var(--terra);margin:0 0 6px}
+.tpl .to{font-size:12px;line-height:1.5;margin:0;padding:12px 0;color:var(--soft);border-top:1px solid var(--line)}
+.tpl pre{margin:0;padding:16px 0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow:auto;max-height:38vh;user-select:all}
+.tpl .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:24px}
+.tpl .btn{font-size:12px;padding:12px 18px 9px}
+.tpl .lnk{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--terra);padding:0 0 3px;cursor:pointer}
+.tpl .lnk:hover{color:var(--terra)}
+.tpl .lnk.x{margin-left:auto;color:var(--soft);border-bottom-color:transparent}
+.tpl .lnk:focus-visible,.tpl .btn:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+.tpl .terms{font-size:12px;line-height:1.6;color:var(--soft);margin:22px 0 0}
+.tpl .terms a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .tpl .terms a:hover{color:var(--terra)}
-.tpl .x{margin-left:auto;background:transparent;border-color:transparent;color:var(--soft)}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="litho" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs></svg>
 <dialog class="tpl" id="tpl" aria-labelledby="tplh">
   <div class="in">
     <h3 id="tplh">Bestell old-school per Mail</h3>
-    <p class="trust"><span class="hand">Trust the process.</span> Vorlage abschicken, ich antworte dir persönlich mit Bestätigung und Zahlungsdaten.</p>
+    <p class="trust"><span class="hand">Trust the process.</span>Vorlage abschicken, ich antworte dir persönlich mit Bestätigung und Zahlungsdaten.</p>
     <p class="to">An: <span id="tplto">servus@wildmuc.de</span> · Betreff: <span id="tplsub"></span></p>
     <pre id="tplbody"></pre>
     <div class="acts">
       <a class="btn" id="tplmail" href="#">E-Mail öffnen</a>
-      <button type="button" class="btn alt" id="tplcopy">Text kopieren</button>
-      <button type="button" class="btn x" id="tplclose">Schließen</button>
+      <button type="button" class="lnk" id="tplcopy">Text kopieren</button>
+      <button type="button" class="lnk x" id="tplclose">Schließen</button>
     </div>
     <p class="terms">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>. Poster druckt und verschickt der Druckdienstleister Gelato; dafür gebe ich deine Lieferadresse an ihn weiter.</p>
   </div>
