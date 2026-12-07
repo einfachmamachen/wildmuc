@@ -256,9 +256,9 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .opt.on{background:var(--ink);color:var(--sand)}
 .opt:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .back,.print,.wall{transition:opacity .45s}
-.wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
+.wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E;--spec:#4F4A44;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
 body[data-wall="weiss"] .wall{--w1:#FBFAF8;--w2:#F4F2EE;--f1:#E2DDD4;--f2:#DAD4CA}
-body[data-wall="braun"] .wall{--w1:#A48A75;--w2:#967C68;--f1:#6F5A4B;--f2:#665244;--spec:#F1E7D8}
+body[data-wall="beige"] .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558}
 .walls{position:absolute;right:14px;top:14px;display:flex;gap:9px;z-index:2}
 .walls button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(46,42,37,.35);padding:0;cursor:pointer;box-shadow:0 1px 2px rgba(40,30,20,.2)}
 .walls button[aria-pressed="true"]{outline:2px solid var(--terra);outline-offset:2px}
@@ -533,9 +533,9 @@ body[data-wall="braun"] .wall{--w1:#A48A75;--w2:#967C68;--f1:#6F5A4B;--f2:#66524
     buy.className='buy';buy.setAttribute('data-order','item');
     var wallEl=sec.querySelector('.wall');
     var walls=document.createElement('div');walls.className='walls';walls.setAttribute('role','group');walls.setAttribute('aria-label','Wandfarbe wählen');
-    [['weiss','Weiß','#FBFAF8'],['beige','Beige','#E6E1D8'],['braun','Braun','#967C68']].forEach(function(w){
+    [['weiss','Weiß','#FBFAF8'],['beige','Beige','#E6E1D8'],['grau','Grau','#C4C4C0']].forEach(function(w){
       var bt=document.createElement('button');bt.type='button';bt.setAttribute('data-wall',w[0]);bt.title='Wandfarbe '+w[1];bt.setAttribute('aria-label','Wandfarbe '+w[1]);bt.style.background=w[2];
-      bt.setAttribute('aria-pressed',w[0]==='beige'?'true':'false');
+      bt.setAttribute('aria-pressed',w[0]==='grau'?'true':'false');
       walls.appendChild(bt);
     });
     wallEl.appendChild(walls);
