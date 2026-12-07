@@ -234,8 +234,9 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 .order .fine{font-size:13px;color:var(--soft);margin-top:14px}
 .free{display:inline-block;vertical-align:middle;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);border:1px solid var(--terra);padding:6px 9px 4px;transform:rotate(-2deg)}
 .free[hidden]{display:none}
-.buy{margin-top:12px}
-.price{display:inline-block;margin-right:14px;font-weight:400;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.choose{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:30px}
+.go{margin-top:26px}
+.price{display:inline-block;font-weight:400;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:middle}
 .sub{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;margin:44px 0 14px}
 .steps{max-width:460px;margin:0 auto;padding:0 0 0 22px;text-align:left}
 .steps li{margin:0 0 10px;padding-left:6px}
@@ -246,9 +247,11 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .btn.alt{background:transparent;color:var(--ink)}
 .btn:hover,.btn:focus-visible{background:var(--terra);border-color:var(--terra);color:var(--sand)}
 .btn:focus-visible,.buy:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-.buy{display:inline-block;margin-top:6px;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:3px}
+.buy{display:inline-block;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:11px;background:linear-gradient(var(--terra),var(--terra)) left bottom 3px/100% 1px no-repeat}
+.buy:hover,.buy:focus-visible{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 -1 12 4 T24 4' fill='none' stroke='%23C4623A' stroke-width='1.6'/%3E%3C/svg%3E") left bottom/24px 8px repeat-x;animation:aloha .7s linear infinite}
+@keyframes aloha{to{background-position-x:24px}}
 .buy:hover{color:var(--terra)}
-.pick{display:inline-flex;border:1px solid var(--ink);margin:4px 18px 0 0;vertical-align:middle}
+.pick{display:inline-flex;border:1px solid var(--ink)}
 .opt{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;padding:10px 14px 8px;cursor:pointer}
 .opt.on{background:var(--ink);color:var(--sand)}
 .opt:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
@@ -274,11 +277,11 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     <div><dt>Postkarten-Set, alle acht Motive</dt><dd>24 €</dd></div>
     <div><dt>Poster 30 × 40 cm, ohne Rahmen, Versand inklusive</dt><dd>39 €</dd></div>
   </dl>
-  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Zum Start: Poster mit kostenlosem Versand. Nur Postkarten: 1,80 € Versand pro Bestellung.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
+  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Startangebot bis 31.03.2027: Poster mit kostenlosem Versand. Nur Postkarten: 1,80 € Versand pro Bestellung.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
   <div class="btns"><button type="button" class="btn" id="orderset">Postkarten-Set bestellen</button></div>
   <h3 class="sub">So bestellst du</h3>
   <ol class="steps">
-    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen zum Start versandkostenfrei.</li>
+    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen bis 31.03.2027 versandkostenfrei.</li>
     <li>Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
     <li>Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
     <li>Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
@@ -307,7 +310,7 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     <summary>Bedingungen</summary>
     <div class="body">
       <ul>
-        <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Poster verschicke ich zum Start kostenlos. Ist ein Poster dabei, ist der Versand für die ganze Bestellung kostenlos. Bestellst du nur Postkarten, kommen einmal 1,80 € Versand pro Bestellung dazu. Bei Abholung entfällt der Versand.</li>
+        <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Als Startangebot verschicke ich Poster bis einschließlich 31.03.2027 kostenlos. Maßgeblich ist der Tag deiner Bestellung. Ist ein Poster dabei, ist der Versand für die ganze Bestellung kostenlos. Bestellst du nur Postkarten, kommen einmal 1,80 € Versand pro Bestellung dazu. Bei Abholung entfällt der Versand.</li>
         <li><strong>Vertrag:</strong> Deine E-Mail ist die Bestellung. Der Kauf kommt zustande, sobald ich sie per E-Mail bestätige.</li>
         <li><strong>Zahlung:</strong> Per Überweisung im Voraus, innerhalb von 7 Tagen nach meiner Bestätigung.</li>
         <li><strong>Lieferung:</strong> Versand innerhalb Deutschlands, Lieferzeit 5 bis 8 Werktage nach Zahlungseingang. Poster kommen ohne Rahmen.</li>
@@ -536,7 +539,9 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
     }
     pick.addEventListener('click',function(ev){var b=ev.target.closest('.opt');if(b){choose(b.getAttribute('data-v'));}});
     var anchor=note.querySelector('.draft');
-    note.insertBefore(pick,anchor);note.insertBefore(price,anchor);note.insertBefore(free,anchor);note.insertBefore(document.createElement('br'),anchor);note.insertBefore(buy,anchor);
+    var row=document.createElement('div');row.className='choose';row.appendChild(pick);row.appendChild(price);row.appendChild(free);
+    var go=document.createElement('div');go.className='go';go.appendChild(buy);
+    note.insertBefore(row,anchor);note.insertBefore(go,anchor);
     choose('card');
     // Vorder- und Rückseite der Karte
     var q=sec.getAttribute('data-map');
