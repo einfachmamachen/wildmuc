@@ -1,0 +1,33 @@
+# wildmuc.de
+
+Statische Website für WILDMUC: Postkarten und Poster im Linolschnitt-Look.
+
+## Aufbau
+
+- `site/` enthält die fertige Website. `site/index.html` ist die Startseite.
+- `site/motifs/` sind die Postkarten-Motive, `site/posters/` die Poster-Fassungen, `site/originals/` die verschwommenen Hintergrundfotos, `site/fonts/` die Schriften.
+- `.github/workflows/deploy.yml` überträgt `site/` bei jedem Push auf `main` per rsync auf den Server.
+
+## Auslieferung
+
+Der Ablauf braucht drei Secrets unter Settings → Secrets and variables → Actions:
+
+| Secret | Inhalt |
+|---|---|
+| `SSH_HOST` | IP-Adresse oder Hostname des Servers |
+| `SSH_USER` | Benutzername auf dem Server |
+| `SSH_KEY` | privater SSH-Schlüssel, dessen öffentlicher Teil auf dem Server hinterlegt ist |
+
+Solange eines davon fehlt, überspringt der Ablauf die Übertragung.
+
+Das Ziel ist `/var/www/wildmuc.de`. Ein anderer Pfad lässt sich über die Repository-Variable `DEPLOY_PATH` setzen. Der Benutzer braucht Schreibrechte auf diesen Ordner.
+
+Achtung: Die Übertragung löscht im Zielordner alles, was nicht in `site/` liegt.
+
+## Lokal ansehen
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
+Dann http://localhost:8000 öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Seite ihre Motive nachlädt.

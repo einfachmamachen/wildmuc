@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WILDMUC – ein Stück anderes München</title>
+<meta name="description" content="WILDMUC: Postkarten und Poster im Linolschnitt-Look. Kleine Wunder und wilde Orte in und um München.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Josefin Sans';font-weight:300;font-display:swap;src:url(fonts/josefin-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:700;font-display:swap;src:url(fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+</style>
+<style>
+/* Plan: Sand, Terrakotta, Ocker, verblasstes Meerblau. Viel Luft, eine Handschrift, sonst nichts. */
+:root{--sand:#F4ECDD;--paper:#EFE6D2;--ink:#2E2A25;--soft:#7A6F62;--terra:#C4623A;--ochre:#D99A3D;--sea:#5E8C96;--line:#DCCDB4}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+h1,h2{text-wrap:balance}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans',sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.caps{font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.hand{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:26px 0 34px;text-align:center}
+.logo{width:124px;height:auto;display:block;margin:0 auto 4px}
+.word{font-weight:700;font-size:22px;letter-spacing:.42em;margin:0 0 0 .42em}
+.lead{font-size:15px;margin:14px auto 0;max-width:30em;text-wrap:balance}
+</style>
+<header class="top wrap">
+  <svg class="logo" viewBox="0 0 220 130" role="img" aria-label="Gezeichnetes Logo: aufgehende Sonne hinter zwei Wellen, daneben ein Surfbrett">
+    <defs>
+      <filter id="hand" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+    <g filter="url(#hand)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M70,92 A40,40 0 0 1 150,92 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="3"></path>
+      <path d="M86,92 A24,24 0 0 1 134,92" stroke="#F4ECDD" stroke-width="2.5"></path>
+      <g stroke="#C4623A" stroke-width="3.5">
+        <path d="M157,75 L168,71"></path><path d="M143.500,55 L151.500,46"></path><path d="M122,43.500 L125,32"></path>
+        <path d="M98,43.500 L95,32"></path><path d="M76.500,55 L68.500,46"></path><path d="M63,75 L52,71"></path>
+      </g>
+      <path d="M180,98 C171,72 176,42 189,24 C198,44 198,76 188,99 Z" fill="#EFE6D2" stroke="#5E8C96" stroke-width="3"></path>
+      <path d="M187,36 C183,58 183,78 184,96" stroke="#C4623A" stroke-width="2"></path>
+      <path d="M16,100 C40,84 58,116 84,100 S126,84 150,100 S190,116 206,100" stroke="#5E8C96" stroke-width="5"></path>
+      <path d="M34,116 C54,104 70,126 92,114 S128,104 148,116 S176,124 190,114" stroke="#C4623A" stroke-width="3"></path>
+    </g>
+  </svg>
+  <h1 class="word">WILDMUC</h1>
+  <p class="lead">Gemeinsam kleine Wunder und wilde Orte in und um München entdecken.</p>
+  <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
+</header>
+
+<style>
+.intro{max-width:760px;margin:0 auto;padding:0 28px 8px;text-align:center;font-size:15px}
+.intro p{margin:0 auto 8px;max-width:30em;text-wrap:balance}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;max-width:704px;margin:24px auto 0}
+.thumb{position:relative;display:block;aspect-ratio:800/1128;overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(40,30,20,.22),0 8px 16px -8px rgba(40,30,20,.4);transition:transform .2s}
+.thumb>div{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.thumb:hover{transform:translateY(-4px) rotate(-1deg)}
+.thumb:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.piece{scroll-margin-top:16px}
+@media (max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wave{display:block;width:120px;margin:20px auto 0;color:var(--line)}
+</style>
+<section class="intro">
+  <svg class="wave" viewBox="0 0 120 12" aria-hidden="true"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+</section>
+
+<style>
+.piece{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,6vw,84px);align-items:center;padding:44px 0}
+.piece:nth-child(even){grid-template-columns:.85fr 1.15fr}
+.piece:nth-child(even) .stage{order:2}
+.stage{position:relative;aspect-ratio:4/5;min-width:0}
+.back{position:absolute;inset:0;overflow:hidden;background:#cfc8bb;filter:grayscale(1) contrast(1.5) brightness(.86);border-radius:2px}
+.back>div{position:absolute;left:0;top:0;transform-origin:0 0;filter:blur(3px)}
+.back.photo{filter:none}
+.back img{display:block;width:100%;height:100%;object-fit:cover}
+.print{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:800/1128;transform:translate(-50%,-50%) rotate(-1.4deg);perspective:1400px;container-type:inline-size;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.print{outline:none}
+.print:focus-visible .face{outline:2px solid var(--terra);outline-offset:5px}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(0deg) rotateY(0deg);transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.print.turned .flip{transform:rotateZ(-90deg) rotateY(180deg)}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px rgba(40,30,20,.25),0 18px 40px -12px rgba(40,30,20,.45)}
+.rear{transform:rotateY(180deg);color:#2E2A25;text-align:left}
+/* Rückseite im Querformat, wie bei einer echten Postkarte: links Gruß, Mittellinie, rechts Marke und Anschrift */
+.pc{position:absolute;left:50%;top:50%;width:141cqw;height:100cqw;transform:translate(-50%,-50%) rotate(90deg);display:grid;grid-template-columns:56% 44%;padding:9cqw 9cqw 10cqw}
+.pc::before{content:"";position:absolute;left:calc(9cqw + (100% - 18cqw)*.56);top:11cqw;bottom:11cqw;border-left:1px solid #CDBDA2}
+.pc .l{display:flex;flex-direction:column;justify-content:space-between;padding-right:6cqw;min-width:0;margin-bottom:-4cqw}
+.pc .r{display:flex;flex-direction:column;padding-left:6cqw;min-width:0}
+.pc .brand{font-weight:700;font-size:2.9cqw;letter-spacing:.3em;margin:0;color:#7A6F62}
+.pc .name{font-weight:700;font-size:2.7cqw;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;margin:0}
+.pc .where{font-weight:400;font-size:2.5cqw;line-height:1.4;letter-spacing:.08em;margin:.6cqw 0 0;color:#7A6F62}
+.pc .wv{display:block;width:20cqw;height:auto;margin-bottom:3cqw}
+.pc .stamp{align-self:flex-end;width:17cqw;height:21cqw;border:1.5px dashed #B9A88C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;font-weight:700;font-size:2.2cqw;letter-spacing:.24em;color:#7A6F62;transform:rotate(2deg)}
+.pc .stamp svg{width:12cqw;height:auto}
+.pc .addr{margin-top:auto}
+.pc .ln{border-bottom:1px solid #CDBDA2;height:11.5cqw;display:flex;align-items:flex-end;padding:0 1cqw 1cqw;margin:0;white-space:nowrap;overflow:hidden}
+.pc .ln.hw{font-family:'Caveat',cursive;font-weight:600;font-size:5.8cqw;line-height:1;color:#C4623A}
+.pc .ln.hw.sm{font-size:4.5cqw;font-weight:500;color:#2E2A25}
+.pc a:hover,.pc a:focus-visible{color:#C4623A}
+.turnhint{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:22px 0 0}
+.piece:nth-child(even) .print{transform:translate(-50%,-50%) rotate(1.2deg)}
+.front>div{position:absolute;left:0;top:0;transform-origin:0 0}
+.front .miss{position:static;padding:40% 12% 0;text-align:center;color:#7A6F62;font-weight:700;letter-spacing:.12em}
+.note{min-width:0}
+.no{font-size:30px;line-height:1;color:var(--ochre);margin:0 0 10px}
+.note h2{font-weight:700;font-size:21px;letter-spacing:.2em;margin:0 0 6px;text-transform:uppercase;overflow-wrap:anywhere}
+.note .caps{margin:0 0 22px}
+.say{font-size:22px;line-height:1.4;margin:0 0 16px;max-width:19em}
+.sig{font-size:24px;color:var(--terra);margin:0}
+.draft{display:inline-block;margin-top:22px;border:1px dashed var(--line);padding:5px 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:400}
+@media (max-width:720px){.piece,.piece:nth-child(even){grid-template-columns:1fr;padding:30px 0}.piece:nth-child(even) .stage{order:0}.say{font-size:20px}}
+</style>
+<main class="wrap" id="pieces">
+
+  <section class="piece" data-src="motifs/campfire.html" data-place="Flaucher-Insel" data-area="München" data-map="Flaucher München" data-photo="originals/campfire.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">01</p>
+      <h2>Munichwildfire</h2>
+      <p class="caps">Flaucher-Insel an der Isar</p>
+      <p class="hand say">Feuer, Rauch, Brezn auf dem warmen Stein. Mehr braucht ein Abend an der Isar nicht.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/river.html" data-place="Isarufer" data-area="München" data-map="" data-photo="originals/river.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">02</p>
+      <h2>Isarbreath</h2>
+      <p class="caps">Goldene Stunde am Fluss</p>
+      <p class="hand say">Zwischen den zwei Weiden geht die Sonne unter. Hier atme ich einmal ganz aus.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/reeds.html" data-place="Rosengarten München" data-area="München" data-map="Rosengarten München" data-photo="originals/reeds.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">03</p>
+      <h2>Quitehorizon</h2>
+      <p class="caps">Schilf im Rosengarten</p>
+      <p class="hand say">Der Wind im Schilf, oben ein Kondensstreifen. Für einen Moment war alles still.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/tiny.html" data-place="Straße bei der Isar" data-area="München" data-map="" data-photo="originals/tiny.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">04</p>
+      <h2>Tinydream</h2>
+      <p class="caps">An einer Straße bei der Isar</p>
+      <p class="hand say">Ein Koffer-Lkw, ausgebaut zum Zuhause. Klein wohnen, groß träumen.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/volksbad.html" data-place="Müllersches Volksbad" data-area="Rosenheimer Straße, München-Au" data-map="Müllersches Volksbad München" data-photo="originals/volksbad.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">05</p>
+      <h2>Müller’sches Minga</h2>
+      <p class="caps">Müllersches Volksbad</p>
+      <p class="hand say">Gelbe Wand, goldene Buchstaben, die Wintersonne wirft Äste darauf. Ein Bad wie ein Schloss.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/tower.html" data-place="Olympiaturm" data-area="Olympiapark, München" data-map="Olympiaturm München" data-photo="originals/tower.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">06</p>
+      <h2>Mingaskyline</h2>
+      <p class="caps">Olympiaturm bei Nacht</p>
+      <p class="hand say">Mein einziges Stadtmotiv. Weil München nachts auch leuchten kann.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/trails.html" data-place="Buchenwald" data-area="bei München" data-map="" data-photo="originals/trails.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">07</p>
+      <h2>Munichtrails</h2>
+      <p class="caps">Buchenwald im Herbst</p>
+      <p class="hand say">Laub auf dem Weg, vorne ein kleiner Mensch auf dem Rad. Einfach losfahren.</p>
+    </div>
+  </section>
+
+  <section class="piece" data-src="motifs/dusk.html" data-place="Über den Dächern" data-area="zur blauen Stunde" data-map="" data-photo="originals/dusk.jpg">
+    <div class="stage"><div class="back"></div><div class="print"></div><div class="wall"><div class="frame" aria-hidden="true"><div class="poster"></div></div><p class="spec">Poster 30 × 40 cm · Lieferung ohne Rahmen</p></div></div>
+    <div class="note">
+      <p class="hand no">08</p>
+      <h2>St. Korbinians</h2>
+      <p class="caps">Blaue Stunde über den Dächern</p>
+      <p class="hand say">Der Himmel wird rosa, die Türme sind noch hell. Wer genau hinschaut, findet den Bären.</p>
+    </div>
+  </section>
+
+</main>
+
+<style>
+.order{max-width:620px;margin:0 auto;padding:56px 28px 28px;text-align:center;scroll-margin-top:8px}
+.order h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:36px;line-height:1.15;color:var(--terra);margin:10px 0 12px}
+.order p{margin:0 auto;max-width:30em}
+.prices{max-width:400px;margin:24px auto 0;padding:0;font-variant-numeric:tabular-nums}
+.prices div{display:flex;justify-content:space-between;gap:20px;padding:9px 0 7px;border-bottom:1px solid var(--line);text-align:left}
+.prices dt{font-weight:300}
+.prices dd{margin:0;font-weight:400;white-space:nowrap}
+.order .fine{font-size:13px;color:var(--soft);margin-top:14px}
+.price{display:inline-block;margin-right:14px;font-weight:400;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.sub{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;margin:44px 0 14px}
+.steps{max-width:460px;margin:0 auto;padding:0 0 0 22px;text-align:left}
+.steps li{margin:0 0 10px;padding-left:6px}
+.steps li::marker{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--ochre);font-size:18px}
+mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 0}
+.btn{font-family:inherit;cursor:pointer;display:inline-block;font-weight:400;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--sand);background:var(--ink);border:1px solid var(--ink);padding:14px 22px 11px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--terra);border-color:var(--terra);color:var(--sand)}
+.btn:focus-visible,.buy:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.buy{display:inline-block;margin-top:6px;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:3px}
+.buy:hover{color:var(--terra)}
+.pick{display:inline-flex;border:1px solid var(--ink);margin:4px 18px 0 0;vertical-align:middle}
+.opt{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;padding:10px 14px 8px;cursor:pointer}
+.opt.on{background:var(--ink);color:var(--sand)}
+.opt:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.back,.print,.wall{transition:opacity .45s}
+.wall{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,#ECE8E1 0%,#E6E1D8 78%,#D9D2C6 78.3%,#D2CABD 100%);border-radius:2px;overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.frame{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);padding:2.2%;background:#2B2724;box-shadow:0 2px 3px rgba(40,30,20,.3),0 26px 40px -18px rgba(40,30,20,.55)}
+.poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.poster>div{position:absolute;left:0;top:0;transform-origin:0 0}
+.spec{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6F6558}
+.stage.as-poster .wall{opacity:1}
+.stage.as-poster .back,.stage.as-poster .print{opacity:0;pointer-events:none}
+.maplink{color:inherit;text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:2px}
+.maplink:hover,.maplink:focus-visible{color:var(--terra)}
+</style>
+<section class="order" id="bestellen">
+  <p class="caps">Mitnehmen</p>
+  <h2>Bestell deine Munich-Postkarten-Kollektion</h2>
+  <p>Alle acht Karten als Set. Oder jedes Motiv einzeln, als Karte oder als Poster.</p>
+  <dl class="prices">
+    <div><dt>Postkarte einzeln</dt><dd>3,50 €</dd></div>
+    <div><dt>Postkarten-Set, alle acht Motive</dt><dd>24 €</dd></div>
+    <div><dt>Poster 30 × 40 cm, ohne Rahmen</dt><dd>39 €</dd></div>
+  </dl>
+  <p class="fine">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Zuzüglich Versand: Postkarten 1,80 €, Poster 5,90 €.<br>Oder kostenlos abholen in München-Untersendling.</p>
+  <div class="btns"><button type="button" class="btn" id="orderset">Postkarten-Set bestellen</button></div>
+  <h3 class="sub">So bestellst du</h3>
+  <ol class="steps">
+    <li>Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:hello@rasmusbreyer.de">hello@rasmusbreyer.de</a> und ergänze Stückzahl und Lieferadresse oder Abholung.</li>
+    <li>Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
+    <li>Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
+    <li>Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
+  </ol>
+</section>
+
+<style>
+.legal{max-width:660px;margin:0 auto;padding:26px 28px 0;font-size:14px}
+.legal details{border-top:1px solid var(--line);scroll-margin-top:12px}
+.legal details:last-of-type{border-bottom:1px solid var(--line)}
+.legal summary{cursor:pointer;list-style:none;padding:14px 0 11px;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary::after{content:"+";color:var(--terra);font-size:16px;letter-spacing:0;line-height:1}
+.legal details[open] summary::after{content:"–"}
+.legal summary:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.legal .body{padding:0 0 16px;max-width:60ch}
+.legal .body p,.legal .body ul{margin:0 0 10px}
+.legal .body ul{padding-left:20px}
+.legal .draftnote{display:block;margin:0 0 14px;text-align:center}
+.footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.footlinks a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.footlinks a:hover,.footlinks a:focus-visible{color:var(--terra)}
+</style>
+<section class="legal" aria-label="Bedingungen und rechtliche Angaben">
+  <span class="draft draftnote">Entwurf: Texte vor Veröffentlichung rechtlich prüfen</span>
+  <details id="bedingungen">
+    <summary>Bedingungen</summary>
+    <div class="body">
+      <ul>
+        <li><strong>Preise:</strong> Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Dazu kommt der Versand: Postkarten 1,80 €, Poster 5,90 €. Bei Abholung entfällt er.</li>
+        <li><strong>Vertrag:</strong> Deine E-Mail ist die Bestellung. Der Kauf kommt zustande, sobald ich sie per E-Mail bestätige.</li>
+        <li><strong>Zahlung:</strong> Per Überweisung im Voraus, innerhalb von 7 Tagen nach meiner Bestätigung.</li>
+        <li><strong>Lieferung:</strong> Versand innerhalb Deutschlands, Lieferzeit 5 bis 8 Werktage nach Zahlungseingang. Poster kommen ohne Rahmen.</li>
+        <li><strong>Abholung:</strong> Du kannst deine Bestellung nach Absprache in München-Untersendling abholen. Den Termin machen wir per E-Mail aus.</li>
+        <li><strong>Druck:</strong> Farben können im Druck leicht von der Darstellung am Bildschirm abweichen.</li>
+        <li><strong>Mängel:</strong> Es gelten die gesetzlichen Mängelrechte. Kommt etwas beschädigt an, schreib mir bitte mit einem Foto.</li>
+        <li><strong>Wunschmotive:</strong> Motive nach deinen Vorgaben entstehen nach Absprache. Für solche Einzelanfertigungen besteht kein Widerrufsrecht.</li>
+      </ul>
+    </div>
+  </details>
+  <details id="widerruf">
+    <summary>Widerruf</summary>
+    <div class="body">
+      <p>Wenn du als Verbraucherin oder Verbraucher bestellst, kannst du den Kauf innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt an dem Tag, an dem du die Ware erhalten hast.</p>
+      <p>Dafür genügt eine eindeutige Nachricht an Rasmus Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, <a class="maplink" href="mailto:hello@rasmusbreyer.de">hello@rasmusbreyer.de</a>, zum Beispiel per E-Mail oder Brief. Du kannst dafür das Muster unten verwenden, musst es aber nicht. Schick die Ware dann innerhalb von 14 Tagen zurück. Die Kosten der Rücksendung trägst du.</p>
+      <p>Ich erstatte dir den Kaufpreis einschließlich der Kosten für den Standardversand innerhalb von 14 Tagen nach deinem Widerruf.</p>
+      <p><strong>Muster-Widerrufsformular</strong><br>(Wenn du den Vertrag widerrufen willst, fülle bitte dieses Formular aus und sende es zurück.)</p>
+      <p>An Rasmus Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, hello@rasmusbreyer.de:</p>
+      <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br>Bestellt am (*) / erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum</p>
+      <p>(*) Unzutreffendes streichen.</p>
+    </div>
+  </details>
+  <details id="datenschutz">
+    <summary>Datenschutz</summary>
+    <div class="body">
+      <p><strong>Verantwortlich:</strong> Rasmus Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, <a class="maplink" href="mailto:hello@rasmusbreyer.de">hello@rasmusbreyer.de</a></p>
+      <p><strong>Bestellung:</strong> Wenn du per E-Mail bestellst, verarbeite ich deinen Namen, deine E-Mail-Adresse, deine Lieferadresse und den Inhalt deiner Bestellung. Ich nutze diese Daten nur, um die Bestellung abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO).</p>
+      <p><strong>Weitergabe:</strong> Für Druck und Versand gebe ich die nötigen Daten an die Druckerei und den Versanddienstleister weiter. Sonst gebe ich nichts weiter.</p>
+      <p><strong>Speicherdauer:</strong> Bestell- und Rechnungsdaten bewahre ich so lange auf, wie es die gesetzlichen Aufbewahrungsfristen verlangen, danach lösche ich sie.</p>
+      <p><strong>Diese Seite:</strong> Sie setzt keine Cookies und nutzt keine Analyse-Werkzeuge. Die Schriften liegen auf dem eigenen Server, es werden keine Inhalte von Dritten nachgeladen. Die Ortslinks führen zu Google Maps, sobald du sie anklickst. Die Seite liegt bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen. Beim Aufruf verarbeitet der Anbieter technisch nötige Daten wie deine IP-Adresse in Server-Protokollen.</p>
+      <p><strong>Deine Rechte:</strong> Du kannst Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung verlangen, der Verarbeitung widersprechen und dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+    </div>
+  </details>
+  <details id="impressum">
+    <summary>Impressum</summary>
+    <div class="body">
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>Rasmus Breyer<br>c/o Impact Hub Munich<br>Gotzinger Straße 8<br>81371 München<br>Deutschland</p>
+      <p>E-Mail: <a class="maplink" href="mailto:hello@rasmusbreyer.de">hello@rasmusbreyer.de</a></p>
+      <p>Kleinunternehmer gemäß § 19 UStG.</p>
+      <p>Ich bin nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </details>
+</section>
+
+<style>
+.wish{margin:8px 0 26px;font-size:15px;color:var(--ink)}
+.wish .hand{font-size:28px;line-height:1.2;color:var(--terra)}
+.foot{text-align:center;padding:48px 28px 80px;color:var(--soft);font-size:14px}
+</style>
+<footer class="foot">
+  <svg class="wave" viewBox="0 0 120 12" aria-hidden="true" style="margin:0 auto 22px"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+  <p class="wish"><span class="hand">Du wünschst dir ein spezielles Motiv?</span><br>Schreib mir: <a class="maplink" href="mailto:hello@rasmusbreyer.de">hello@rasmusbreyer.de</a></p>
+  <p class="footlinks"><a href="#bedingungen">Bedingungen</a><a href="#widerruf">Widerruf</a><a href="#datenschutz">Datenschutz</a><a href="#impressum">Impressum</a></p>
+  <p>Drucke im Linolschnitt-Look nach eigenen Fotos, gestaltet mit KI-Unterstützung.<br>R.B. · München · 2027</p>
+</footer>
+
+<style>
+.tpl{border:0;padding:0;background:var(--sand);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:0 30px 80px -20px rgba(40,30,20,.6)}
+.tpl::backdrop{background:rgba(46,42,37,.45)}
+.tpl .in{padding:26px 26px 22px}
+.tpl h3{font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 6px}
+.tpl .to{font-size:14px;margin:0 0 14px;color:var(--soft)}
+.tpl pre{margin:0;padding:16px;background:#FBF7EE;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow:auto;max-height:46vh;user-select:all}
+.tpl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tpl .btn{font-size:12px;padding:12px 16px 9px}
+.tpl .x{margin-left:auto;background:transparent;border-color:transparent;color:var(--soft)}
+</style>
+<dialog class="tpl" id="tpl" aria-labelledby="tplh">
+  <div class="in">
+    <h3 id="tplh">Bestellung per E-Mail</h3>
+    <p class="to">An: <span id="tplto">hello@rasmusbreyer.de</span> · Betreff: <span id="tplsub"></span></p>
+    <pre id="tplbody"></pre>
+    <div class="acts">
+      <a class="btn" id="tplmail" href="#">E-Mail öffnen</a>
+      <button type="button" class="btn alt" id="tplcopy">Text kopieren</button>
+      <button type="button" class="btn x" id="tplclose">Schließen</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // Bestell-Ziele: hier die Shop-Adressen eintragen. Leer = Knopf ist noch nicht aktiv.
+  var SHOP={set:'',posters:'',card:{},poster:{}};
+  var PRICE={card:'3,50 €',poster:'39 €'};
+  // Bestelladresse: hier eintragen, dann füllt sich die Vorlage und der Mail-Link von selbst.
+  var ORDER_MAIL='hello@rasmusbreyer.de';
+  var FORMAT={
+    card:{name:'Postkarte',line:'Postkarte',price:'3,50 € pro Stück',ship:'1,80 €'},
+    poster:{name:'Poster',line:'Poster 30 × 40 cm, ohne Rahmen',price:'39 € pro Stück',ship:'5,90 €'},
+    set:{name:'Postkarten-Set',line:'Postkarten-Set, alle acht Motive',price:'24 € pro Set',ship:'1,80 €'}
+  };
+  var dlg=document.getElementById('tpl');
+  function openTemplate(title,kind){
+    var f=FORMAT[kind];
+    var subject='Bestellung WILDMUC: '+(kind==='set'?'Postkarten-Set':title+' ('+f.name+')');
+    var body='Hallo,\n\nich möchte bestellen:\n\n'+
+      (kind==='set'?'':'Motiv: '+title+'\n')+
+      'Format: '+f.line+'\nStückzahl: 1\nPreis: '+f.price+', zuzüglich Versand '+f.ship+'\n\n'+
+      'Versand oder Abholung in München-Untersendling: \n\n'+
+      'Lieferadresse (bei Versand):\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\nViele Grüße\n';
+    document.getElementById('tplsub').textContent=subject;
+    document.getElementById('tplbody').textContent=body;
+    var to=document.getElementById('tplto');
+    to.textContent=ORDER_MAIL;
+    document.getElementById('tplmail').href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    document.getElementById('tplcopy').textContent='Text kopieren';
+    if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
+  }
+  document.getElementById('tplclose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(ev){if(ev.target===dlg){dlg.close();}});
+  document.getElementById('tplcopy').addEventListener('click',function(){
+    var btn=this,txt='Betreff: '+document.getElementById('tplsub').textContent+'\n\n'+document.getElementById('tplbody').textContent;
+    function done(ok){btn.textContent=ok?'Kopiert':'Bitte Text markieren und kopieren';}
+    try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}
+  });
+  document.getElementById('orderset').addEventListener('click',function(){openTemplate('','set');});
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  // Jede Grafik bekommt eigene IDs, damit sich Filter und Masken der Motive nicht in die Quere kommen.
+  function scope(html,p){
+    var ids=[],m,re=/\sid="([^"]+)"/g;
+    while((m=re.exec(html))){ids.push(m[1]);}
+    ids.forEach(function(id){
+      var e=esc(id);
+      html=html.replace(new RegExp('\\sid="'+e+'"','g'),' id="'+p+id+'"')
+               .replace(new RegExp('#'+e+'(?=[)"\'&])','g'),'#'+p+id);
+    });
+    return html;
+  }
+  function flat(html){
+    return html.replace(/<h1[\s\S]*?<\/h1>/g,'')
+               .replace(/\sfilter="url\([^"]*\)"/g,'')
+               .replace(/filter:\s*url\([^;"]*\);?/g,'');
+  }
+  function fitPrint(el){
+    if(el.classList.contains('print')){el=el.querySelector('.front');}
+    var inner=el.firstElementChild;
+    if(inner&&!inner.classList.contains('miss')){inner.style.transform='scale('+(el.clientWidth/(parseFloat(inner.style.width)||800))+')';}
+  }
+  function fitBack(el){
+    var inner=el.firstElementChild;
+    if(!inner||inner.tagName==='IMG'){return;}
+    // Ausschnitt: die Bildfläche der Karte, ohne Titel und Signatur.
+    var svg=inner.querySelector('svg');
+    var fw=parseFloat(svg.getAttribute('width'))||740,fh=parseFloat(svg.getAttribute('height'))||881;
+    var cx=(parseFloat(svg.style.left)||0)+fw/2,cy=(parseFloat(svg.style.top)||0)+fh/2;
+    var W=el.clientWidth,H=el.clientHeight,s=Math.max(W/(fw*0.93),H/(fh*0.93));
+    inner.style.transform='translate('+(W/2-cx*s)+'px,'+(H/2-cy*s)+'px) scale('+s+')';
+  }
+  var ro=('ResizeObserver' in window)?new ResizeObserver(function(es){
+    es.forEach(function(e){if(e.target.classList.contains('back')){fitBack(e.target);}else{fitPrint(e.target);}});
+  }):null;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.piece'),function(sec,i){
+    var print=sec.querySelector('.print'),back=sec.querySelector('.back');
+    var title=sec.querySelector('h2').textContent;
+    var key=sec.getAttribute('data-src').replace(/^.*\/|\.html$/g,'');
+    var note=sec.querySelector('.note'),stage=sec.querySelector('.stage'),poster=sec.querySelector('.poster');
+    var pick=document.createElement('div');
+    pick.className='pick';pick.setAttribute('role','group');pick.setAttribute('aria-label','Format wählen');
+    pick.innerHTML='<button type="button" class="opt on" data-v="card" aria-pressed="true">Postkarte</button><button type="button" class="opt" data-v="poster" aria-pressed="false">Poster</button>';
+    var price=document.createElement('span');price.className='price';
+    var buy=document.createElement('a');
+    buy.className='buy';buy.setAttribute('data-order','item');
+    var posterLoaded=false,current='card';
+    buy.addEventListener('click',function(ev){if(buy.getAttribute('href')==='#bestellen'){ev.preventDefault();ev.stopPropagation();openTemplate(title,current);}});
+    function choose(v){
+      Array.prototype.forEach.call(pick.children,function(b){var on=b.getAttribute('data-v')===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+      stage.classList.toggle('as-poster',v==='poster');
+      buy.textContent=(v==='poster'?'Poster':'Postkarte')+' bestellen';
+      price.textContent=PRICE[v];
+      var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
+      current=v;
+      if(url){buy.href=url;buy.target='_blank';buy.rel='noopener';}else{buy.href='#bestellen';buy.removeAttribute('target');}
+      if(v==='poster'&&!posterLoaded){
+        posterLoaded=true;
+        // Das Poster ist die Art-Print-Fassung des Motivs, gezeigt im Rahmen an einer neutralen Wand.
+        fetch('posters/'+key+'.html').then(function(r){if(!r.ok){throw new Error(r.status);}return r.text();}).then(function(txt){
+          var root=new DOMParser().parseFromString(txt,'text/html').querySelector('x-dc > div');
+          poster.innerHTML=scope(root.outerHTML,'p'+i+'-');
+          fitPrint(poster);if(ro){ro.observe(poster);}
+        }).catch(function(){posterLoaded=false;});
+      }
+    }
+    pick.addEventListener('click',function(ev){var b=ev.target.closest('.opt');if(b){choose(b.getAttribute('data-v'));}});
+    var anchor=note.querySelector('.draft');
+    note.insertBefore(pick,anchor);note.insertBefore(price,anchor);note.insertBefore(buy,anchor);
+    choose('card');
+    // Vorder- und Rückseite der Karte
+    var q=sec.getAttribute('data-map');
+    var place=sec.getAttribute('data-place');
+    var where=place;
+    if(q){
+      // Der Maps-Link gehört zur Webseite, nicht auf die gedruckte Karte: die Ortszeile unter dem Titel führt zu Google Maps.
+      var sub=note.querySelector('.caps');
+      var map=document.createElement('a');
+      map.className='maplink';map.textContent=sub.textContent+' ↗';
+      map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);map.target='_blank';map.rel='noopener';
+      map.title='Ort auf Google Maps öffnen';
+      sub.textContent='';sub.appendChild(map);
+    }
+    var rear='<div class="pc"><div class="l"><p class="brand">wildmuc.de</p><div><svg class="wv" viewBox="0 0 120 12" aria-hidden="true"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="#C4623A" stroke-width="2.5" stroke-linecap="round"></path></svg><p class="name">'+title+'</p><p class="where">'+where+'</p></div></div>'+
+      '<div class="r"><div class="stamp"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg><span>2027</span></div><div class="addr">'+
+      '<p class="ln"></p><p class="ln"></p><p class="ln"></p><p class="ln"></p>'+
+      '</div></div></div>';
+    print.innerHTML='<div class="flip"><div class="face front"></div><div class="face rear">'+rear+'</div></div>';
+    var front=print.querySelector('.front');
+    print.setAttribute('role','button');print.tabIndex=0;print.setAttribute('aria-pressed','false');
+    print.setAttribute('aria-label',title+': Karte umdrehen und Ort zeigen');
+    function turn(){var t=print.classList.toggle('turned');print.setAttribute('aria-pressed',t?'true':'false');}
+    print.addEventListener('click',function(ev){if(ev.target.closest('a')){return;}turn();});
+    print.addEventListener('keydown',function(ev){if(ev.target!==print){return;}if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();turn();}});
+    sec.id='motiv-'+(i+1);
+    var thumb=document.createElement('a');
+    thumb.className='thumb';thumb.href='#motiv-'+(i+1);thumb.setAttribute('aria-label',title);thumb.title=title;
+    thumb.addEventListener('click',function(ev){ev.preventDefault();sec.scrollIntoView({behavior:'smooth',block:'start'});});
+    document.getElementById('strip').appendChild(thumb);
+    fetch(sec.getAttribute('data-src')).then(function(r){
+      if(!r.ok){throw new Error(r.status);}
+      return r.text();
+    }).then(function(txt){
+      var doc=new DOMParser().parseFromString(txt,'text/html');
+      var root=doc.querySelector('x-dc > div');
+      if(!root){throw new Error('kein Motiv');}
+      var html=root.outerHTML;
+      front.innerHTML=scope(html,'m'+i+'-');
+      fitPrint(print);
+      thumb.innerHTML=scope(html,'t'+i+'-');
+      fitPrint(thumb);
+      if(ro){ro.observe(thumb);}
+      var photo=sec.getAttribute('data-photo');
+      if(photo){
+        // Sobald ein Originalfoto hinterlegt ist, liegt es unscharf und schwarz-weiß hinter dem Druck.
+        var img=new Image();img.alt='';img.src=photo;back.classList.add('photo');back.appendChild(img);
+      }else{
+        back.innerHTML=scope(flat(html),'b'+i+'-');
+        fitBack(back);
+      }
+      if(ro){ro.observe(print);ro.observe(back);}
+    }).catch(function(){
+      front.innerHTML='<div class="miss">'+title+'</div>';
+    });
+  });
+  // Sprunglinks innerhalb der Seite: Abschnitt öffnen und hinscrollen
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[href^="#"]');if(!a){return;}
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t){return;}
+    ev.preventDefault();
+    if(t.tagName==='DETAILS'){t.open=true;}
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  if(!ro){window.addEventListener('resize',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.print,.thumb'),fitPrint);
+    Array.prototype.forEach.call(document.querySelectorAll('.back'),fitBack);
+  });}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In the Wind – Art Print</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 900px; height: 1200px; box-sizing: border-box; background: #EFE6D2; overflow: hidden; font-family: 'Josefin Sans', sans-serif">
+<svg viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Linocut-style illustration: golden reed plumes leaning in the wind in front of a low sun and a blue sky with a contrail" style="position: absolute; left: 0; top: 0; display: block">
+<defs>
+<filter id="rough4" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="31" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+<filter id="speck4" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="12" result="n"></feTurbulence>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0.937  0 0 0 0 0.902  0 0 0 0 0.824  13 0 0 0 -8.1" result="dots"></feColorMatrix>
+<feComposite in="dots" in2="SourceGraphic" operator="in"></feComposite>
+</filter>
+<filter id="inktext4" x="-5%" y="-10%" width="110%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="warp"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"></feDisplacementMap>
+<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="grain"></feTurbulence>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  13 0 0 0 -8.1" result="dots"></feColorMatrix>
+<feComposite in="cut" in2="dots" operator="out"></feComposite>
+</filter>
+<clipPath id="frame4"><rect x="150" y="170" width="600" height="720"></rect></clipPath>
+<g id="plume">
+<path d="M0,0 C-10,-50 10,-120 60,-170 C75,-110 70,-50 30,10 C18,22 6,14 0,0 Z"></path>
+<path d="M10,-12 C12,-60 28,-110 54,-150" fill="none" stroke-width="3"></path>
+<path d="M24,0 C42,-40 56,-80 62,-128" fill="none" stroke-width="3"></path>
+</g>
+</defs>
+<g filter="url(#rough4)">
+<g clip-path="url(#frame4)" stroke="#EFE6D2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="150" y="170" width="600" height="190" fill="#5F7F98" stroke="none"></rect>
+<rect x="150" y="360" width="600" height="170" fill="#86A3B5" stroke="none"></rect>
+<rect x="150" y="530" width="600" height="130" fill="#C3CFCF" stroke="none"></rect>
+<rect x="150" y="660" width="600" height="110" fill="#F1D2B0" stroke="none"></rect>
+<line x1="150" y1="360" x2="750" y2="360"></line>
+<line x1="150" y1="530" x2="750" y2="530"></line>
+<line x1="150" y1="660" x2="750" y2="660"></line>
+<line x1="150" y1="212" x2="750" y2="322" stroke-width="9"></line>
+<line x1="190" y1="430" x2="300" y2="430" stroke-width="4"></line>
+<line x1="560" y1="590" x2="700" y2="590" stroke-width="4"></line>
+<line x1="210" y1="600" x2="290" y2="600" stroke-width="4"></line>
+<circle cx="470" cy="470" r="80" fill="#F6DDA0" stroke="none"></circle>
+<circle cx="470" cy="470" r="46" fill="#FBF1CF"></circle>
+<path d="M150,765 C230,745 300,770 380,758 C470,744 540,768 620,756 C680,748 720,760 750,754 L750,800 L150,800 Z" fill="#5A5F36"></path>
+<rect x="150" y="792" width="600" height="110" fill="#3E4226" stroke="none"></rect>
+<g fill="none" stroke="#2B2A1E" stroke-width="5">
+<path d="M440,900 Q450,500 462,170" stroke-width="4"></path>
+<path d="M170,900 Q170,720 200,640"></path>
+<path d="M200,900 Q215,600 290,470"></path>
+<path d="M260,900 Q280,650 350,500"></path>
+<path d="M330,900 Q340,800 370,740"></path>
+<path d="M400,900 Q420,760 450,650"></path>
+<path d="M470,900 Q500,780 540,690"></path>
+<path d="M520,900 Q560,620 640,400"></path>
+<path d="M610,900 Q630,660 665,520"></path>
+<path d="M690,900 Q700,800 715,720"></path>
+</g>
+<g stroke-width="4">
+<use href="#plume" fill="#D9B46A" transform="translate(200,640) scale(0.8)"></use>
+<use href="#plume" fill="#E8CF94" transform="translate(290,470) scale(1.1)"></use>
+<use href="#plume" fill="#D9B46A" transform="translate(350,500) rotate(10) scale(1)"></use>
+<use href="#plume" fill="#B8935A" transform="translate(370,740) scale(0.7)"></use>
+<use href="#plume" fill="#E8CF94" transform="translate(450,650) rotate(-6) scale(0.85)"></use>
+<use href="#plume" fill="#D9B46A" transform="translate(540,690) scale(0.8)"></use>
+<use href="#plume" fill="#E8CF94" transform="translate(640,400) scale(1.3)"></use>
+<use href="#plume" fill="#B8935A" transform="translate(665,520) rotate(8) scale(1.05)"></use>
+<use href="#plume" fill="#D9B46A" transform="translate(715,720) scale(0.75)"></use>
+</g>
+<g fill="none" stroke="#5A5F36" stroke-width="5">
+<path d="M230,900 Q240,850 225,810"></path>
+<path d="M300,900 Q295,850 315,815"></path>
+<path d="M560,900 Q570,850 555,820"></path>
+<path d="M650,900 Q645,860 665,825"></path>
+</g>
+</g>
+</g>
+<rect x="150" y="170" width="600" height="720" fill="#EFE6D2" filter="url(#speck4)" opacity="0.7"></rect>
+</svg>
+<h1 style="position: absolute; left: 90px; top: 960px; width: 720px; margin: 0; text-align: center; font-size: 65px; line-height: 1.25; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: transparent; background-image: linear-gradient(90deg, #3F6A86 12%, #A9792E 55%, #3E4226 92%); filter: url(#inktext4); -webkit-background-clip: text; background-clip: text">QUITEHORIZON</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
