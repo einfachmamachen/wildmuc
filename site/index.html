@@ -533,7 +533,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 <style>
 .real{position:fixed;left:20px;bottom:20px;z-index:20;width:min(320px,calc(100vw - 40px));padding:18px 18px 16px;background:#FBF7EE;border:1px solid var(--line);box-shadow:0 2px 3px rgba(40,30,20,.2),0 22px 44px -18px rgba(40,30,20,.5);transform:rotate(-1.2deg);animation:realin .7s cubic-bezier(.3,.7,.2,1) 1.2s both}
 .real[hidden]{display:none}
-.real.bye{opacity:0;transform:translateY(12px) rotate(-1.2deg);transition:opacity .4s,transform .4s}
+.real.bye{opacity:0;transform:translateY(8px) rotate(-1.2deg);transition:opacity .15s,transform .15s}
 @keyframes realin{from{opacity:0;transform:translateY(18px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
 .real .st{float:right;margin:-4px -2px 6px 12px;width:44px;height:54px;border:1.5px dashed #B9A88C;display:flex;align-items:center;justify-content:center;transform:rotate(4deg)}
 .real .st svg{width:34px;height:auto}
@@ -601,7 +601,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   // Hinweis „Stay real": Es wird bewusst nichts im Browser gespeichert, auch nicht, dass der Hinweis geschlossen wurde.
   (function(){
     var box=document.getElementById('real');
-    function bye(){if(box.hidden){return;}box.classList.add('bye');setTimeout(function(){box.hidden=true;},450);}
+    function bye(){if(box.hidden){return;}box.classList.add('bye');setTimeout(function(){box.hidden=true;},160);}
     document.getElementById('realok').addEventListener('click',bye);
     setTimeout(bye,16000);
   })();
