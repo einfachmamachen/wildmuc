@@ -304,8 +304,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .walls button[aria-pressed="true"]{outline:2px solid var(--terra);outline-offset:2px}
 .walls button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wall::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
-.frame{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);padding:2.2%;background:#2B2724;box-shadow:0 2px 3px rgba(40,30,20,.3),0 26px 40px -18px rgba(40,30,20,.55)}
-.poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.frame{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);padding:2.4%;background-color:#C9A06C;background-image:repeating-linear-gradient(92deg,rgba(110,70,30,.10) 0 1px,rgba(255,240,210,.07) 1px 3px,rgba(110,70,30,.05) 3px 7px,rgba(255,240,210,0) 7px 13px),linear-gradient(135deg,#D6B07C 0%,#C39A65 45%,#CDA672 70%,#B88D58 100%);box-shadow:inset 0 0 0 1px rgba(90,58,26,.35),inset 0 1px 0 rgba(255,236,200,.5),0 2px 3px rgba(40,30,20,.25),0 26px 40px -18px rgba(40,30,20,.5)}
+.poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px rgba(80,50,22,.4),inset 0 2px 5px rgba(40,25,10,.28)}
 .poster>div{position:absolute;left:0;top:0;transform-origin:0 0}
 .spec{position:absolute;left:14px;right:136px;bottom:14px;height:46px;display:flex;align-items:center;margin:0;text-align:left;line-height:1.5;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--spec)}
 .turn{position:absolute;right:14px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#FBF7EE;color:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(40,30,20,.25),0 10px 20px -8px rgba(40,30,20,.5);transition:opacity .45s,transform .3s;animation:nudge 7s ease-in-out 2s infinite}
