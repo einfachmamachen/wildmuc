@@ -268,6 +268,12 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .poster>div{position:absolute;left:0;top:0;transform-origin:0 0}
 .spec{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--spec)}
+.turn{position:absolute;right:14px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#FBF7EE;color:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(40,30,20,.25),0 10px 20px -8px rgba(40,30,20,.5);transition:opacity .45s,transform .3s;animation:nudge 7s ease-in-out 2s infinite}
+.turn svg{width:24px;height:24px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.turn:hover svg,.turn.on svg{transform:rotate(180deg)}
+.turn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes nudge{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-18deg)}93%{transform:rotate(14deg)}97%{transform:rotate(-6deg)}}
+.stage.as-poster .turn{opacity:0;pointer-events:none}
 .stage.as-poster .wall{opacity:1;pointer-events:auto}
 .stage.as-poster .back,.stage.as-poster .print{opacity:0;pointer-events:none}
 .maplink{color:inherit;text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:2px}
@@ -453,6 +459,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   .spec{font-size:10px;letter-spacing:.14em;bottom:6%}
   .walls{right:12px;top:12px;gap:12px}
   .walls button{width:30px;height:30px}
+  .turn{right:10px;bottom:10px}
   .order{padding:44px 20px 20px}
   .order h2{font-size:30px}
   .btn{padding:15px 20px 12px}
@@ -633,8 +640,12 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var front=print.querySelector('.front');
     print.setAttribute('role','button');print.tabIndex=0;print.setAttribute('aria-pressed','false');
     print.setAttribute('aria-label',title+': Karte umdrehen und Ort zeigen');
-    function turn(){var t=print.classList.toggle('turned');print.setAttribute('aria-pressed',t?'true':'false');}
-    print.addEventListener('click',function(ev){if(ev.target.closest('a')){return;}turn();});
+    var tb=document.createElement('button');tb.type='button';tb.className='turn';tb.title='Karte umdrehen';tb.setAttribute('aria-label',title+': Karte umdrehen');
+    tb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.6 7.6 0 0 1 13.2-4.2"></path><path d="M18.4 3.2v4h-4"></path><path d="M19.5 13a7.6 7.6 0 0 1-13.2 4.2"></path><path d="M5.6 20.8v-4h4"></path></g></svg>';
+    sec.querySelector('.stage').appendChild(tb);
+    function turn(){var t=print.classList.toggle('turned');print.setAttribute('aria-pressed',t?'true':'false');tb.classList.toggle('on',t);}
+    tb.addEventListener('click',turn);
+    print.addEventListener('click',function(ev){if(ev.target.closest('a')){return;}turn();if(ev.detail>0){print.blur();}});
     print.addEventListener('keydown',function(ev){if(ev.target!==print){return;}if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();turn();}});
     sec.id='motiv-'+(i+1);
     var thumb=document.createElement('a');
