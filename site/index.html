@@ -401,6 +401,12 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .frame{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);padding:2.4%;background-color:#C9A06C;background-image:repeating-linear-gradient(92deg,rgba(110,70,30,.10) 0 1px,rgba(255,240,210,.07) 1px 3px,rgba(110,70,30,.05) 3px 7px,rgba(255,240,210,0) 7px 13px),linear-gradient(135deg,#D6B07C 0%,#C39A65 45%,#CDA672 70%,#B88D58 100%);box-shadow:inset 0 0 0 1px rgba(90,58,26,.35),inset 0 1px 0 rgba(255,236,200,.5),0 2px 3px rgba(40,30,20,.25),0 26px 40px -18px rgba(40,30,20,.5)}
 .poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px rgba(80,50,22,.4),inset 0 2px 5px rgba(40,25,10,.28)}
 .poster>div{position:absolute;left:0;top:0;transform-origin:0 0}
+.poster{cursor:zoom-in}
+.lens{position:absolute;z-index:4;width:36%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none;background:var(--paper);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .18s,transform .22s cubic-bezier(.3,1.3,.5,1);box-shadow:0 0 0 3px #F4ECDD,0 0 0 4px rgba(80,50,22,.45),0 16px 30px -10px rgba(40,30,20,.55)}
+.lens.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lens .mv{position:absolute;left:0;top:0;will-change:transform}
+.lens .mv>div{transform-origin:0 0}
+@media (hover:none){.poster{cursor:auto}}
 .spec{position:absolute;left:14px;right:136px;bottom:14px;height:46px;display:flex;align-items:center;margin:0;text-align:left;line-height:1.5;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--spec)}
 .turn{position:absolute;right:14px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#FBF7EE;color:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(40,30,20,.25),0 10px 20px -8px rgba(40,30,20,.5);transition:opacity .45s,transform .3s;animation:nudge 7s ease-in-out 2s infinite}
 .turn svg{width:24px;height:24px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
@@ -828,6 +834,28 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     note.insertBefore(row,anchor);note.insertBefore(go,anchor);
     choose('card');
     choosers.push(choose);
+    // Lupe: fährt die Maus über das gerahmte Poster, zeigt ein runder Ausschnitt das Motiv vergrößert.
+    (function(){
+      var lens=null,mv=null,Z=2.6;
+      function build(){
+        var src=poster.firstElementChild;if(!src){return false;}
+        lens=document.createElement('div');lens.className='lens';lens.setAttribute('aria-hidden','true');
+        mv=document.createElement('div');mv.className='mv';
+        var c=src.cloneNode(true);c.style.transform='';mv.appendChild(c);lens.appendChild(mv);wallEl.appendChild(lens);
+        return true;
+      }
+      poster.addEventListener('pointermove',function(ev){
+        if(ev.pointerType==='touch'){return;}
+        if(!lens&&!build()){return;}
+        var pr=poster.getBoundingClientRect(),wr=wallEl.getBoundingClientRect();
+        var x=ev.clientX-pr.left,y=ev.clientY-pr.top,k=pr.width/900*Z,R=lens.offsetWidth/2;
+        mv.firstChild.style.transform='scale('+k+')';
+        mv.style.transform='translate('+(R-x*Z)+'px,'+(R-y*Z)+'px)';
+        lens.style.left=(ev.clientX-wr.left)+'px';lens.style.top=(ev.clientY-wr.top)+'px';
+        lens.classList.add('on');
+      });
+      poster.addEventListener('pointerleave',function(){if(lens){lens.classList.remove('on');}});
+    })();
     // Vorder- und Rückseite der Karte
     var q=sec.getAttribute('data-map');
     var place=sec.getAttribute('data-place');
