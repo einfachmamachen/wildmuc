@@ -355,6 +355,20 @@ html[lang="en"] .enonly{display:block}
 .prices div{display:flex;justify-content:space-between;gap:20px;padding:9px 0 7px;border-bottom:1px solid var(--line);text-align:left}
 .prices dt{font-weight:300}
 .prices dd{margin:0;font-weight:400;white-space:nowrap}
+.order{max-width:760px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 0}
+.offer{background:#FBF7EE;padding:24px 14px 20px;box-shadow:0 1px 2px rgba(40,30,20,.18),0 14px 24px -16px rgba(40,30,20,.45)}
+.offer:nth-child(1){transform:rotate(-1.2deg)}.offer:nth-child(3){transform:rotate(1.2deg)}
+.offer svg{width:64px;height:64px;color:var(--ink)}
+.offer h3{font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin:8px 0 0}
+.order .offer .amt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.1;color:var(--terra);margin:6px 0 4px;white-space:nowrap}
+.order .offer .det{font-size:13.5px;line-height:1.45;color:var(--soft);max-width:14em}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:38px 0 0;padding:0}
+.facts li{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--soft)}
+.facts svg{width:32px;height:32px;color:var(--sea)}
+.facts strong{display:block;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.order .steps{max-width:560px;margin-left:auto;margin-right:auto}
+@media (max-width:640px){.offers{grid-template-columns:1fr;max-width:280px;margin-left:auto;margin-right:auto}.facts{grid-template-columns:repeat(2,1fr)}}
 .order .fine{font-size:13px;color:var(--soft);margin-top:14px}
 .free{display:inline-block;vertical-align:middle;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);border:1px solid var(--terra);padding:6px 9px 4px;transform:rotate(-2deg)}
 .free[hidden]{display:none}
@@ -414,14 +428,34 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 <section class="order" id="bestellen">
   <p class="caps" data-en="Take one home">Mitnehmen</p>
   <h2 data-en="Order your Munich postcard collection">Bestell deine Munich-Postkarten-Kollektion</h2>
-  <p data-en="Fourteen motifs. Eight cards of your choice as a set, or any motif on its own, as a card or a poster.">Vierzehn Motive. Acht Karten nach Wahl als Set, oder jedes Motiv einzeln, als Karte oder als Poster.</p>
-  <p class="quality" data-en="&lt;strong&gt;Fine art print.&lt;/strong&gt; Every poster is a twelve-colour giclée print on matte artist paper. It is printed individually for you, usually in Germany."><strong>Fine-Art-Druck.</strong> Jedes Poster entsteht als Giclée-Druck mit zwölf Farben auf mattem Künstlerpapier. Es wird einzeln für dich gedruckt, in der Regel in Deutschland.</p>
-  <dl class="prices">
-    <div><dt data-en="Single postcard">Postkarte einzeln</dt><dd data-en="€3.50">3,50 €</dd></div>
-    <div><dt data-en="Postcard set, eight motifs of your choice">Postkarten-Set, acht Motive nach Wahl</dt><dd data-en="€24">24 €</dd></div>
-    <div><dt data-en="Poster 30 × 40 cm, unframed, shipping included">Poster 30 × 40 cm, ohne Rahmen, Versand inklusive</dt><dd data-en="€39">39 €</dd></div>
-  </dl>
-  <p class="fine" data-en="Final prices. No VAT is charged (§ 19 UStG, German small-business rule).&lt;br&gt;Launch offer until 31 March 2027: posters ship free. Postcards only: €1.80 shipping per order.&lt;br&gt;Shipping within Germany, or free pickup in Munich-Untersendling.&lt;br&gt;Printed only once you order, shipped after payment has arrived.">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Startangebot bis 31.03.2027: Poster mit kostenlosem Versand. Nur Postkarten: 1,80 € Versand pro Bestellung.<br>Oder kostenlos abholen in München-Untersendling.<br>Gedruckt wird erst auf deine Bestellung, verschickt nach Zahlungseingang.</p>
+  <p data-en="Fifteen motifs, each as a card or a poster.">Fünfzehn Motive, jedes als Karte oder als Poster.</p>
+  <div class="offers">
+    <div class="offer">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="44" height="30" rx="2" transform="rotate(-5 32 33)"></rect><g transform="rotate(-5 32 33)"><path d="M33 24v18M38 30h11M38 35h11M38 40h7"></path><rect x="42" y="21.5" width="7" height="6" stroke="var(--terra)"></rect></g></svg>
+      <h3 data-en="Postcard">Postkarte</h3>
+      <p class="amt" data-en="€3.50">3,50 €</p>
+      <p class="det" data-en="single, any motif">einzeln, jedes Motiv</p>
+    </div>
+    <div class="offer">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="16" width="40" height="28" rx="2" transform="rotate(8 34 30)"></rect><rect x="12" y="19" width="40" height="28" rx="2" transform="rotate(-2 32 33)" fill="var(--sand)"></rect><rect x="10" y="22" width="40" height="28" rx="2" transform="rotate(-10 30 36)" fill="var(--sand)"></rect><text x="30" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="var(--terra)" stroke="none" transform="rotate(-10 30 36)">8</text></svg>
+      <h3 data-en="Postcard set">Postkarten-Set</h3>
+      <p class="amt" data-en="€24">24 €</p>
+      <p class="det" data-en="eight motifs of your choice">acht Motive nach Wahl</p>
+    </div>
+    <div class="offer">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="8" width="30" height="40" rx="1.5"></rect><rect x="22" y="13" width="20" height="24" stroke="var(--terra)"></rect><path d="M23 42h12"></path><path d="M12 56h40" stroke="var(--line)"></path></svg>
+      <h3>Poster</h3>
+      <p class="amt" data-en="€39">39 €</p>
+      <p class="det" data-en="30 × 40 cm, unframed, shipping included">30 × 40 cm, ohne Rahmen, Versand inklusive</p>
+    </div>
+  </div>
+  <ul class="facts">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="5"></circle><circle cx="21" cy="12" r="5"></circle><circle cx="16" cy="20" r="5"></circle></svg><span data-en="&lt;strong&gt;Fine art print&lt;/strong&gt;Posters as twelve-colour giclée on matte artist paper"><strong>Fine-Art-Druck</strong>Poster als Giclée mit zwölf Farben auf mattem Künstlerpapier</span></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5h14v7M9 22H6v-10h20v10h-3"></path><rect x="9" y="18" width="14" height="9"></rect></svg><span data-en="&lt;strong&gt;Printed for you&lt;/strong&gt;Only once you order, usually in Germany"><strong>Für dich gedruckt</strong>Erst auf deine Bestellung, in der Regel in Deutschland</span></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"></path><circle cx="9" cy="23.5" r="2.5" fill="var(--sand)"></circle><circle cx="23" cy="23.5" r="2.5" fill="var(--sand)"></circle></svg><span data-en="&lt;strong&gt;Shipping&lt;/strong&gt;Posters ship free until 31 March 2027. Postcards only: €1.80 per order. Within Germany."><strong>Versand</strong>Poster bis 31.03.2027 kostenlos. Nur Postkarten: 1,80 € pro Bestellung. Innerhalb Deutschlands.</span></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28c6-7 9-11 9-15a9 9 0 0 0-18 0c0 4 3 8 9 15z"></path><circle cx="16" cy="13" r="3"></circle></svg><span data-en="&lt;strong&gt;Pickup&lt;/strong&gt;Free in Munich-Untersendling"><strong>Abholen</strong>Kostenlos in München-Untersendling</span></li>
+  </ul>
+  <p class="fine" data-en="Final prices. No VAT is charged (§ 19 UStG, German small-business rule). Shipped after payment has arrived.">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Verschickt wird nach Zahlungseingang.</p>
   <div class="btns"><button type="button" class="btn" id="orderset" data-en="Order postcard set">Postkarten-Set bestellen</button></div>
   <h3 class="sub" data-en="How to order">So bestellst du</h3>
   <ol class="steps">
