@@ -107,6 +107,11 @@ html[lang="en"] .enonly{display:block}
   <h1 class="word">WILDMUC</h1>
   <p class="lead tag" data-en="Small wonders <i>·</i> wild places <i>·</i> Munich">Kleine Wunder <i>·</i> wilde Orte <i>·</i> München</p>
   <p class="hand staywild">Stay wild!<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3,7 C14,1 22,11 34,6 S54,1 66,6 S88,11 98,5 S112,4 117,6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-s)"></path></svg></p>
+  <div class="mode" id="mode" role="group" aria-label="Format für alle Motive">
+    <span class="knob" aria-hidden="true"></span>
+    <button type="button" data-v="card" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1.2"></rect><path d="M12 9v6M14.5 10.5h3.5M14.5 13h3.5"></path><rect x="5.6" y="8.4" width="3.4" height="3.8"></rect></svg><span data-en="Postcards">Postkarten</span></button>
+    <button type="button" data-v="poster" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1"></rect><rect x="8.6" y="6.2" width="6.8" height="8.6"></rect><path d="M8.8 17.4h4"></path></svg><span>Poster</span></button>
+  </div>
   <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
 </header>
 
@@ -359,6 +364,14 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .buy:hover,.buy:focus-visible{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 -1 12 4 T24 4' fill='none' stroke='%23C4623A' stroke-width='1.6'/%3E%3C/svg%3E") left bottom/24px 8px repeat-x;animation:aloha .7s linear infinite}
 @keyframes aloha{to{background-position-x:24px}}
 .buy:hover{color:var(--terra)}
+.mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:26px auto 0;padding:4px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 5px rgba(60,40,20,.08)}
+.mode .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.3,1.3,.5,1);box-shadow:0 3px 8px -3px rgba(40,30,20,.5)}
+.mode.at-poster .knob{transform:translateX(100%)}
+.mode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);background:none;border:0;border-radius:999px;padding:11px 22px 9px;cursor:pointer;transition:color .3s}
+.mode button[aria-pressed="true"]{color:var(--sand)}
+.mode button svg{width:19px;height:19px;margin-top:-2px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mode button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.mode .knob{transition:none}}
 .pick{display:inline-flex;border:1px solid var(--ink)}
 .opt{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;padding:10px 14px 8px;cursor:pointer}
 .opt.on{background:var(--ink);color:var(--sand)}
@@ -623,7 +636,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   })();
   // Bestell-Ziele: hier die Shop-Adressen eintragen. Leer = Knopf ist noch nicht aktiv.
   // Sprache: Deutsch oder Englisch. Gespeichert wird nichts; die Wahl steht höchstens als ?lang=en in der Adresse.
-  var LANG='de',langHooks=[];
+  var LANG='de',langHooks=[],choosers=[];
   function T(de,en){return LANG==='en'?en:de;}
   var SHOP={set:'',posters:'',card:{},poster:{}};
   var PRICE={de:{card:'3,50 €',poster:'39 €'},en:{card:'€3.50',poster:'€39'}};
@@ -759,6 +772,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var go=document.createElement('div');go.className='go';go.appendChild(buy);
     note.insertBefore(row,anchor);note.insertBefore(go,anchor);
     choose('card');
+    choosers.push(choose);
     // Vorder- und Rückseite der Karte
     var q=sec.getAttribute('data-map');
     var place=sec.getAttribute('data-place');
@@ -838,6 +852,17 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     if(t.tagName==='DETAILS'){t.open=true;}
     t.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  // Schalter im Kopf: stellt alle Motive gemeinsam auf Postkarte oder Poster. Einzeln umschalten geht weiterhin.
+  (function(){
+    var mode=document.getElementById('mode');
+    mode.addEventListener('click',function(ev){
+      var b=ev.target.closest('button');if(!b){return;}
+      var v=b.getAttribute('data-v');
+      mode.classList.toggle('at-poster',v==='poster');
+      Array.prototype.forEach.call(mode.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      choosers.forEach(function(c){c(v);});
+    });
+  })();
   // Leiste oben: Logo und Schriftzug erscheinen, sobald das große Logo aus dem Bild gescrollt ist.
   (function(){
     var bar=document.getElementById('bar'),word=document.querySelector('.word');
