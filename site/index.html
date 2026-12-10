@@ -105,9 +105,8 @@ html[lang="en"] .enonly{display:block}
     </g>
   </svg>
   <h1 class="word">WILDMUC</h1>
-  <p class="lead" data-en="Discovering small wonders and wild places in and around Munich, together.">Gemeinsam kleine Wunder und wilde Orte in und um München entdecken.</p>
-  <p class="lead" data-en="Discover wild Munich: take a piece of it home, or send it out into the world with a card.">Entdecke das wilde München: Nimm ein Stück mit nach Hause oder schick es mit einer Karte in die Welt.</p>
-  <p class="hand staywild">Stay wild!</p>
+  <p class="lead tag" data-en="Small wonders <i>·</i> wild places <i>·</i> Munich">Kleine Wunder <i>·</i> wilde Orte <i>·</i> München</p>
+  <p class="hand staywild">Stay wild!<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M3,7 C14,1 22,11 34,6 S54,1 66,6 S88,11 98,5 S112,4 117,6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-s)"></path></svg></p>
   <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
 </header>
 
@@ -121,7 +120,11 @@ html[lang="en"] .enonly{display:block}
 .thumb:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .piece{scroll-margin-top:66px}
 @media (max-width:640px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.staywild{font-size:26px;margin:6px 0 0;color:var(--terra)}
+.lead.tag{font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;margin:18px auto 0;max-width:none;color:var(--soft)}
+.lead.tag i{font-style:normal;color:var(--ochre);margin:0 .35em}
+.staywild{font-size:34px;line-height:1;margin:16px 0 0;color:var(--terra);transform:rotate(-3deg)}
+.staywild svg{display:block;width:104px;height:auto;margin:2px auto 0;color:var(--sea)}
+@media (max-width:560px){.lead.tag{font-size:10.5px;letter-spacing:.26em}.staywild{font-size:30px}}
 .wave{display:block;width:120px;margin:20px auto 0;color:var(--line)}
 </style>
 <section class="intro">
