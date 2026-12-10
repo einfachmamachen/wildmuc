@@ -776,7 +776,15 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var box=document.getElementById('real');
     function bye(){if(box.hidden){return;}box.classList.add('bye');setTimeout(function(){box.hidden=true;},160);}
     document.getElementById('realok').addEventListener('click',bye);
-    setTimeout(bye,16000);
+    var tm=setTimeout(bye,16000);
+    // Wer den Datenschutz aufklappt, bekommt das Versprechen noch einmal gezeigt.
+    var ds=document.getElementById('datenschutz');
+    if(ds){ds.addEventListener('toggle',function(){
+      if(!ds.open){return;}
+      clearTimeout(tm);box.hidden=false;
+      requestAnimationFrame(function(){box.classList.remove('bye');});
+      tm=setTimeout(bye,12000);
+    });}
   })();
   // Bestell-Ziele: hier die Shop-Adressen eintragen. Leer = Knopf ist noch nicht aktiv.
   // Sprache: Deutsch oder Englisch. Gespeichert wird nichts; die Wahl steht höchstens als ?lang=en in der Adresse.
