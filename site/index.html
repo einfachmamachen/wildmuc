@@ -348,6 +348,11 @@ html[lang="en"] .enonly{display:block}
 .offer{background:#FBF7EE;padding:24px 14px 20px;box-shadow:0 1px 2px rgba(40,30,20,.18),0 14px 24px -16px rgba(40,30,20,.45)}
 .offer:nth-child(1){transform:rotate(-1.2deg)}.offer:nth-child(3){transform:rotate(1.2deg)}
 .offer svg{width:64px;height:64px;color:var(--ink)}
+.offer[data-act]{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.offer[data-act]:hover,.offer[data-act]:focus-visible{transform:translateY(-4px) rotate(0deg);box-shadow:0 1px 2px rgba(40,30,20,.18),0 22px 30px -16px rgba(40,30,20,.5)}
+.offer[data-act]:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+.offer .cta{margin:14px 0 0;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.offer[data-act="set"] .cta{display:inline-block;background:var(--ink);color:var(--sand);padding:8px 12px 6px}
 .offer h3{font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin:8px 0 0}
 .order .offer .amt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.1;color:var(--terra);margin:6px 0 4px;white-space:nowrap}
 .order .offer .det{font-size:13.5px;line-height:1.45;color:var(--soft);max-width:14em}
@@ -424,23 +429,26 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   <h2 data-en="Order your Munich postcard collection">Bestell deine Munich-Postkarten-Kollektion</h2>
   <p data-en="This is how you take your piece of Munich home, or send it out into the world. Fifteen motifs, each as a card or a poster.">So kannst du dein Stück München mit nach Hause nehmen oder in die Welt versenden. Fünfzehn Motive, jedes als Karte oder als Poster.</p>
   <div class="offers">
-    <div class="offer">
+    <div class="offer" data-act="card" role="button" tabindex="0">
       <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="44" height="30" rx="2" transform="rotate(-5 32 33)"></rect><g transform="rotate(-5 32 33)"><path d="M33 24v18M38 30h11M38 35h11M38 40h7"></path><rect x="42" y="21.5" width="7" height="6" stroke="var(--terra)"></rect></g></svg>
       <h3 data-en="Postcard">Postkarte</h3>
       <p class="amt" data-en="€3.50">3,50 €</p>
       <p class="det" data-en="single, any motif">einzeln, jedes Motiv</p>
+      <p class="cta" data-en="Choose a motif ↑">Motiv wählen ↑</p>
     </div>
-    <div class="offer">
+    <div class="offer" data-act="set" role="button" tabindex="0">
       <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="16" width="40" height="28" rx="2" transform="rotate(8 34 30)"></rect><rect x="12" y="19" width="40" height="28" rx="2" transform="rotate(-2 32 33)" fill="var(--sand)"></rect><rect x="10" y="22" width="40" height="28" rx="2" transform="rotate(-10 30 36)" fill="var(--sand)"></rect><text x="30" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="var(--terra)" stroke="none" transform="rotate(-10 30 36)">8</text></svg>
       <h3 data-en="Postcard set">Postkarten-Set</h3>
       <p class="amt" data-en="€24">24 €</p>
       <p class="det" data-en="eight motifs of your choice">acht Motive nach Wahl</p>
+      <p class="cta" data-en="Order set">Set bestellen</p>
     </div>
-    <div class="offer">
+    <div class="offer" data-act="poster" role="button" tabindex="0">
       <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="8" width="30" height="40" rx="1.5"></rect><rect x="22" y="13" width="20" height="24" stroke="var(--terra)"></rect><path d="M23 42h12"></path><path d="M12 56h40" stroke="var(--line)"></path></svg>
       <h3>Poster</h3>
       <p class="amt" data-en="€39">39 €</p>
       <p class="det" data-en="30 × 40 cm, unframed, shipping included">30 × 40 cm, ohne Rahmen, Versand inklusive</p>
+      <p class="cta" data-en="Choose a motif ↑">Motiv wählen ↑</p>
     </div>
   </div>
   <ul class="facts">
@@ -450,14 +458,6 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28c6-7 9-11 9-15a9 9 0 0 0-18 0c0 4 3 8 9 15z"></path><circle cx="16" cy="13" r="3"></circle></svg><span data-en="&lt;strong&gt;Pickup&lt;/strong&gt;Free in Munich-Untersendling"><strong>Abholen</strong>Kostenlos in München-Untersendling</span></li>
   </ul>
   <p class="fine" data-en="Final prices. No VAT is charged (§ 19 UStG, German small-business rule). Shipped after payment has arrived.">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Verschickt wird nach Zahlungseingang.</p>
-  <div class="btns"><button type="button" class="btn" id="orderset" data-en="Order postcard set">Postkarten-Set bestellen</button></div>
-  <h3 class="sub" data-en="How to order">So bestellst du</h3>
-  <ol class="steps">
-    <li data-en="Click “order” on your motif: the template is already filled in. Send it to &lt;a class=&quot;maplink&quot; href=&quot;mailto:servus@wildmuc.de&quot;&gt;servus@wildmuc.de&lt;/a&gt; and add quantity, further motifs and your delivery address or pickup. Posters ship free until 31 March 2027.">Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen bis 31.03.2027 versandkostenfrei.</li>
-    <li data-en="I confirm your order with the total price and payment details. The purchase is only concluded with this confirmation.">Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
-    <li data-en="You pay by bank transfer. The bank details are in my confirmation.">Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
-    <li data-en="Once payment has arrived, your order goes to print and reaches you in 5 to 8 working days. Or you pick it up in Munich-Untersendling.">Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
-  </ol>
 </section>
 
 <style>
@@ -485,6 +485,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 .legal .body{padding:0 0 16px;max-width:60ch}
 .legal .body p,.legal .body ul{margin:0 0 10px}
 .legal .body ul{padding-left:20px}
+.legal .steps{max-width:none;margin:0 0 6px}
 .legal .draftnote{display:block;margin:0 0 14px;text-align:center}
 .footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .footlinks a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
@@ -492,6 +493,17 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 </style>
 <section class="legal" aria-label="Bedingungen und rechtliche Angaben">
   <p class="enonly" lang="en">The legal texts below are in German. The German version is the binding one.</p>
+  <details id="ablauf">
+    <summary data-en="How to order">So bestellst du</summary>
+    <div class="body">
+    <ol class="steps">
+      <li data-en="Click “order” on your motif: the template is already filled in. Send it to &lt;a class=&quot;maplink&quot; href=&quot;mailto:servus@wildmuc.de&quot;&gt;servus@wildmuc.de&lt;/a&gt; and add quantity, further motifs and your delivery address or pickup. Posters ship free until 31 March 2027.">Klick bei deinem Motiv auf „bestellen“: Die Vorlage ist schon ausgefüllt. Schick sie an <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a> und ergänze Stückzahl, weitere Motive und Lieferadresse oder Abholung. Poster kommen bis 31.03.2027 versandkostenfrei.</li>
+      <li data-en="I confirm your order with the total price and payment details. The purchase is only concluded with this confirmation.">Ich bestätige dir die Bestellung mit Gesamtpreis und Zahlungsdaten. Erst mit dieser Bestätigung kommt der Kauf zustande.</li>
+      <li data-en="You pay by bank transfer. The bank details are in my confirmation.">Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
+      <li data-en="Once payment has arrived, your order goes to print and reaches you in 5 to 8 working days. Or you pick it up in Munich-Untersendling.">Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
+    </ol>
+    </div>
+  </details>
   <details id="bedingungen">
     <summary data-en="Terms (in German)">Bedingungen</summary>
     <div class="body">
@@ -739,7 +751,17 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     function done(t){ok.textContent=t;setTimeout(function(){ok.textContent='';},2200);}
     try{navigator.clipboard.writeText(ORDER_MAIL).then(function(){done(T('kopiert','copied'));},function(){done(T('bitte markieren','please select'));});}catch(e){done(T('bitte markieren','please select'));}
   });
-  document.getElementById('orderset').addEventListener('click',function(){openTemplate('','set');});
+  // Die drei Angebots-Kacheln: das Set öffnet die Bestellvorlage, Karte und Poster führen nach oben zu den Motiven im passenden Format.
+  Array.prototype.forEach.call(document.querySelectorAll('.offer[data-act]'),function(o){
+    function go(){
+      var a=o.getAttribute('data-act');
+      if(a==='set'){openTemplate('','set');return;}
+      document.querySelector('#mode button[data-v="'+a+'"]').click();
+      document.getElementById('pieces').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    o.addEventListener('click',go);
+    o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
+  });
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
   // Jede Grafik bekommt eigene IDs, damit sich Filter und Masken der Motive nicht in die Quere kommen.
   function scope(html,p){
