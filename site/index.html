@@ -781,7 +781,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var ds=document.getElementById('datenschutz');
     if(ds){ds.addEventListener('toggle',function(){
       if(!ds.open){return;}
-      clearTimeout(tm);box.hidden=false;
+      clearTimeout(tm);box.style.animationDelay='0s';box.hidden=false;
       requestAnimationFrame(function(){box.classList.remove('bye');});
       tm=setTimeout(bye,12000);
     });}
