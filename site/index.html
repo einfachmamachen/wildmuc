@@ -130,6 +130,7 @@ html[lang="en"] .enonly{display:block}
 .staywild{font-size:34px;line-height:1;margin:16px 0 0;color:var(--terra);transform:rotate(-3deg)}
 .staywild svg{display:block;width:104px;height:auto;margin:2px auto 0;color:var(--sea)}
 @media (max-width:560px){.lead.tag{font-size:10.5px;letter-spacing:.26em}.staywild{font-size:30px}}
+.strip{align-items:end}
 .wave{display:block;width:120px;margin:20px auto 0;color:var(--line)}
 </style>
 <section class="intro">
@@ -744,7 +745,15 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       walls.appendChild(bt);
     });
     wallEl.appendChild(walls);
-    var posterLoaded=false,current='card';
+    var posterLoaded=false,current='card',cardHtml='',posterHtml='',thumb=null;
+    // Das Vorschaubild oben zeigt dasselbe Format wie das Motiv.
+    function showThumb(){
+      if(!thumb){return;}
+      var h=current==='poster'?posterHtml:cardHtml;
+      if(!h){return;}
+      thumb.style.aspectRatio=current==='poster'?'3/4':'';
+      thumb.innerHTML=scope(h,'t'+i+'-');fitPrint(thumb);
+    }
     buy.addEventListener('click',function(ev){if(buy.getAttribute('href')==='#bestellen'){ev.preventDefault();ev.stopPropagation();openTemplate(title,current);}});
     function choose(v){
       Array.prototype.forEach.call(pick.children,function(b){var on=b.getAttribute('data-v')===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
@@ -754,13 +763,14 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       price.textContent=PRICE[LANG][v];
       free.hidden=(v!=='poster');
       var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
-      current=v;
+      current=v;showThumb();
       if(url){buy.href=url;buy.target='_blank';buy.rel='noopener noreferrer';}else{buy.href='#bestellen';buy.removeAttribute('target');}
       if(v==='poster'&&!posterLoaded){
         posterLoaded=true;
         // Das Poster ist die Art-Print-Fassung des Motivs, gezeigt im Rahmen an einer neutralen Wand.
         fetch('posters/'+key+'.html').then(function(r){if(!r.ok){throw new Error(r.status);}return r.text();}).then(function(txt){
           var root=new DOMParser().parseFromString(txt,'text/html').querySelector('x-dc > div');
+          posterHtml=root.outerHTML;showThumb();
           poster.innerHTML=scope(root.outerHTML,'p'+i+'-');
           fitPrint(poster);if(ro){ro.observe(poster);}
         }).catch(function(){posterLoaded=false;});
@@ -807,7 +817,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     print.addEventListener('click',function(ev){if(ev.target.closest('a')){return;}turn();if(ev.detail>0){print.blur();}});
     print.addEventListener('keydown',function(ev){if(ev.target!==print){return;}if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();turn();}});
     sec.id='motiv-'+(i+1);
-    var thumb=document.createElement('a');
+    thumb=document.createElement('a');
     thumb.className='thumb';thumb.href='#motiv-'+(i+1);thumb.setAttribute('aria-label',title);thumb.title=title;
     thumb.addEventListener('click',function(ev){ev.preventDefault();sec.scrollIntoView({behavior:'smooth',block:'start'});});
     document.getElementById('strip').appendChild(thumb);
@@ -821,8 +831,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       var html=root.outerHTML;
       front.innerHTML=scope(html,'m'+i+'-');
       fitPrint(print);
-      thumb.innerHTML=scope(html,'t'+i+'-');
-      fitPrint(thumb);
+      cardHtml=html;showThumb();
       if(ro){ro.observe(thumb);}
       var photo=sec.getAttribute('data-photo');
       if(photo){
