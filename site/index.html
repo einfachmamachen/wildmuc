@@ -6,7 +6,7 @@
 <title>WILDMUC – ein Stück anderes München</title>
 <meta name="description" content="WILDMUC: Postkarten und Poster im Linolschnitt-Look. Kleine Wunder und wilde Orte in und um München.">
 <!-- Der Browser darf nur Inhalte von dieser Seite selbst laden: keine fremden Skripte, Bilder, Schriften oder Verbindungen. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://wildmuc.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -55,7 +55,16 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 .bar .home span{font-weight:300;font-size:15px;letter-spacing:.36em;padding-top:3px;filter:url(#hand-s)}
 .bar .home:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.bar,.bar .home{transition:none}}
-.lang{position:relative;flex:none;margin-left:auto;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;perspective:300px;opacity:.78;transition:opacity .2s}
+.snd{position:relative;flex:none;margin-left:auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#FBF7EE;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(40,30,20,.2);transition:background .3s,color .3s}
+.snd svg{display:block;width:20px;height:20px;margin:6px}
+.snd .eq{display:none}
+.snd.on{background:var(--terra);color:#FBF7EE}
+.snd.on .note{display:none}.snd.on .eq{display:inline}
+.snd.on .eq path{transform-origin:50% 100%;transform-box:fill-box;animation:eq 0.98s ease-in-out infinite alternate}
+.snd.on .eq path:nth-child(2){animation-delay:-.3s}.snd.on .eq path:nth-child(3){animation-delay:-.6s}.snd.on .eq path:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.snd:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.lang{position:relative;flex:none;margin-left:12px;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;perspective:300px;opacity:.78;transition:opacity .2s}
 .lang:hover,.lang:focus-visible{opacity:1}
 .lang:focus-visible{outline:2px solid var(--terra);outline-offset:4px;border-radius:50%}
 .lang .coin{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
@@ -73,6 +82,10 @@ html[lang="en"] .enonly{display:block}
 </style>
 <div class="bar" id="bar">
   <a class="home" href="#top" aria-label="WILDMUC, nach oben"><svg class="mk" viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><span>WILDMUC</span></a>
+  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Musik an" title="Musik an">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="note" d="M11.5 21V8.5l10-2V19"></path><circle class="note" cx="9" cy="21" r="2.6"></circle><circle class="note" cx="19" cy="19" r="2.6"></circle><g class="eq"><path d="M7 19v-8"></path><path d="M12 22V8"></path><path d="M17 20v-9"></path><path d="M22 23V7"></path></g></g></svg>
+  </button>
+  <audio id="tune" src="audio/deep-house-sunset.mp3" preload="none" loop></audio>
   <button type="button" class="lang" id="lang" aria-label="Switch to English" title="English">
     <span class="coin">
       <span class="side a"><svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="fl-c"><circle cx="15" cy="15" r="15"></circle></clipPath><g clip-path="url(#fl-c)"><rect width="30" height="30" fill="#33456B"></rect><path d="M-5,0 L35,30 M35,0 L-5,30" stroke="#F4ECDD" stroke-width="6"></path><path d="M-5,0 L35,30 M35,0 L-5,30" stroke="#B8503E" stroke-width="2"></path><path d="M15,0 V30 M0,15 H30" stroke="#F4ECDD" stroke-width="9"></path><path d="M15,0 V30 M0,15 H30" stroke="#B8503E" stroke-width="5"></path></g></svg></span>
@@ -586,6 +599,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       <p>E-Mail: <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a></p>
       <p>Gewerbebetrieb. Kleinunternehmerin gemäß § 19 UStG.</p>
       <p>Ich bin nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <p>Musik auf dieser Seite: „Deep House Sunset“ von sunset-house-grooves, bereitgestellt über Pixabay unter der Pixabay-Inhaltslizenz. Sie läuft nur, wenn du oben auf die Note klickst.</p>
     </div>
   </details>
 </section>
@@ -1011,6 +1025,17 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     if(t){setTimeout(function(){t.scrollIntoView({block:'start'});},60);}
   }
   window.addEventListener('hashchange',toKey);toKey();
+  // Musik: läuft nur nach einem Klick auf die Note, nie von selbst. Die Datei liegt auf dem eigenen Server und wird erst beim ersten Klick geladen.
+  (function(){
+    var btn=document.getElementById('snd'),tune=document.getElementById('tune');
+    function show(on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');var l=on?T('Musik aus','Music off'):T('Musik an','Music on');btn.title=l;btn.setAttribute('aria-label',l);}
+    btn.addEventListener('click',function(){
+      if(tune.paused){tune.volume=0.6;var p=tune.play();if(p&&p.catch){p.catch(function(){show(false);});}}else{tune.pause();}
+    });
+    tune.addEventListener('play',function(){show(true);});
+    tune.addEventListener('pause',function(){show(false);});
+    langHooks.push(function(){show(!tune.paused);});
+  })();
   // Sprachwechsel über die kleine Flagge oben rechts
   var langBtn=document.getElementById('lang');
   function setLang(l){

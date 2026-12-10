@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /motifs/
 Disallow: /posters/
+Disallow: /audio/
 
 Sitemap: https://wildmuc.de/sitemap.xml
