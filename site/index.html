@@ -57,9 +57,10 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 @media (prefers-reduced-motion:reduce){.bar,.bar .home{transition:none}}
 .sndhint{display:none}
 @media (min-width:900px) and (hover:hover){
-  .sndhint{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;font-size:21px;line-height:1;color:var(--terra);white-space:nowrap;opacity:0;transform:translateX(14px) rotate(-2deg);transition:opacity .5s,transform .5s;pointer-events:none}
-  .sndhint svg{width:40px;height:20px;flex:none}
-  .sndhint.show{opacity:1;transform:rotate(-2deg);animation:nudge 1.6s ease-in-out 1s 3}
+  .sndhint{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;font-weight:300;font-size:15px;letter-spacing:.36em;text-transform:uppercase;line-height:1;color:var(--ink);white-space:nowrap;opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+  .sndhint span{padding-top:3px;filter:url(#hand-s)}
+  .sndhint svg{width:34px;height:17px;flex:none;color:var(--terra)}
+  .sndhint.show{opacity:1;transform:none;animation:nudge 1.6s ease-in-out 1s 3}
   .sndhint+.snd{margin-left:0}
 }
 @keyframes nudge{0%,100%{translate:0 0}50%{translate:6px 0}}
@@ -90,7 +91,7 @@ html[lang="en"] .enonly{display:block}
 </style>
 <div class="bar" id="bar">
   <a class="home" href="#top" aria-label="WILDMUC, nach oben"><svg class="mk" viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><span>WILDMUC</span></a>
-  <span class="sndhint hand" id="sndhint" aria-hidden="true"><span data-en="Holiday for your ears? Press play.">Urlaub fürs Ohr? Drück Play.</span><svg viewBox="0 0 44 22"><path d="M2 14c10 6 22 5 34-6M30 5l7 3-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  <span class="sndhint" id="sndhint" aria-hidden="true"><span>Play</span><svg viewBox="0 0 44 22"><path d="M2 14c10 6 22 5 34-6M30 5l7 3-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Musik an" title="Musik an">
     <svg viewBox="0 0 30 30" aria-hidden="true"><path class="note" d="M11.5 8.2v13.6l11-6.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><g class="eq" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 20v-8"></path><path d="M12.7 22V8"></path><path d="M17.3 20v-9"></path><path d="M22 23V7"></path></g></svg>
   </button>
