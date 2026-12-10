@@ -55,6 +55,14 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans'
 .bar .home span{font-weight:300;font-size:15px;letter-spacing:.36em;padding-top:3px;filter:url(#hand-s)}
 .bar .home:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.bar,.bar .home{transition:none}}
+.sndhint{display:none}
+@media (min-width:900px) and (hover:hover){
+  .sndhint{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;font-size:21px;line-height:1;color:var(--terra);white-space:nowrap;opacity:0;transform:translateX(14px) rotate(-2deg);transition:opacity .5s,transform .5s;pointer-events:none}
+  .sndhint svg{width:40px;height:20px;flex:none}
+  .sndhint.show{opacity:1;transform:rotate(-2deg);animation:nudge 1.6s ease-in-out 1s 3}
+  .sndhint+.snd{margin-left:0}
+}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:6px 0}}
 .snd{position:relative;flex:none;margin-left:auto;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#FBF7EE;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(40,30,20,.2);transition:background .3s,color .3s}
 .snd svg{display:block;width:20px;height:20px;margin:6px}
 .snd .eq{display:none}
@@ -82,8 +90,9 @@ html[lang="en"] .enonly{display:block}
 </style>
 <div class="bar" id="bar">
   <a class="home" href="#top" aria-label="WILDMUC, nach oben"><svg class="mk" viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><span>WILDMUC</span></a>
+  <span class="sndhint hand" id="sndhint" aria-hidden="true"><span data-en="Holiday for your ears? Press play.">Urlaub fürs Ohr? Drück Play.</span><svg viewBox="0 0 44 22"><path d="M2 14c10 6 22 5 34-6M30 5l7 3-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Musik an" title="Musik an">
-    <svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="note" d="M11.5 21V8.5l10-2V19"></path><circle class="note" cx="9" cy="21" r="2.6"></circle><circle class="note" cx="19" cy="19" r="2.6"></circle><g class="eq"><path d="M7 19v-8"></path><path d="M12 22V8"></path><path d="M17 20v-9"></path><path d="M22 23V7"></path></g></g></svg>
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path class="note" d="M11.5 8.2v13.6l11-6.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><g class="eq" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 20v-8"></path><path d="M12.7 22V8"></path><path d="M17.3 20v-9"></path><path d="M22 23V7"></path></g></svg>
   </button>
   <audio id="tune" src="audio/deep-house-sunset.mp3" preload="none" loop></audio>
   <button type="button" class="lang" id="lang" aria-label="Switch to English" title="English">
@@ -124,19 +133,33 @@ html[lang="en"] .enonly{display:block}
     <button type="button" data-v="card" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="4" y="8.5" width="24" height="16" rx="1.5" transform="rotate(-6 16 16.5)"></rect><g transform="rotate(-6 16 16.5)"><path d="M16.5 12v9M19.5 15.5h5M19.5 18.5h3.5"></path><rect class="ac" x="7" y="11.5" width="5" height="5.5"></rect></g></g></svg><span data-en="Postcards">Postkarten</span></button>
     <button type="button" data-v="poster" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="8" y="3.5" width="16" height="22" rx="1" transform="rotate(4 16 14.5)"></rect><g transform="rotate(4 16 14.5)"><path class="ac" d="M11 17.5c2-4 3.5 1 5.5-2.5s3 .5 4.5-1.5"></path><circle class="ac dot" cx="19" cy="9.5" r="1.800"></circle><path d="M11 21.5h6"></path></g><path d="M5 29.5h22" opacity=".45"></path></g></svg><span>Poster</span></button>
   </div>
-  <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
+  <div class="stripwrap">
+    <button type="button" class="sl prev" id="slprev" aria-label="Motive zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5l-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <nav class="strip" id="strip" aria-label="Alle Motive"></nav>
+    <button type="button" class="sl next" id="slnext" aria-label="Motive weiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5l6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+  </div>
 </header>
 
 <style>
 .intro{max-width:760px;margin:0 auto;padding:0 28px 8px;text-align:center;font-size:15px}
 .intro p{margin:0 auto 8px;max-width:30em;text-wrap:balance}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;max-width:740px;margin:24px auto 0}
+.stripwrap{position:relative;max-width:980px;margin:24px auto 0}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:8px 4px 22px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .thumb{flex:0 0 118px;scroll-snap-align:start}
+.sl{position:absolute;top:calc(50% - 26px);z-index:2;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#FBF7EE;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 6px 14px -6px rgba(40,30,20,.5);transition:transform .2s,color .2s}
+.sl svg{display:block;width:20px;height:20px;margin:9px}
+.sl.prev{left:-12px}.sl.next{right:-12px}
+.sl:hover{color:var(--terra);transform:scale(1.08)}
+.sl:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.sl[hidden]{display:none}
+@media (max-width:720px),(hover:none){.sl{display:none}}
 .thumb{position:relative;display:block;aspect-ratio:800/1128;overflow:hidden;background:var(--paper);box-shadow:0 1px 2px rgba(40,30,20,.22),0 8px 16px -8px rgba(40,30,20,.4);transition:transform .2s}
 .thumb>div{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .thumb:hover{transform:translateY(-4px) rotate(-1deg)}
 .thumb:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .piece{scroll-margin-top:66px}
-@media (max-width:640px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 .lead.tag{font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;margin:18px auto 0;max-width:none;color:var(--soft)}
 .lead.tag i{font-style:normal;color:var(--ochre);margin:0 .35em}
 @media (max-width:560px){.lead.tag{font-size:10.5px;letter-spacing:.26em}}
@@ -411,10 +434,12 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .mode button:hover svg{transform:rotate(6deg) scale(1.08)}
 .mode button:focus-visible{box-shadow:0 0 0 2px #FBF7EE,0 0 0 4px var(--ink)}
 @media (prefers-reduced-motion:reduce){.mode .knob{transition:none}}
-.pick{display:inline-flex;border:1px solid var(--ink)}
-.opt{font:inherit;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;padding:10px 14px 8px;cursor:pointer}
-.opt.on{background:var(--ink);color:var(--sand)}
-.opt:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.pick{display:inline-flex;padding:3px;border-radius:999px;background:#FBF7EE;box-shadow:0 0 0 1px var(--ink),0 8px 14px -12px rgba(40,30,20,.55)}
+.opt{font:inherit;font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 16px 7px;cursor:pointer;outline:none;transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent}
+.opt.on{background:var(--terra);color:#FBF7EE}
+.opt[data-v="poster"].on{background:var(--sea)}
+.opt:not(.on):hover{color:var(--terra)}
+.opt:focus-visible{box-shadow:0 0 0 2px #FBF7EE,0 0 0 4px var(--ink)}
 .back,.print,.wall{transition:opacity .45s}
 .wall{--w1:#ECE8E1;--w2:#E6E1D8;--f1:#D9D2C6;--f2:#D2CABD;--spec:#6F6558;position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,var(--w1) 0%,var(--w2) 78%,var(--f1) 78.3%,var(--f2) 100%);border-radius:2px;overflow:hidden;transition:opacity .45s}
 body[data-wall="weiss"] .wall{--w1:#FBFAF8;--w2:#F4F2EE;--f1:#E2DDD4;--f2:#DAD4CA}
@@ -684,18 +709,11 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 </style>
 <style>
 /* Handy-Ansicht */
-/* Handy: Formatwahl direkt unter dem Bild über die volle Breite; Motivleiste als eine Reihe zum Wischen */
+/* Handy: Motivleiste randlos zum Wischen */
 @media (max-width:720px){
-  main .piece,main .piece:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .note{display:contents}
-  .stage{order:1}
-  .note>*{order:3}
-  .note>.choose{order:2;margin:14px 0 24px;gap:12px 16px}
-  .choose .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .choose .pick .opt{padding:15px 10px 13px;text-align:center}
-  .strip{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;max-width:none;margin:22px -20px 0;padding:6px 20px 20px;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .thumb{flex:0 0 27%;scroll-snap-align:start}
+  .stripwrap{margin:22px -20px 0}
+  .strip{scroll-snap-type:x mandatory;gap:12px;padding:6px 20px 20px}
+  .strip .thumb{flex:0 0 27%}
 }
 @media (max-width:560px){
   .top{padding:22px 20px 28px}
@@ -1012,6 +1030,14 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       choosers.forEach(function(c){c(v);});
     });
   })();
+  // Motivleiste: eine Reihe, die sich mit Pfeilen, Wischen oder dem Trackpad durchschieben lässt.
+  (function(){
+    var st=document.getElementById('strip'),pv=document.getElementById('slprev'),nx=document.getElementById('slnext');
+    function upd(){pv.hidden=st.scrollLeft<8;nx.hidden=st.scrollLeft+st.clientWidth>st.scrollWidth-8;}
+    pv.addEventListener('click',function(){st.scrollBy({left:-st.clientWidth*0.8,behavior:'smooth'});});
+    nx.addEventListener('click',function(){st.scrollBy({left:st.clientWidth*0.8,behavior:'smooth'});});
+    st.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,300);
+  })();
   // Leiste oben: Logo und Schriftzug erscheinen, sobald das große Logo aus dem Bild gescrollt ist.
   (function(){
     var bar=document.getElementById('bar'),word=document.querySelector('.word');
@@ -1032,6 +1058,11 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     btn.addEventListener('click',function(){
       if(tune.paused){tune.volume=0.6;var p=tune.play();if(p&&p.catch){p.catch(function(){show(false);});}}else{tune.pause();}
     });
+    // Kleiner Wink am Desktop: taucht kurz auf und verschwindet wieder. Gespeichert wird nichts.
+    var hint=document.getElementById('sndhint');
+    setTimeout(function(){hint.classList.add('show');},3000);
+    setTimeout(function(){hint.classList.remove('show');},14000);
+    btn.addEventListener('click',function(){hint.classList.remove('show');});
     tune.addEventListener('play',function(){show(true);});
     tune.addEventListener('pause',function(){show(false);});
     langHooks.push(function(){show(!tune.paused);});
