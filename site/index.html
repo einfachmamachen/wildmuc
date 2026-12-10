@@ -382,12 +382,12 @@ mark.todo{background:#F6DDA0;color:#2E2A25;padding:0 4px;border-radius:2px}
 .buy:hover,.buy:focus-visible{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 -1 12 4 T24 4' fill='none' stroke='%23C4623A' stroke-width='1.6'/%3E%3C/svg%3E") left bottom/24px 8px repeat-x;animation:aloha .7s linear infinite}
 @keyframes aloha{to{background-position-x:24px}}
 .buy:hover{color:var(--terra)}
-.mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:26px auto 0;padding:5px;border-radius:999px;background:#FBF7EE;box-shadow:0 0 0 1.5px var(--ink),0 10px 18px -14px rgba(40,30,20,.6)}
-.mode .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--terra);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .45s}
+.mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:22px auto 0;padding:3px;border-radius:999px;background:#FBF7EE;box-shadow:0 0 0 1px var(--ink),0 8px 14px -12px rgba(40,30,20,.55)}
+.mode .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--terra);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .45s}
 .mode.at-poster .knob{transform:translateX(100%);background:var(--sea)}
-.mode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-radius:999px;padding:10px 24px 8px 18px;cursor:pointer;outline:none;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.mode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:400;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-radius:999px;padding:6px 16px 4px 12px;cursor:pointer;outline:none;transition:color .3s;-webkit-tap-highlight-color:transparent}
 .mode button[aria-pressed="true"]{color:#FBF7EE}
-.mode button svg{width:26px;height:26px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.mode button svg{width:19px;height:19px;margin-top:-2px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 .mode button svg .ac{stroke:var(--terra)}
 .mode button[data-v="poster"] svg .ac{stroke:var(--sea)}
 .mode button svg .dot{fill:var(--ochre);stroke:var(--ochre)}
