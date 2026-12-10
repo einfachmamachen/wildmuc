@@ -159,7 +159,9 @@ html[lang="en"] .enonly{display:block}
 .pc .name{font-weight:700;font-size:2.7cqw;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;margin:0}
 .pc .where{font-weight:400;font-size:2.5cqw;line-height:1.4;letter-spacing:.08em;margin:.6cqw 0 0;color:#7A6F62}
 .pc .wv{display:block;width:20cqw;height:auto;margin-bottom:3cqw}
-.pc .stamp{align-self:flex-end;width:17cqw;height:21cqw;border:1.5px dashed #B9A88C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;font-weight:700;font-size:2.2cqw;letter-spacing:.24em;color:#7A6F62;transform:rotate(2deg)}
+.pc .stamp{align-self:flex-end;width:17cqw;height:21cqw;border:1.5px dashed #B9A88C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;font-weight:700;font-size:2.2cqw;letter-spacing:.24em;color:#7A6F62}
+.pc .l{position:relative}
+.pc .qr{position:absolute;right:6cqw;bottom:0;width:11cqw;height:11cqw}
 .pc .stamp svg{width:12cqw;height:auto}
 .pc .addr{margin-top:auto}
 .pc .ln{border-bottom:1px solid #CDBDA2;height:11.5cqw;display:flex;align-items:flex-end;padding:0 1cqw 1cqw;margin:0;white-space:nowrap;overflow:hidden}
@@ -928,8 +930,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       print.setAttribute('aria-label',title+T(': Karte umdrehen und Ort zeigen',': turn the card and show the place'));
       tb.title=T('Karte umdrehen','Turn the card');tb.setAttribute('aria-label',title+': '+tb.title);
     });
-    var rear='<div class="pc"><div class="l"><p class="brand">wildmuc.de</p><div><svg class="wv" viewBox="0 0 120 12" aria-hidden="true"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="#C4623A" stroke-width="2.5" stroke-linecap="round"></path></svg><p class="name">'+title+'</p><p class="where">'+where+'</p></div></div>'+
-      '<div class="r"><div class="stamp"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg><span>2027</span></div><div class="addr">'+
+    var rear='<div class="pc"><div class="l"><p class="brand">wildmuc.de</p><div><svg class="wv" viewBox="0 0 120 12" aria-hidden="true"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="#C4623A" stroke-width="2.5" stroke-linecap="round"></path></svg><p class="name">'+title+'</p><p class="where">'+where+'</p></div><img class="qr" alt="" loading="lazy" src="img/qr/'+key+'.svg"></div>'+
+      '<div class="r"><div class="stamp"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path></g></svg></div><div class="addr">'+
       '<p class="ln"></p><p class="ln"></p><p class="ln"></p><p class="ln"></p>'+
       '</div></div></div>';
     print.innerHTML='<div class="flip"><div class="face front"></div><div class="face rear">'+rear+'</div></div>';
@@ -989,6 +991,13 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     function upd(){bar.classList.toggle('on',word.getBoundingClientRect().bottom<40);}
     window.addEventListener('scroll',upd,{passive:true});upd();
   })();
+  // Der QR-Code auf der Kartenrückseite führt zu wildmuc.de/#<motiv>: dorthin springen.
+  function toKey(){
+    var k=location.hash.slice(1);if(!/^[a-z]+$/.test(k)){return;}
+    var t=document.querySelector('.piece[data-src="motifs/'+k+'.html"]');
+    if(t){setTimeout(function(){t.scrollIntoView({block:'start'});},60);}
+  }
+  window.addEventListener('hashchange',toKey);toKey();
   // Sprachwechsel über die kleine Flagge oben rechts
   var langBtn=document.getElementById('lang');
   function setLang(l){
