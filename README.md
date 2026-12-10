@@ -31,3 +31,12 @@ python3 -m http.server 8000 --directory site
 ```
 
 Dann http://localhost:8000 öffnen. Ein Doppelklick auf `index.html` reicht nicht, weil die Seite ihre Motive nachlädt.
+
+## Motivbilder
+
+Die Seite zeigt die Motive als vorab gerechnete Bilder aus `site/img/`, nicht mehr als
+gefilterte Zeichnungen (iPhones ließen sonst einzelne Motive leer). Nach jeder Änderung
+an `site/motifs/` oder `site/posters/` die Bilder neu erzeugen und mit einchecken:
+
+    python3 tools/render-images.py            # alle
+    python3 tools/render-images.py campfire   # nur ein Motiv
