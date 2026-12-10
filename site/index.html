@@ -670,6 +670,19 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 </style>
 <style>
 /* Handy-Ansicht */
+/* Handy: Formatwahl direkt unter dem Bild über die volle Breite; Motivleiste als eine Reihe zum Wischen */
+@media (max-width:720px){
+  main .piece,main .piece:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .note{display:contents}
+  .stage{order:1}
+  .note>*{order:3}
+  .note>.choose{order:2;margin:14px 0 24px;gap:12px 16px}
+  .choose .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .choose .pick .opt{padding:15px 10px 13px;text-align:center}
+  .strip{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;max-width:none;margin:22px -20px 0;padding:6px 20px 20px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .thumb{flex:0 0 27%;scroll-snap-align:start}
+}
 @media (max-width:560px){
   .top{padding:22px 20px 28px}
   .wrap{padding:0 20px}
@@ -864,7 +877,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       Array.prototype.forEach.call(pick.children,function(b){var on=b.getAttribute('data-v')===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
       stage.classList.toggle('as-poster',v==='poster');
       pick.firstChild.textContent=T('Postkarte','Postcard');free.textContent=T('Kostenloser Versand','Free shipping');
-      buy.textContent=v==='poster'?T('Poster bestellen','Order poster'):T('Postkarte bestellen','Order postcard');
+      buy.textContent=(v==='poster'?T('Poster bestellen','Order poster'):T('Postkarte bestellen','Order postcard'))+' →';
       price.textContent=PRICE[LANG][v];
       free.hidden=(v!=='poster');
       var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
