@@ -168,12 +168,11 @@ dialog.view::backdrop{background:rgba(46,42,37,.6)}
 .opt{font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:0;border-radius:999px;padding:11px 16px 9px;min-height:40px;cursor:pointer;transition:color .3s}
 .opt:hover{color:var(--terra)}
 .opt[hidden]{display:none}
+.opt.det{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream)}
+.opt.det:hover{background:var(--terra);color:var(--cream)}
+.opt.det svg{width:16px;height:16px;margin-top:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .opt[aria-pressed="false"]{color:var(--soft)}
 .opt:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
-.saved{max-width:820px;margin:18px auto 0}
-.saved[hidden]{display:none}
-.saved p{font-size:14px;color:var(--soft);text-align:center;margin:0 0 10px}
-.saved img{width:100%;display:block;box-shadow:0 18px 40px -18px rgba(40,30,20,.5)}
 .demo .fine{font-size:12px;color:var(--soft);text-align:center;margin:10px 0 0}
 </style>
 <section class="demo" id="demo">
@@ -202,13 +201,7 @@ dialog.view::backdrop{background:rgba(46,42,37,.6)}
       <button type="button" class="sl next" id="next" aria-label="Motive weiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5l6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="pick">
-      <button type="button" class="opt" id="mix">Mischen</button>
-      <button type="button" class="opt" id="tagBtn" aria-pressed="true" hidden>Schild an</button>
-      <button type="button" class="opt" id="save" hidden>Bild speichern</button>
-    </div>
-    <div class="saved" id="savedBox" hidden>
-      <p>Bild gedrückt halten (Handy) oder Rechtsklick → „Bild speichern unter“.</p>
-      <img id="savedImg" alt="Fertiges Café-Mockup zum Speichern">
+      <button type="button" class="opt det" id="details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Details ansehen</button>
     </div>
     <p class="fine">Café-Szene gerendert, keine echte Location.</p>
     <dialog class="view" id="view" aria-label="Motive groß ansehen"><div class="bar"><p class="caps" id="viewCount"></p><div class="nv"><button type="button" id="viewPrev" aria-label="Zurück">‹</button><button type="button" id="viewNext" aria-label="Weiter">›</button><button type="button" id="viewClose" aria-label="Schließen">×</button></div></div><div class="slides" id="slides"></div></dialog>
@@ -506,21 +499,12 @@ function pick(k){
   if (mode === 'poster') state.poster = k; else { state.cards[slot] = k; slot = (slot + 1) % 6; }
   marks(); draw();
 }
-function shuffle(){
-  const a = M.map(m => m.key).sort(() => Math.random() - .5);
-  state.poster = a[0]; state.cards = [];
-  for (let i = 1; state.cards.length < 6; i++) state.cards.push(a[i % a.length]);
-  marks(); draw();
-}
 
-// Werkzeuge für Rasmus: nur unter /b2b/#studio sichtbar
-if (location.hash === '#studio') { $('tagBtn').hidden = false; $('save').hidden = false; }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setMode(b.dataset.v); if (e.detail > 0) b.blur(); } });
 $('strip').addEventListener('click', e => { const t = e.target.closest('.thumb'); if (t) pick(t.dataset.k); });
 $('prev').addEventListener('click', () => $('strip').scrollBy({left: -$('strip').clientWidth * .8}));
 $('next').addEventListener('click', () => $('strip').scrollBy({left: $('strip').clientWidth * .8}));
 $('strip').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); $(e.key === 'ArrowLeft' ? 'prev' : 'next').click(); } });
-$('mix').addEventListener('click', shuffle);
 // Großansicht: Poster, die sechs Karten und das Schild, jeweils mit Text
 function openView(start){
   const info = k => M.find(x => x.key === k) || {title: k};
@@ -534,6 +518,7 @@ function openView(start){
 function count(){ const el = $('slides'); $('viewCount').textContent = (Math.round(el.scrollLeft / Math.max(1, el.clientWidth)) + 1) + ' / ' + el.children.length; }
 const step = d => { const el = $('slides'); el.scrollTo({left: el.scrollLeft + d * el.clientWidth, behavior: 'smooth'}); };
 $('zoom').addEventListener('click', () => openView(mode === 'poster' ? 0 : slot + 1));
+$('details').addEventListener('click', () => openView(mode === 'poster' ? 0 : slot + 1));
 $('slides').addEventListener('scroll', count);
 $('viewPrev').addEventListener('click', () => step(-1));
 $('viewNext').addEventListener('click', () => step(1));
@@ -541,8 +526,6 @@ $('viewClose').addEventListener('click', () => $('view').close());
 $('view').addEventListener('click', e => { if (e.target === $('view')) $('view').close(); });
 $('view').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
 $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { slot = +b.dataset.i; marks(); } });
-$('tagBtn').addEventListener('click', () => { showTag = !showTag; $('tagBtn').textContent = showTag ? 'Schild an' : 'Schild aus'; $('tagBtn').setAttribute('aria-pressed', showTag); draw(); });
-$('save').addEventListener('click', () => { $('savedImg').src = $('shot').src; $('savedBox').hidden = false; $('savedBox').scrollIntoView({behavior: 'smooth', block: 'center'}); });
 
 (async () => {
   try {
