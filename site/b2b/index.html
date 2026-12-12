@@ -128,10 +128,29 @@ a{color:inherit}
 .slots img{display:block;width:100%;height:auto}
 .slots button.on{outline:2px solid var(--terra);outline-offset:3px}
 .slots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-dialog{border:0;padding:14px;background:var(--sand);max-width:min(92vw,420px);box-shadow:0 30px 60px -20px rgba(40,30,20,.7)}
-dialog::backdrop{background:rgba(46,42,37,.55)}
-dialog img{display:block;width:100%;height:auto}
-dialog button{display:block;margin:12px auto 0;font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:var(--cream);border:0;border-radius:999px;padding:12px 18px 10px;cursor:pointer;box-shadow:0 0 0 1px var(--ink)}
+.zoom{position:absolute;left:12px;top:12px;z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 8px 16px -6px rgba(40,30,20,.6);transition:transform .2s,color .2s}
+.zoom svg{display:block;width:22px;height:22px;margin:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zoom:hover{color:var(--terra);transform:scale(1.08)}
+.zoom:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.zoom[hidden]{display:none}
+dialog.view{border:0;padding:0;background:var(--sand);color:var(--ink);width:min(94vw,900px);max-width:none;max-height:92vh;box-shadow:0 30px 60px -20px rgba(40,30,20,.7);overflow:hidden}
+dialog.view::backdrop{background:rgba(46,42,37,.6)}
+.view .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 8px 20px;border-bottom:1px solid var(--line)}
+.view .bar .caps{font-size:11px}
+.view .nv{display:flex;gap:6px}
+.view .nv button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--cream);cursor:pointer;box-shadow:0 0 0 1px var(--line);font-size:20px;line-height:1}
+.view .nv button:hover{color:var(--terra)}
+.view .nv button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;padding:clamp(18px,4vw,36px);max-height:calc(92vh - 64px);overflow-y:auto;text-align:left}
+.slide .pic{display:flex;justify-content:center}
+.slide .pic img{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;box-shadow:0 1px 2px rgba(40,30,20,.25),0 18px 40px -14px rgba(40,30,20,.5)}
+.slide .kind{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}
+.slide h3{font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 6px;overflow-wrap:anywhere}
+.slide .caps{margin:0 0 18px}
+.slide .say{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;line-height:1.4;margin:0}
+@media (max-width:640px){.slide{grid-template-columns:1fr;align-items:start}.slide .pic img{max-height:46vh}.slide .say{font-size:19px}}
 .stripwrap{position:relative;max-width:820px;margin:4px auto 0}
 .strip{display:flex;align-items:end;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:8px 4px 14px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -165,6 +184,7 @@ dialog button{display:block;margin:12px auto 0;font-weight:400;font-size:11px;le
   <div class="stage">
     <div class="scene" id="scene">
       <div class="wait" id="wait">Café wird eingerichtet …</div>
+      <button type="button" class="zoom" id="zoom" aria-label="Motive groß ansehen" title="Groß ansehen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
       <img id="shot" alt="Café-Tresen mit gerahmtem WILDMUC-Poster an der Wand, Postkartenständer aus hellem Holz und Tischschild mit Preisen" hidden>
     </div>
   </div>
@@ -191,7 +211,7 @@ dialog button{display:block;margin:12px auto 0;font-weight:400;font-size:11px;le
       <img id="savedImg" alt="Fertiges Café-Mockup zum Speichern">
     </div>
     <p class="fine">Café-Szene gerendert, keine echte Location.</p>
-    <dialog id="signDlg" aria-label="Tischschild"><img id="signImg" alt="Tischschild: WILDMUC, Hol dir ein Stück München nach Hause, Postkarte 3,50 €, Poster 30 × 40 39 €, Poster auf wildmuc.de"><button type="button" id="signClose">Schließen</button></dialog>
+    <dialog class="view" id="view" aria-label="Motive groß ansehen"><div class="bar"><p class="caps" id="viewCount"></p><div class="nv"><button type="button" id="viewPrev" aria-label="Zurück">‹</button><button type="button" id="viewNext" aria-label="Weiter">›</button><button type="button" id="viewClose" aria-label="Schließen">×</button></div></div><div class="slides" id="slides"></div></dialog>
   </div>
 </section>
 
@@ -364,7 +384,8 @@ async function motifs(){
   return [...doc.querySelectorAll('section.piece[data-src]')].map(s => {
     const m = /motifs\/([\w-]+)\.html/.exec(s.getAttribute('data-src'));
     const h = s.querySelector('h2');
-    return m && {key: m[1], title: h ? h.textContent.trim() : m[1]};
+    const t = q => { const e = s.querySelector(q); return e ? e.textContent.trim() : ''; };
+    return m && {key: m[1], title: h ? h.textContent.trim() : m[1], sub: t('.note .caps'), say: t('.say')};
   }).filter(Boolean);
 }
 
@@ -454,7 +475,7 @@ function buildHots(){
   const mk = (r, label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hot'; b.style.cssText = pct(r); b.setAttribute('aria-label', label); b.addEventListener('click', fn); $('scene').appendChild(b); hots.push(b); };
   mk(S.mat, 'Poster an der Wand auswählen', () => setMode('poster'));
   S.cards.forEach((r, i) => mk(r, 'Kartenplatz ' + (i + 1) + ' auswählen', () => { slot = i; setMode('cards'); }));
-  mk(S.tag, 'Schild groß ansehen', () => { $('signImg').src = sign.toDataURL('image/png'); $('signDlg').showModal(); });
+  mk(S.tag, 'Schild groß ansehen', () => openView(7));
 }
 const title = k => (M.find(x => x.key === k) || {title: k}).title;
 let flashT = 0;
@@ -500,8 +521,25 @@ $('prev').addEventListener('click', () => $('strip').scrollBy({left: -$('strip')
 $('next').addEventListener('click', () => $('strip').scrollBy({left: $('strip').clientWidth * .8}));
 $('strip').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); $(e.key === 'ArrowLeft' ? 'prev' : 'next').click(); } });
 $('mix').addEventListener('click', shuffle);
-$('signClose').addEventListener('click', () => $('signDlg').close());
-$('signDlg').addEventListener('click', e => { if (e.target === $('signDlg')) $('signDlg').close(); });
+// Großansicht: Poster, die sechs Karten und das Schild, jeweils mit Text
+function openView(start){
+  const info = k => M.find(x => x.key === k) || {title: k};
+  const item = (kind, src, m) => `<div class="slide"><div class="pic"><img src="${src}" alt="${esc(m.title)}"></div><div><p class="kind">${kind}</p><h3>${esc(m.title)}</h3>${m.sub ? `<p class="caps">${esc(m.sub)}</p>` : ''}${m.say ? `<p class="say">${esc(m.say)}</p>` : ''}</div></div>`;
+  $('slides').innerHTML = item('Poster · 30 × 40 cm · 39 €', '../img/poster/' + esc(state.poster) + '.webp', info(state.poster))
+    + state.cards.map(k => item('Postkarte · 3,50 €', '../img/card/' + esc(k) + '.webp', info(k))).join('')
+    + item('Tischschild', sign.toDataURL('image/png'), {title: 'Preise auf einen Blick', say: 'Steht neben dem Ständer. Postkarten gibt es direkt bei euch, Poster bestellen eure Gäste auf wildmuc.de.'});
+  $('view').showModal();
+  const el = $('slides'); el.scrollLeft = start * el.clientWidth; count();
+}
+function count(){ const el = $('slides'); $('viewCount').textContent = (Math.round(el.scrollLeft / Math.max(1, el.clientWidth)) + 1) + ' / ' + el.children.length; }
+const step = d => { const el = $('slides'); el.scrollTo({left: el.scrollLeft + d * el.clientWidth, behavior: 'smooth'}); };
+$('zoom').addEventListener('click', () => openView(mode === 'poster' ? 0 : slot + 1));
+$('slides').addEventListener('scroll', count);
+$('viewPrev').addEventListener('click', () => step(-1));
+$('viewNext').addEventListener('click', () => step(1));
+$('viewClose').addEventListener('click', () => $('view').close());
+$('view').addEventListener('click', e => { if (e.target === $('view')) $('view').close(); });
+$('view').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
 $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { slot = +b.dataset.i; marks(); } });
 $('tagBtn').addEventListener('click', () => { showTag = !showTag; $('tagBtn').textContent = showTag ? 'Schild an' : 'Schild aus'; $('tagBtn').setAttribute('aria-pressed', showTag); draw(); });
 $('save').addEventListener('click', () => { $('savedImg').src = $('shot').src; $('savedBox').hidden = false; $('savedBox').scrollIntoView({behavior: 'smooth', block: 'center'}); });
@@ -519,7 +557,7 @@ $('save').addEventListener('click', () => { $('savedImg').src = $('shot').src; $
     state.poster = has(CALM_POSTER) ? CALM_POSTER : M[0].key;
     state.cards = CALM_CARDS.filter(has);
     for (let i = 0; state.cards.length < 6; i++) state.cards.push(M[i % M.length].key);
-    buildHots(); strip(); await draw();
+    buildHots(); strip(); await draw(); $('zoom').hidden = false;
   } catch (e) {
     $('wait').textContent = 'Die Demo konnte nicht geladen werden.';
   }
