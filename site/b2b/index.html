@@ -102,9 +102,9 @@ a{color:inherit}
 .scene img{display:block;width:100%;height:100%}
 .scene img[hidden],.wait[hidden]{display:none}
 .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--sand);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
-.hot{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:2px;transition:box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.hot{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:2px;transition:box-shadow .5s;-webkit-tap-highlight-color:transparent}
 .hot:hover{box-shadow:0 0 0 2px rgba(251,247,238,.8)}
-.hot.on{box-shadow:0 0 0 3px var(--terra),0 0 0 6px rgba(251,247,238,.6)}
+.scene.flash .hot.on{box-shadow:0 0 0 3px var(--terra),0 0 0 6px rgba(251,247,238,.6)}
 .hot:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 @media (max-width:560px){.stage{padding:0}.scene{border-radius:0}}
 .ctrl{text-align:center;padding-top:16px}
@@ -457,7 +457,10 @@ function buildHots(){
   mk(S.tag, 'Schild groß ansehen', () => { $('signImg').src = sign.toDataURL('image/png'); $('signDlg').showModal(); });
 }
 const title = k => (M.find(x => x.key === k) || {title: k}).title;
+let flashT = 0;
 function marks(){
+  // Markierung nur kurz zeigen, dann ausblenden
+  $('scene').classList.add('flash'); clearTimeout(flashT); flashT = setTimeout(() => $('scene').classList.remove('flash'), 1400);
   hots.forEach((b, i) => b.classList.toggle('on', mode === 'cards' ? i === slot + 1 : i === 0));
   const cur = mode === 'poster' ? state.poster : state.cards[slot];
   document.querySelectorAll('.thumb').forEach(t => t.classList.toggle('cur', t.dataset.k === cur));
