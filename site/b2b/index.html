@@ -109,8 +109,8 @@ a{color:inherit}
 @media (max-width:560px){.stage{padding:0}.scene{border-radius:0}}
 .ctrl{text-align:center;padding-top:16px}
 .mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--cream);box-shadow:0 0 0 1px var(--ink),0 8px 14px -12px rgba(40,30,20,.55)}
-.mode .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--terra);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .45s}
-.mode.at-poster .knob{transform:translateX(100%);background:var(--sea)}
+.mode .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--sea);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .45s}
+.mode.at-cards .knob{transform:translateX(100%);background:var(--terra)}
 .mode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:400;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;border-radius:999px;padding:9px 16px 7px 12px;min-height:40px;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
 .mode button[aria-pressed="true"]{color:var(--cream)}
 .mode button svg{width:19px;height:19px;margin-top:-2px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
@@ -171,8 +171,8 @@ dialog button{display:block;margin:12px auto 0;font-weight:400;font-size:11px;le
   <div class="ctrl wrap">
     <div class="mode" id="mode" role="group" aria-label="Postkarten oder Poster auswählen">
       <span class="knob" aria-hidden="true"></span>
-      <button type="button" data-v="cards" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="4" y="8.5" width="24" height="16" rx="1.5" transform="rotate(-6 16 16.5)"/><g transform="rotate(-6 16 16.5)"><path d="M16.5 12v9M19.5 15.5h5M19.5 18.5h3.5"/><rect class="ac" x="7" y="11.5" width="5" height="5.5"/></g></g></svg><span>Postkarten</span></button>
-      <button type="button" data-v="poster" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="8" y="3.5" width="16" height="22" rx="1" transform="rotate(4 16 14.5)"/><g transform="rotate(4 16 14.5)"><path class="ac" d="M11 17.5c2-4 3.5 1 5.5-2.5s3 .5 4.5-1.5"/><circle class="ac dot" cx="19" cy="9.5" r="1.8"/><path d="M11 21.5h6"/></g><path d="M5 29.5h22" opacity=".45"/></g></svg><span>Poster</span></button>
+      <button type="button" data-v="poster" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="8" y="3.5" width="16" height="22" rx="1" transform="rotate(4 16 14.5)"/><g transform="rotate(4 16 14.5)"><path class="ac" d="M11 17.5c2-4 3.5 1 5.5-2.5s3 .5 4.5-1.5"/><circle class="ac dot" cx="19" cy="9.5" r="1.8"/><path d="M11 21.5h6"/></g><path d="M5 29.5h22" opacity=".45"/></g></svg><span>Poster</span></button>
+      <button type="button" data-v="cards" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#hand-s)"><rect x="4" y="8.5" width="24" height="16" rx="1.5" transform="rotate(-6 16 16.5)"/><g transform="rotate(-6 16 16.5)"><path d="M16.5 12v9M19.5 15.5h5M19.5 18.5h3.5"/><rect class="ac" x="7" y="11.5" width="5" height="5.5"/></g></g></svg><span>Postkarten</span></button>
     </div>
     <p class="hint" id="hint"></p>
     <div class="slots" id="slots" role="group" aria-label="Kartenplatz wählen"></div>
@@ -346,7 +346,7 @@ const S = {w: 1600, h: 1000, poster: [317.8, 149.9, 198.3, 264.3], mat: [278.5, 
 // Ruhige Motive zum Start
 const CALM_POSTER = 'river';
 const CALM_CARDS = ['reeds', 'onward', 'trails', 'tiny', 'dusk', 'boat'];
-let M = [], mode = 'cards', slot = 0, showTag = true;
+let M = [], mode = 'poster', slot = 0, showTag = true;
 const state = {poster: null, cards: []};
 const cache = {};
 const load = src => cache[src] || (cache[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));
@@ -477,7 +477,7 @@ function strip(){
 }
 function setMode(m){
   const changed = m !== mode; mode = m;
-  $('mode').classList.toggle('at-poster', m === 'poster');
+  $('mode').classList.toggle('at-cards', m === 'cards');
   $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m));
   if (changed) strip(); else marks();
 }
@@ -494,7 +494,7 @@ function shuffle(){
 
 // Werkzeuge für Rasmus: nur unter /b2b/#studio sichtbar
 if (location.hash === '#studio') { $('tagBtn').hidden = false; $('save').hidden = false; }
-$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); });
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setMode(b.dataset.v); if (e.detail > 0) b.blur(); } });
 $('strip').addEventListener('click', e => { const t = e.target.closest('.thumb'); if (t) pick(t.dataset.k); });
 $('prev').addEventListener('click', () => $('strip').scrollBy({left: -$('strip').clientWidth * .8}));
 $('next').addEventListener('click', () => $('strip').scrollBy({left: $('strip').clientWidth * .8}));
