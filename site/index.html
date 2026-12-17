@@ -402,6 +402,15 @@ html[lang="en"] .enonly{display:block}
 .order .steps{max-width:560px;margin-left:auto;margin-right:auto}
 @media (max-width:640px){.offers{grid-template-columns:1fr;max-width:280px;margin-left:auto;margin-right:auto}.facts{grid-template-columns:repeat(2,1fr)}}
 .order .fine{font-size:13px;color:var(--soft);margin-top:14px}
+.order .etsyalt{margin-top:26px;font-size:14.5px}
+.etsyalt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:1px;white-space:nowrap}
+.etsyalt a:hover,.etsyalt a:focus-visible{color:var(--terra)}
+.etsy{display:table;margin-top:6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.etsy[hidden]{display:none}
+.etsy:hover,.etsy:focus-visible{color:var(--terra);border-color:var(--terra)}
+.etsy:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.tpl .etsyl[hidden]{display:none}
+.tpl a.lnk{text-decoration:none}
 .free{display:inline-block;vertical-align:middle;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);border:1px solid var(--terra);padding:6px 9px 4px;transform:rotate(-2deg)}
 .free[hidden]{display:none}
 .choose{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:30px}
@@ -499,6 +508,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       <p class="cta" data-en="Choose a motif ↑">Motiv wählen ↑</p>
     </div>
   </div>
+  <p class="etsyalt" data-en="Rather pay online right away? All posters are also in my &lt;a href=&quot;https://www.etsy.com/shop/WILDMUC&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Etsy shop ↗&lt;/a&gt;. Ordering, payment and shipping then run through Etsy.">Lieber gleich online bezahlen? Alle Poster gibt es auch in meinem <a href="https://www.etsy.com/shop/WILDMUC" target="_blank" rel="noopener noreferrer">Etsy-Shop ↗</a>. Bestellung, Bezahlung und Versand laufen dann über Etsy.</p>
   <ul class="facts">
     <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="5"></circle><circle cx="21" cy="12" r="5"></circle><circle cx="16" cy="20" r="5"></circle></svg><span data-en="&lt;strong&gt;Premium paper&lt;/strong&gt;Posters on heavy matte paper, 200 g/m², FSC certified or equivalent"><strong>Premium-Papier</strong>Poster auf schwerem, mattem Papier, 200 g/m², FSC-zertifiziert oder gleichwertig</span></li>
     <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5h14v7M9 22H6v-10h20v10h-3"></path><rect x="9" y="18" width="14" height="9"></rect></svg><span data-en="&lt;strong&gt;Printed for you&lt;/strong&gt;Only once you order, usually in Germany"><strong>Für dich gedruckt</strong>Erst auf deine Bestellung, in der Regel in Deutschland</span></li>
@@ -579,6 +589,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       <li data-en="You pay by bank transfer. The bank details are in my confirmation.">Du zahlst per Überweisung. Die Bankverbindung steht in meiner Bestätigung.</li>
       <li data-en="Once payment has arrived, your order goes to print and reaches you in 5 to 8 working days. Or you pick it up in Munich-Untersendling.">Nach Zahlungseingang geht deine Bestellung in den Druck und ist in 5 bis 8 Werktagen bei dir. Oder du holst sie in München-Untersendling ab.</li>
     </ol>
+    <p data-en="Posters can also be bought directly in my &lt;a class=&quot;maplink&quot; href=&quot;https://www.etsy.com/shop/WILDMUC&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Etsy shop&lt;/a&gt;. In that case ordering, payment and shipping run through Etsy, and the details and terms shown in the shop apply.">Poster kannst du auch direkt in meinem <a class="maplink" href="https://www.etsy.com/shop/WILDMUC" target="_blank" rel="noopener noreferrer">Etsy-Shop</a> kaufen. Dann laufen Bestellung, Bezahlung und Versand über Etsy, und es gelten die Angaben und Bedingungen im Shop.</p>
     </div>
   </details>
   <details id="bedingungen">
@@ -696,6 +707,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     <div class="acts">
       <a class="btn" id="tplmail" href="#" data-en="Open email">E-Mail öffnen</a>
       <button type="button" class="lnk" id="tplcopy">Text kopieren</button>
+      <a class="lnk etsyl" id="tpletsy" href="https://www.etsy.com/shop/WILDMUC" target="_blank" rel="noopener noreferrer" hidden></a>
       <button type="button" class="cls" id="tplclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span data-en="Close">Schließen</span></button>
     </div>
     <p class="terms" data-en="Your order is subject to the &lt;a href=&quot;#bedingungen&quot;&gt;terms&lt;/a&gt;, the &lt;a href=&quot;#widerruf&quot;&gt;right of withdrawal&lt;/a&gt; and the &lt;a href=&quot;#datenschutz&quot;&gt;privacy&lt;/a&gt; notes (in German). Posters are printed and shipped by the print provider Gelato; I pass your delivery address on to them for this.">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>. Poster druckt und verschickt der Druckdienstleister Gelato; dafür gebe ich deine Lieferadresse an ihn weiter.</p>
@@ -780,6 +792,9 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
   var LANG='de',langHooks=[],choosers=[];
   function T(de,en){return LANG==='en'?en:de;}
   var SHOP={set:'',posters:'',card:{},poster:{}};
+  // Etsy: alle Poster gibt es dort auch, als zweiter Weg zum direkten Kaufen. Postkarten nicht.
+  var ETSY='https://www.etsy.com/shop/WILDMUC';
+  var ETSY_POSTER={fair:'https://www.etsy.com/listing/4642568614',tiny:'https://www.etsy.com/listing/4642579483',river:'https://www.etsy.com/listing/4642583319',reeds:'https://www.etsy.com/listing/4642571788',campfire:'https://www.etsy.com/listing/4642570008',trails:'https://www.etsy.com/listing/4642578572',boat:'https://www.etsy.com/listing/4642571636',wave:'https://www.etsy.com/listing/4642578310',volksbad:'https://www.etsy.com/listing/4642568738',dom:'https://www.etsy.com/listing/4642582443',hearts:'https://www.etsy.com/listing/4642569296',dusk:'https://www.etsy.com/listing/4642570846',onward:'https://www.etsy.com/listing/4642570528',tower:'https://www.etsy.com/listing/4642477347',bavaria:'https://www.etsy.com/listing/4642579325'};
   var PRICE={de:{card:'3,50 €',poster:'39 €'},en:{card:'€3.50',poster:'€39'}};
   // Bestelladresse: hier eintragen, dann füllt sich die Vorlage und der Mail-Link von selbst.
   var ORDER_MAIL='servus@wildmuc.de';
@@ -792,6 +807,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     poster:{name:'poster',line:'Poster 30 × 40 cm, unframed',price:'€39 each',ship:'free shipping'},
     set:{name:'postcard set',line:'Postcard set, eight motifs of your choice',price:'€24 per set',ship:'plus €1.80 shipping'}
   }};
+  var KEY_BY_TITLE={};
+  Array.prototype.forEach.call(document.querySelectorAll('.piece'),function(sec){KEY_BY_TITLE[sec.querySelector('h2').textContent]=sec.getAttribute('data-src').replace(/^.*\/|\.html$/g,'');});
   var dlg=document.getElementById('tpl');
   function openTemplate(title,kind){
     var f=FORMATS[LANG][kind];
@@ -813,6 +830,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     to.textContent=ORDER_MAIL;
     document.getElementById('tplmail').href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     document.getElementById('tplcopy').textContent=T('Text kopieren','Copy text');
+    var te=document.getElementById('tpletsy');te.hidden=(kind!=='poster');
+    te.href=(kind==='poster'&&ETSY_POSTER[KEY_BY_TITLE[title]])||ETSY;te.textContent=T('Lieber direkt auf Etsy kaufen','Rather buy directly on Etsy')+' ↗';
     if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
   }
   document.getElementById('tplclose').addEventListener('click',function(){dlg.close();});
@@ -887,6 +906,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var free=document.createElement('span');free.className='free';free.hidden=true;
     var buy=document.createElement('a');
     buy.className='buy';buy.setAttribute('data-order','item');
+    var etsy=document.createElement('a');etsy.className='etsy';etsy.target='_blank';etsy.rel='noopener noreferrer';etsy.href=ETSY_POSTER[key]||ETSY;etsy.hidden=true;
     var wallEl=sec.querySelector('.wall');
     var walls=document.createElement('div');walls.className='walls';walls.setAttribute('role','group');walls.setAttribute('aria-label','Wandfarbe wählen');
     [['weiss','Weiß','#FBFAF8'],['beige','Beige','#E6E1D8'],['grau','Grau','#C4C4C0']].forEach(function(w){
@@ -914,6 +934,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       free.hidden=(v!=='poster');
       var url=v==='poster'?(SHOP.poster[key]||SHOP.posters):(SHOP.card[key]||SHOP.set);
       current=v;showThumb();
+      etsy.hidden=(v!=='poster');etsy.textContent=T('oder direkt auf Etsy kaufen','or buy directly on Etsy')+' ↗';
       if(url){buy.href=url;buy.target='_blank';buy.rel='noopener noreferrer';}else{buy.href='#bestellen';buy.removeAttribute('target');}
       if(v==='poster'&&!posterLoaded){
         posterLoaded=true;
@@ -926,7 +947,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     pick.addEventListener('click',function(ev){var b=ev.target.closest('.opt');if(b){choose(b.getAttribute('data-v'));}});
     var anchor=note.querySelector('.draft');
     var row=document.createElement('div');row.className='choose';row.appendChild(pick);row.appendChild(price);row.appendChild(free);
-    var go=document.createElement('div');go.className='go';go.appendChild(buy);
+    var go=document.createElement('div');go.className='go';go.appendChild(buy);go.appendChild(etsy);
     note.insertBefore(row,anchor);note.insertBefore(go,anchor);
     choose('card');
     choosers.push(choose);
