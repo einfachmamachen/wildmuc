@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kartenmacherei · Dein Foto als WILDMUC-Poster</title>
+<title>Dein Motiv · Dein Foto als WILDMUC-Poster</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Mach aus deinem eigenen Foto ein Poster im WILDMUC-Lithografie-Look.">
 <style>
@@ -88,7 +88,7 @@ dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;b
 </header>
 
 <section class="head">
-  <p class="caps">Kartenmacherei</p>
+  <p class="caps">Dein Motiv</p>
   <h1>Dein Foto als WILDMUC-Poster</h1>
   <p class="lead">Lade ein eigenes Foto hoch. Daraus wird ein Bild im Look einer alten Lithografie: wenige Farben, klare Flächen, raue Kanten. Mit deinem Titel und WILDMUC darunter, genau wie bei allen anderen Motiven.</p>
 </section>
@@ -533,7 +533,7 @@ function pdfFromJpeg(bytes,wpx,hpx){
   off[5]=len;add('5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\nendobj\n');
   var xref=len,x='xref\n0 6\n0000000000 65535 f \n';
   for(var i=1;i<=5;i++)x+=('0000000000'+off[i]).slice(-10)+' 00000 n \n';
-  add(x+'trailer\n<< /Size 6 /Root 1 0 R /Info << /Title ('+fileBase().replace(/[()\\]/g,'')+') /Creator (WILDMUC Kartenmacherei) >> >>\nstartxref\n'+xref+'\n%%EOF\n');
+  add(x+'trailer\n<< /Size 6 /Root 1 0 R /Info << /Title ('+fileBase().replace(/[()\\]/g,'')+') /Creator (WILDMUC) >> >>\nstartxref\n'+xref+'\n%%EOF\n');
   return new Blob(parts,{type:'application/pdf'});
 }
 function makePdf(done){
