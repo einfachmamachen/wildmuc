@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kartenmacherei · Dein Foto als WILDMUC-Poster</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mach aus deinem eigenen Foto ein Poster im WILDMUC-Lithografie-Look.">
+<style>
+@font-face{font-family:'Josefin Sans';font-weight:300;font-display:swap;src:url(../fonts/josefin-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(../fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:700;font-display:swap;src:url(../fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+:root{--sand:#F4ECDD;--paper:#EFE6D2;--ink:#2E2A25;--soft:#7A6F62;--terra:#C4623A;--ochre:#D99A3D;--sea:#5E8C96;--line:#DCCDB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans',sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.top a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top svg{width:46px;height:31px}
+.top span{font-size:15px;letter-spacing:.36em;padding-top:3px}
+.top .proto{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);border:1px dashed var(--line);padding:5px 9px 3px}
+.head{text-align:center;padding:34px 22px 10px}
+.caps{font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.1;color:var(--terra);margin:8px 0 10px}
+.head p.lead{max-width:34em;margin:0 auto;font-size:15.5px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 70px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:44px;align-items:start}
+.stage{position:sticky;top:18px}
+.frame{position:relative}
+#view{width:100%;height:auto;display:block;background:var(--paper);box-shadow:0 22px 44px -24px rgba(40,30,20,.6),0 0 0 1px var(--line);touch-action:none;cursor:grab;border-radius:1px}
+#view.drag{cursor:grabbing}
+.drop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;border:2px dashed var(--line);background:rgba(239,230,210,.92);color:var(--soft);font-size:15px;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--terra);background:rgba(239,230,210,.98)}
+.drop[hidden]{display:none}
+.drop svg{width:56px;height:56px;color:var(--terra)}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
+.busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--sand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px 8px;border-radius:2px;pointer-events:none}
+.busy[hidden]{display:none}
+.panel h2{font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel h2 b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#FBF7EE;font-weight:700;font-size:11px;letter-spacing:0;padding-top:2px}
+.step{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.btn{font:inherit;font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:11px 16px 9px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--sand)}
+.btn.main{background:var(--terra);border-color:var(--terra);color:#FBF7EE}
+.btn.main:hover,.btn.main:focus-visible{background:#A9512E;border-color:#A9512E}
+.btn:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
+.btn.main:disabled{background:var(--terra);color:#FBF7EE}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{font:inherit;font-size:14px;background:none;border:0;border-bottom:1px solid var(--terra);padding:0 0 1px;cursor:pointer;color:var(--ink)}
+.ctl{display:grid;grid-template-columns:7.2em 1fr 2.2em;align-items:center;gap:12px;margin:0 0 10px;font-size:14.5px}
+.ctl output{text-align:right;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--terra);margin-top:-8px;border:2px solid var(--sand);box-shadow:0 0 0 1px var(--terra)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--terra);border:2px solid var(--sand);box-shadow:0 0 0 1px var(--terra)}
+input[type=range]:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.mood{font:inherit;font-size:12.5px;letter-spacing:.06em;background:none;border:1px solid var(--line);border-radius:2px;padding:8px 4px 6px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px}
+.mood i{display:flex;width:100%;height:10px}
+.mood i u{flex:1}
+.mood[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
+.txt{width:100%;font:inherit;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;padding:11px 12px 8px;border:1px solid var(--line);background:#FBF7EE;color:var(--ink);border-radius:2px}
+.txt:focus{outline:2px solid var(--terra);outline-offset:1px}
+.small{font-size:13px;color:var(--soft);margin:8px 0 0}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
+.price .amt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:34px;color:var(--terra);line-height:1}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:0 0 14px}
+.check input{margin-top:3px;accent-color:var(--terra)}
+.actions{display:grid;gap:10px}
+.actions .btn{width:100%}
+dialog{max-width:520px;width:calc(100% - 32px);border:0;border-radius:3px;background:var(--sand);color:var(--ink);padding:28px 26px 22px;box-shadow:0 30px 60px -20px rgba(40,30,20,.6)}
+dialog::backdrop{background:rgba(46,42,37,.55)}
+dialog h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:30px;color:var(--terra);margin:0 0 10px;line-height:1.1}
+dialog ol{padding-left:1.2em;margin:10px 0 16px;font-size:14.5px}
+dialog ol li{margin:0 0 6px}
+dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;border:1px solid var(--line);padding:12px;max-height:190px;overflow:auto;margin:0 0 14px}
+.note{font-size:12.5px;color:var(--soft);border-left:2px solid var(--ochre);padding:2px 0 2px 10px;margin:14px 0}
+@media (max-width:860px){.grid{grid-template-columns:1fr;gap:28px}.stage{position:static}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../" aria-label="Zur Startseite von WILDMUC"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><span>WILDMUC</span></a>
+  <span class="proto">Prototyp</span>
+</header>
+
+<section class="head">
+  <p class="caps">Kartenmacherei</p>
+  <h1>Dein Foto als WILDMUC-Poster</h1>
+  <p class="lead">Lade ein eigenes Foto hoch. Daraus wird ein Bild im Look einer alten Lithografie: wenige Farben, klare Flächen, raue Kanten. Mit deinem Titel und WILDMUC darunter, genau wie bei allen anderen Motiven.</p>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="stage">
+      <div class="frame">
+        <canvas id="view" width="900" height="1200" aria-label="Vorschau deines Posters"></canvas>
+        <label class="drop" id="drop">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="2"></rect><circle cx="24" cy="27" r="4"></circle><path d="M12 46l13-12 9 8 7-6 11 10"></path><path d="M32 4v14M26 10l6-6 6 6" stroke="#C4623A"></path></svg>
+          <span><strong>Foto hierher ziehen</strong><br>oder tippen, um eins auszuwählen</span>
+          <input type="file" id="file" accept="image/*" hidden>
+        </label>
+        <div class="busy" id="busy" hidden>Wird gerechnet …</div>
+      </div>
+      <p class="hint" id="movehint" hidden>Ziehen verschiebt den Ausschnitt.</p>
+    </div>
+
+    <div class="panel">
+      <div class="step">
+        <h2><b>1</b>Foto</h2>
+        <div class="row">
+          <button type="button" class="btn" id="pick">Foto auswählen</button>
+          <button type="button" class="link" id="demo">oder mit einem Beispielfoto ausprobieren</button>
+        </div>
+        <p class="small">Dein Foto bleibt auf deinem Gerät. Es wird erst übertragen, wenn du bestellst.</p>
+      </div>
+
+      <div class="step">
+        <h2><b>2</b>Ausschnitt &amp; Look</h2>
+        <div class="ctl"><label for="zoom">Ausschnitt</label><input type="range" id="zoom" min="100" max="300" value="100"><output for="zoom" id="o-zoom"></output></div>
+        <p class="caps" style="margin:14px 0 8px">Farbwelt</p>
+        <div class="moods" id="moods"></div>
+        <div class="ctl"><label for="colors">Farben</label><input type="range" id="colors" min="3" max="9" value="6"><output id="o-colors"></output></div>
+        <div class="ctl"><label for="detail">Details</label><input type="range" id="detail" min="1" max="10" value="5"><output id="o-detail"></output></div>
+        <div class="ctl"><label for="lines">Linien</label><input type="range" id="lines" min="0" max="8" value="2"><output id="o-lines"></output></div>
+        <div class="ctl"><label for="rough">Kanten rau</label><input type="range" id="rough" min="0" max="10" value="4"><output id="o-rough"></output></div>
+        <div class="ctl"><label for="grain">Körnung</label><input type="range" id="grain" min="0" max="10" value="5"><output id="o-grain"></output></div>
+        <button type="button" class="link" id="reset" style="margin-top:6px">Regler zurücksetzen</button>
+      </div>
+
+      <div class="step">
+        <h2><b>3</b>Titel</h2>
+        <input class="txt" id="title" maxlength="26" value="Mein München" aria-label="Titel unter dem Bild">
+        <p class="small">Steht unten links, in Großbuchstaben. WILDMUC steht rechts daneben.</p>
+      </div>
+
+      <div class="step">
+        <h2><b>4</b>Mitnehmen</h2>
+        <div class="price"><span>Poster 30 × 40 cm, gedruckt und zugeschickt</span><span class="amt">39 €</span></div>
+        <label class="check"><input type="checkbox" id="rights"> <span>Das Foto habe ich selbst gemacht oder darf es verwenden. Erkennbare Personen sind einverstanden.</span></label>
+        <div class="actions">
+          <button type="button" class="btn main" id="order" disabled>Als Poster bestellen</button>
+          <button type="button" class="btn" id="pdf" disabled>PDF zum Selbstdrucken</button>
+        </div>
+        <p class="small">Das PDF hat 30 × 40 cm und druckt auch verkleinert auf A4. Nur für den privaten Gebrauch.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <h3>Fast geschafft</h3>
+  <p style="margin:0;font-size:15px">So kommt dein Poster zu dir:</p>
+  <ol>
+    <li>Die Druckdatei ist gerade auf deinem Gerät gespeichert worden: <strong id="dlgfile"></strong></li>
+    <li>Schick die Bestell-Mail unten ab und <strong>häng die Druckdatei an</strong>.</li>
+    <li>Du bekommst eine Rechnung. Sobald sie bezahlt ist, geht dein Poster in den Druck.</li>
+  </ol>
+  <pre id="dlgbody"></pre>
+  <div class="row">
+    <a class="btn main" id="dlgmail" href="#">Bestell-Mail öffnen</a>
+    <button type="button" class="btn" id="dlgclose">Schließen</button>
+  </div>
+  <p class="note">Prototyp: Später läuft das direkt hier auf der Seite, mit Bezahlung und automatischem Druckauftrag bei Gelato.</p>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+// ---------- Grundmaße (in Einheiten des 900 × 1200-Posters, wie site/posters/*.html) ----------
+var PW=900,PH=1200;
+var R={x:99,y:147,w:702,h:842};          // Bildfläche
+var PAPER=[239,230,210];                    // #EFE6D2
+var ORDER_MAIL='servus@wildmuc.de';
+var EXPORT_SCALE=3;                         // 2700 × 3600 px, rund 230 dpi auf 30 × 40 cm
+
+function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+// Farben aus den bestehenden Postern (site/posters/*.html)
+var BRAND=['#D0443A','#E8C24A','#DFA06E','#5A78A8','#8A4526','#C9CDD0','#C9B8A0','#B8AE96','#FBF1CF','#D9B46A','#D9A27E','#8A949B','#3A4466','#2B2A1E','#E8743A','#C9D8D8','#7A858D','#4A2E1A','#2A3350','#1E2A2E','#F2E3B8','#E8CF94','#B8935A','#2A5FA8','#F4C36F','#F1C9B4','#F1B93A','#C98F78','#B5762A','#A8382F','#9A9676','#8A3B2A','#7E7A5E','#6B7A33','#55607A','#4E5A2E','#3A4A78','#2F766E','#7E9DB5','#B9C3C4','#EDA65C','#8FB0BA','#7C8A3A','#5E6B2F','#C9B182','#E2CFA6'].map(hex);
+var MOODS=[
+  {id:'natur',name:'Natur'},
+  {id:'wildmuc',name:'WILDMUC'},
+  {id:'isar',name:'Isar',ramp:['#1E2A2E','#2F766E','#5E8C96','#8FB0BA','#C9D8D8','#F2E3B8'].map(hex)},
+  {id:'abend',name:'Abendrot',ramp:['#3A2A26','#8A3B2A','#C4623A','#E8743A','#F1B93A','#FBF1CF'].map(hex)}
+];
+var DEFAULTS={colors:6,detail:5,lines:2,rough:4,grain:5};
+var S={img:null,zoom:1,cx:.5,cy:.5,mood:'natur',colors:6,detail:5,lines:2,rough:4,grain:5,title:'Mein München'};
+
+var view=document.getElementById('view'),vctx=view.getContext('2d');
+var $=function(id){return document.getElementById(id);};
+
+// ---------- Zufall mit festem Startwert (gleiches Ergebnis bei jeder Berechnung) ----------
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash2(x,y){var h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;}
+
+// ---------- Ausschnitt ----------
+function crop(){
+  var iw=S.img.width,ih=S.img.height,A=R.w/R.h,cw,ch;
+  if(iw/ih>A){ch=ih;cw=ih*A;}else{cw=iw;ch=iw/A;}
+  cw/=S.zoom;ch/=S.zoom;
+  var sx=Math.min(Math.max(S.cx*iw-cw/2,0),iw-cw),sy=Math.min(Math.max(S.cy*ih-ch/2,0),ih-ch);
+  S.cx=(sx+cw/2)/iw;S.cy=(sy+ch/2)/ih;
+  return {sx:sx,sy:sy,cw:cw,ch:ch};
+}
+
+// ---------- Schritt 1: Farben finden (kleine Auflösung, k-means) ----------
+var segCache=null;
+function segment(){
+  var c=crop();
+  var key=[S.img.src.length,S.img.width,c.sx|0,c.sy|0,c.cw|0,S.colors,S.detail].join('|');
+  if(segCache&&segCache.key===key)return segCache;
+  var lw=Math.round(40+S.detail*16),lh=Math.round(lw*R.h/R.w);
+  // in zwei Stufen verkleinern, damit es sauber mittelt
+  var mid=document.createElement('canvas');mid.width=lw*3;mid.height=lh*3;
+  var m=mid.getContext('2d');m.imageSmoothingQuality='high';
+  m.drawImage(S.img,c.sx,c.sy,c.cw,c.ch,0,0,mid.width,mid.height);
+  var low=document.createElement('canvas');low.width=lw;low.height=lh;
+  var l=low.getContext('2d');l.imageSmoothingQuality='high';l.drawImage(mid,0,0,lw,lh);
+  var id=l.getImageData(0,0,lw,lh),d=id.data,n=lw*lh;
+  // weichzeichnen (Kastenfilter), bei wenig Details stärker
+  var px=new Float32Array(n*3);
+  for(var i=0;i<n;i++){px[i*3]=d[i*4];px[i*3+1]=d[i*4+1];px[i*3+2]=d[i*4+2];}
+  var passes=S.detail>7?1:(S.detail>3?2:3);
+  for(var p=0;p<passes;p++)px=boxBlur(px,lw,lh);
+  // k-means++
+  var k=S.colors,r=rng(7),cent=[],dist=new Float32Array(n).fill(1e12);
+  var first=Math.floor(r()*n);cent.push([px[first*3],px[first*3+1],px[first*3+2]]);
+  while(cent.length<k){
+    var last=cent[cent.length-1],sum=0;
+    for(i=0;i<n;i++){var dd=d3(px,i,last);if(dd<dist[i])dist[i]=dd;sum+=dist[i];}
+    var t=r()*sum,j=0;for(;j<n-1;j++){t-=dist[j];if(t<=0)break;}
+    cent.push([px[j*3],px[j*3+1],px[j*3+2]]);
+  }
+  var lab=new Uint8Array(n);
+  for(var it=0;it<10;it++){
+    var acc=new Float64Array(k*4);
+    for(i=0;i<n;i++){var b=nearest(px,i,cent);lab[i]=b;acc[b*4]+=px[i*3];acc[b*4+1]+=px[i*3+1];acc[b*4+2]+=px[i*3+2];acc[b*4+3]++;}
+    for(var q=0;q<k;q++)if(acc[q*4+3])cent[q]=[acc[q*4]/acc[q*4+3],acc[q*4+1]/acc[q*4+3],acc[q*4+2]/acc[q*4+3]];
+  }
+  // Mehrheitsfilter: kleine Inseln verschwinden
+  var maj=S.detail>8?1:(S.detail>4?2:3);
+  for(p=0;p<maj;p++)lab=majority(lab,lw,lh,k);
+  // kleine Inseln mit der umgebenden Fläche verschmelzen: große, ruhige Flächen wie bei einem Druck
+  lab=dropSmall(lab,lw,lh,k,Math.round(n*.0016*(11-S.detail)));
+  // Bild aus den Clusterfarben, wird später weich hochskaliert
+  for(i=0;i<n;i++){var cc=cent[lab[i]];d[i*4]=cc[0];d[i*4+1]=cc[1];d[i*4+2]=cc[2];d[i*4+3]=255;}
+  l.putImageData(id,0,0);
+  // Flächenanteile, damit die Farbzuordnung weiß, was wichtig ist
+  var share=new Float32Array(k);for(i=0;i<n;i++)share[lab[i]]++;
+  segCache={key:key,low:low,cent:cent,share:share};
+  upCache=null;
+  return segCache;
+}
+function d3(px,i,c){var a=px[i*3]-c[0],b=px[i*3+1]-c[1],e=px[i*3+2]-c[2];return a*a*.9+b*b*1.2+e*e*.7;}
+function nearest(px,i,cent){var best=0,bd=1e12;for(var q=0;q<cent.length;q++){var dd=d3(px,i,cent[q]);if(dd<bd){bd=dd;best=q;}}return best;}
+function boxBlur(px,w,h){
+  var o=new Float32Array(px.length);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var s0=0,s1=0,s2=0,c=0;
+    for(var yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(var xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){var j=(yy*w+xx)*3;s0+=px[j];s1+=px[j+1];s2+=px[j+2];c++;}
+    var i=(y*w+x)*3;o[i]=s0/c;o[i+1]=s1/c;o[i+2]=s2/c;
+  }
+  return o;
+}
+function dropSmall(lab,w,h,k,minA){
+  for(var round=0;round<3;round++){
+    var comp=new Int32Array(w*h).fill(-1),stack=new Int32Array(w*h),changed=false;
+    for(var st=0;st<w*h;st++){
+      if(comp[st]>=0)continue;
+      var v=lab[st],sp=0,cnt=0,nb=new Uint32Array(k),members=[];stack[sp++]=st;comp[st]=st;
+      while(sp){var i=stack[--sp];members.push(i);cnt++;var x=i%w,y=(i/w)|0;
+        var ns=[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1];
+        for(var q=0;q<4;q++){var j=ns[q];if(j<0)continue;if(lab[j]===v){if(comp[j]<0){comp[j]=st;stack[sp++]=j;}}else nb[lab[j]]++;}}
+      if(cnt<minA){var best=-1,bc=0;for(q=0;q<k;q++)if(nb[q]>bc){bc=nb[q];best=q;}
+        if(best>=0){for(q=0;q<members.length;q++)lab[members[q]]=best;changed=true;}}
+    }
+    if(!changed)break;
+  }
+  return lab;
+}
+function majority(lab,w,h,k){
+  var o=new Uint8Array(lab.length),cnt=new Uint8Array(k);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    cnt.fill(0);
+    for(var yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(var xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++)cnt[lab[yy*w+xx]]++;
+    var me=lab[y*w+x],best=me;for(var q=0;q<k;q++)if(cnt[q]>cnt[best])best=q;
+    o[y*w+x]=cnt[best]>=4?best:me;
+  }
+  return o;
+}
+
+// ---------- Schritt 2: Farbwelt (Clusterfarben → Druckfarben) ----------
+function lum(c){return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+function inks(seg){
+  var cent=seg.cent,k=cent.length,mood=MOODS.filter(function(m){return m.id===S.mood;})[0];
+  if(mood.id==='natur'){
+    return cent.map(function(c){
+      // etwas satter, dann leicht Richtung Papier: wirkt wie Druckfarbe
+      var L=lum(c),s=[L+(c[0]-L)*1.25,L+(c[1]-L)*1.25,L+(c[2]-L)*1.25].map(function(v){return Math.max(0,Math.min(255,v));});
+      return mix(s,PAPER,.1);
+    });
+  }
+  if(mood.id==='wildmuc'){
+    // jede Clusterfarbe bekommt die nächste noch freie Posterfarbe; große Flächen zuerst
+    var order=cent.map(function(_,i){return i;}).sort(function(a,b){return seg.share[b]-seg.share[a];});
+    var used={},out=[];
+    order.forEach(function(i){
+      var c=cent[i],best=-1,bd=1e12;
+      BRAND.forEach(function(b,j){if(used[j])return;var a=b[0]-c[0],g=b[1]-c[1],e=b[2]-c[2],dd=a*a*.9+g*g*1.2+e*e*.7;if(dd<bd){bd=dd;best=j;}});
+      used[best]=1;out[i]=BRAND[best];
+    });
+    return out;
+  }
+  // Verlauf: hell bleibt hell, dunkel bleibt dunkel
+  var idx=cent.map(function(_,i){return i;}).sort(function(a,b){return lum(cent[a])-lum(cent[b]);}),res=[];
+  idx.forEach(function(ci,rank){
+    var pos=k>1?rank/(k-1)*(mood.ramp.length-1):0,a=Math.floor(pos),t=pos-a;
+    res[ci]=mix(mood.ramp[a],mood.ramp[Math.min(a+1,mood.ramp.length-1)],t);
+  });
+  return res;
+}
+
+// ---------- Schritt 3: Poster zeichnen ----------
+var upCache=null;
+function renderPoster(s){
+  var seg=segment(),ink=inks(seg),k=seg.cent.length;
+  var W=PW*s,H=PH*s,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle='rgb('+PAPER.join(',')+')';ctx.fillRect(0,0,W,H);
+  var x0=Math.round(R.x*s),y0=Math.round(R.y*s),w=Math.round(R.w*s),h=Math.round(R.h*s);
+  // weich hochskalieren (zweistufig), danach wieder auf die Clusterfarben einrasten: runde, organische Kanten
+  var upKey=s+'|'+seg.key,up;
+  if(upCache&&upCache.key===upKey){up=upCache.data;}else{
+    var a=document.createElement('canvas');a.width=seg.low.width*4;a.height=seg.low.height*4;
+    var ac=a.getContext('2d');ac.imageSmoothingQuality='high';ac.drawImage(seg.low,0,0,a.width,a.height);
+    // weichzeichnen, damit die Kanten nach dem Einrasten rund statt treppig werden
+    var ad=ac.getImageData(0,0,a.width,a.height);blurRGBA(ad.data,a.width,a.height,3);blurRGBA(ad.data,a.width,a.height,3);ac.putImageData(ad,0,0);
+    var b=document.createElement('canvas');b.width=w;b.height=h;
+    var bc=b.getContext('2d');bc.imageSmoothingQuality='high';bc.drawImage(a,0,0,w,h);
+    up=bc.getImageData(0,0,w,h).data;upCache={key:upKey,data:up};
+  }
+  // raue Kanten: Verschiebung mit weichem Rauschen
+  var amp=S.rough*1.1*s,per=30*s,gw=Math.ceil(w/per)+2,gh=Math.ceil(h/per)+2,r=rng(21);
+  var nx=new Float32Array(gw*gh),ny=new Float32Array(gw*gh);
+  for(var i=0;i<gw*gh;i++){nx[i]=(r()*2-1)*amp;ny[i]=(r()*2-1)*amp;}
+  var lab=new Uint8Array(w*h),cent=seg.cent;
+  for(var y=0;y<h;y++){
+    var gy=y/per,iy=Math.floor(gy),fy=gy-iy;fy=fy*fy*(3-2*fy);
+    for(var x=0;x<w;x++){
+      var sx=x,sy=y;
+      if(amp>0){
+        var gx=x/per,ix=Math.floor(gx),fx=gx-ix;fx=fx*fx*(3-2*fx);
+        var g0=iy*gw+ix,g1=g0+1,g2=g0+gw,g3=g2+1;
+        var dx=(nx[g0]*(1-fx)+nx[g1]*fx)*(1-fy)+(nx[g2]*(1-fx)+nx[g3]*fx)*fy;
+        var dy=(ny[g0]*(1-fx)+ny[g1]*fx)*(1-fy)+(ny[g2]*(1-fx)+ny[g3]*fx)*fy;
+        sx=Math.min(w-1,Math.max(0,Math.round(x+dx)));sy=Math.min(h-1,Math.max(0,Math.round(y+dy)));
+      }
+      var j=(sy*w+sx)*4,R0=up[j],G0=up[j+1],B0=up[j+2],best=0,bd=1e12;
+      for(var q=0;q<k;q++){var c=cent[q],e1=R0-c[0],e2=G0-c[1],e3=B0-c[2],dd=e1*e1*.9+e2*e2*1.2+e3*e3*.7;if(dd<bd){bd=dd;best=q;}}
+      lab[y*w+x]=best;
+    }
+  }
+  // helle Schnittlinien zwischen den Farbflächen
+  var line=null,rad=Math.round(S.lines*.75*s);
+  if(S.lines>0){
+    var edge=new Uint8Array(w*h);
+    for(y=0;y<h;y++)for(x=0;x<w;x++){var p=y*w+x,v=lab[p];if((x<w-1&&lab[p+1]!==v)||(y<h-1&&lab[p+w]!==v))edge[p]=1;}
+    line=dilate(edge,w,h,rad);
+  }
+  // Pixel setzen, mit Körnung (Papier schimmert durch)
+  var img=ctx.createImageData(w,h),o=img.data,dens=S.grain*.012;
+  var inkI=ink.map(function(c){return c.map(Math.round);});
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    var p2=y*w+x,c2=(line&&line[p2])?PAPER:inkI[lab[p2]],j2=p2*4;
+    var cr=c2[0],cg=c2[1],cb=c2[2];
+    if(dens>0){
+      var hv=hash2(Math.floor(x/s),Math.floor(y/s));
+      if(hv<dens){cr=cr+(PAPER[0]-cr)*.72;cg=cg+(PAPER[1]-cg)*.72;cb=cb+(PAPER[2]-cb)*.72;}
+      else if(hv>1-dens*.2){cr*=.95;cg*=.95;cb*=.95;}
+    }
+    o[j2]=cr;o[j2+1]=cg;o[j2+2]=cb;o[j2+3]=255;
+  }
+  ctx.putImageData(img,x0,y0);
+  drawText(ctx,s,ink,seg.share);
+  return cv;
+}
+function blurRGBA(d,w,h,r){
+  var t=new Uint8ClampedArray(d.length),x,y,c,acc,n,i;
+  for(c=0;c<3;c++){
+    for(y=0;y<h;y++){acc=0;n=0;for(x=-r;x<w;x++){if(x+r<w){acc+=d[(y*w+x+r)*4+c];n++;}if(x-r-1>=0){acc-=d[(y*w+x-r-1)*4+c];n--;}if(x>=0)t[(y*w+x)*4+c]=acc/n;}}
+    for(x=0;x<w;x++){acc=0;n=0;for(y=-r;y<h;y++){if(y+r<h){acc+=t[((y+r)*w+x)*4+c];n++;}if(y-r-1>=0){acc-=t[((y-r-1)*w+x)*4+c];n--;}if(y>=0)d[(y*w+x)*4+c]=acc/n;}}
+  }
+}
+function dilate(m,w,h,r){
+  if(r<=0)return m;
+  var t=new Uint8Array(w*h),o=new Uint8Array(w*h),ps=new Int32Array(Math.max(w,h)+1),x,y;
+  for(y=0;y<h;y++){ps[0]=0;for(x=0;x<w;x++)ps[x+1]=ps[x]+m[y*w+x];for(x=0;x<w;x++)if(ps[Math.min(w,x+r+1)]-ps[Math.max(0,x-r)]>0)t[y*w+x]=1;}
+  for(x=0;x<w;x++){ps[0]=0;for(y=0;y<h;y++)ps[y+1]=ps[y]+t[y*w+x];for(y=0;y<h;y++)if(ps[Math.min(h,y+r+1)]-ps[Math.max(0,y-r)]>0)o[y*w+x]=1;}
+  return o;
+}
+
+// Titel unten links mit Farbverlauf aus dem Bild, WILDMUC rechts (wie site/posters/*.html)
+function drawText(ctx,s,ink,share){
+  // drei kräftige, nicht zu helle Farben aus dem Bild
+  var cand=ink.map(function(c,i){var mx=Math.max.apply(null,c),mn=Math.min.apply(null,c);return {c:c,sat:(mx-mn)/(mx||1),L:lum(c),a:share[i]};})
+    .filter(function(o){return o.L<205;}).sort(function(a,b){return(b.sat+b.a/(share.length?sum(share):1)*.4)-(a.sat+a.a/(share.length?sum(share):1)*.4);});
+  var cols=cand.slice(0,3).map(function(o){var c=o.c;return o.L>140?mix(c,[46,42,37],.35):c;});
+  while(cols.length<3)cols.push([58,108,135]);
+  var t=(S.title||'').trim().toUpperCase();
+  var size=26*s,sp=.2,maxW=560*s;
+  ctx.font='700 '+size+'px "Josefin Sans", sans-serif';
+  var wd=spacedWidth(ctx,t,size*sp);
+  if(wd>maxW){size=size*maxW/wd;ctx.font='700 '+size+'px "Josefin Sans", sans-serif';wd=spacedWidth(ctx,t,size*sp);}
+  var base=1029*s;
+  if(t){
+    var tc=document.createElement('canvas');tc.width=Math.ceil(wd+4*s);tc.height=Math.ceil(size*1.6);
+    var tx=tc.getContext('2d');tx.font=ctx.font;tx.textBaseline='alphabetic';
+    var gr=tx.createLinearGradient(0,0,wd,0);
+    gr.addColorStop(.12,rgb(cols[0]));gr.addColorStop(.55,rgb(cols[1]));gr.addColorStop(.9,rgb(cols[2]));
+    tx.fillStyle=gr;spacedText(tx,t,0,size*1.15,size*sp);
+    grainOut(tx,tc.width,tc.height,s,S.grain);
+    ctx.drawImage(tc,100*s,base-size*1.15);
+  }
+  var ws=13*s;ctx.font='700 '+ws+'px "Josefin Sans", sans-serif';
+  var ww=spacedWidth(ctx,'WILDMUC',ws*.3);
+  var wc=document.createElement('canvas');wc.width=Math.ceil(ww+4*s);wc.height=Math.ceil(ws*1.6);
+  var wx=wc.getContext('2d');wx.font=ctx.font;wx.fillStyle='#C9782F';spacedText(wx,'WILDMUC',0,ws*1.15,ws*.3);
+  grainOut(wx,wc.width,wc.height,s,S.grain);
+  ctx.drawImage(wc,805*s-ww,base+1*s-ws*1.15);
+}
+function sum(a){var t=0;for(var i=0;i<a.length;i++)t+=a[i];return t;}
+function rgb(c){return 'rgb('+c.map(Math.round).join(',')+')';}
+function spacedWidth(ctx,t,sp){var w=0;for(var i=0;i<t.length;i++)w+=ctx.measureText(t[i]).width+(i<t.length-1?sp:0);return w;}
+function spacedText(ctx,t,x,y,sp){for(var i=0;i<t.length;i++){ctx.fillText(t[i],x,y);x+=ctx.measureText(t[i]).width+sp;}}
+function grainOut(c,w,h,s,g){
+  if(!g)return;var r=rng(9),n=Math.round(w*h/(s*s)*g*.02);
+  c.globalCompositeOperation='destination-out';c.fillStyle='#000';
+  for(var i=0;i<n;i++)c.fillRect(Math.floor(r()*w/s)*s,Math.floor(r()*h/s)*s,s,s);
+  c.globalCompositeOperation='source-over';
+}
+
+// ---------- Vorschau ----------
+var pending=false;
+function draw(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;
+    if(!S.img){empty();return;}
+    var cv=renderPoster(1);vctx.drawImage(cv,0,0);
+  });
+}
+function empty(){
+  vctx.fillStyle='rgb('+PAPER.join(',')+')';vctx.fillRect(0,0,PW,PH);
+  vctx.fillStyle='#E4D8BF';vctx.fillRect(R.x,R.y,R.w,R.h);
+  drawText(vctx,1,[[58,108,135],[201,120,47],[94,107,47]],[1,1,1]);
+}
+
+// ---------- Foto laden ----------
+function load(src){
+  var im=new Image();
+  im.onload=function(){
+    // sehr große Fotos verkleinern (Handys liefern 12–50 MP); 2400 px reichen für die Druckdatei
+    var m=2400,sc=Math.min(1,m/Math.max(im.width,im.height));
+    var c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    c.src='u'+Date.now();
+    S.img=c;S.zoom=1;S.cx=.5;S.cy=.5;$('zoom').value=100;segCache=null;upCache=null;
+    $('drop').hidden=true;$('movehint').hidden=false;$('pdf').disabled=false;updateOrder();sync();draw();
+  };
+  im.onerror=function(){alert('Dieses Bild kann ich leider nicht öffnen. Probier ein JPG oder PNG.');};
+  im.src=src;
+}
+function fromFile(f){if(!f||!/^image\//.test(f.type))return;var u=URL.createObjectURL(f);load(u);}
+$('file').addEventListener('change',function(e){fromFile(e.target.files[0]);e.target.value='';});
+$('pick').addEventListener('click',function(){$('file').click();});
+$('demo').addEventListener('click',function(){load('../originals/volksbad.jpg');S.title='Müller’s Bath Club';$('title').value=S.title;});
+var drop=$('drop');
+['dragenter','dragover'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+document.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files[0])fromFile(e.dataTransfer.files[0]);});
+
+// ---------- Ausschnitt verschieben ----------
+var drag=null;
+view.addEventListener('pointerdown',function(e){if(!S.img)return;view.setPointerCapture(e.pointerId);view.classList.add('drag');drag={x:e.clientX,y:e.clientY,cx:S.cx,cy:S.cy};});
+view.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var c=crop(),k=view.getBoundingClientRect().width/PW;          // CSS-px pro Poster-Einheit
+  var perPx=c.cw/(R.w*k);                                         // Foto-px pro CSS-px
+  S.cx=drag.cx-(e.clientX-drag.x)*perPx/S.img.width;
+  S.cy=drag.cy-(e.clientY-drag.y)*perPx/S.img.height;
+  draw();
+});
+['pointerup','pointercancel'].forEach(function(ev){view.addEventListener(ev,function(){drag=null;view.classList.remove('drag');});});
+
+// ---------- Regler ----------
+function sync(){
+  $('o-zoom').textContent=Math.round(S.zoom*100)+'%';
+  ['colors','detail','lines','rough','grain'].forEach(function(k){$(k).value=S[k];$('o-'+k).textContent=S[k];});
+  Array.prototype.forEach.call(document.querySelectorAll('.mood'),function(b){b.setAttribute('aria-pressed',b.dataset.id===S.mood);});
+}
+['colors','detail','lines','rough','grain'].forEach(function(k){$(k).addEventListener('input',function(e){S[k]=+e.target.value;sync();draw();});});
+$('zoom').addEventListener('input',function(e){S.zoom=e.target.value/100;sync();draw();});
+$('title').addEventListener('input',function(e){S.title=e.target.value;draw();});
+$('reset').addEventListener('click',function(){for(var k in DEFAULTS)S[k]=DEFAULTS[k];S.mood='natur';sync();draw();});
+var moods=$('moods');
+MOODS.forEach(function(m){
+  var b=document.createElement('button');b.type='button';b.className='mood';b.dataset.id=m.id;
+  var sw=m.ramp||(m.id==='wildmuc'?['#3A6C87','#C4623A','#D99A3D','#5E6B2F','#F2E3B8'].map(hex):[[94,120,70],[130,160,190],[200,170,120],[90,80,70],[220,210,190]]);
+  b.innerHTML='<i>'+sw.map(function(c){return '<u style="background:'+rgb(c)+'"></u>';}).join('')+'</i>'+m.name;
+  b.addEventListener('click',function(){S.mood=m.id;sync();draw();});
+  moods.appendChild(b);
+});
+
+// ---------- Druckdatei ----------
+function fileBase(){return 'WILDMUC Eigenes Motiv '+((S.title||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Poster')+' 30x40';}
+function busy(on){$('busy').hidden=!on;}
+function printCanvas(cb){busy(true);setTimeout(function(){try{cb(renderPoster(EXPORT_SCALE));}finally{busy(false);}},40);}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);}
+// PDF mit einer JPEG-Seite, 30 × 40 cm, ohne Bibliothek
+function pdfFromJpeg(bytes,wpx,hpx){
+  var wpt=(30/2.54*72).toFixed(2),hpt=(40/2.54*72).toFixed(2),parts=[],off=[],len=0;
+  function add(x){var b=typeof x==='string'?latin(x):x;parts.push(b);len+=b.length;}
+  function latin(s){var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a;}
+  var content='q '+wpt+' 0 0 '+hpt+' 0 0 cm /Im0 Do Q';
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+wpt+' '+hpt+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream\nendobj\n');
+  off[5]=len;add('5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\nendobj\n');
+  var xref=len,x='xref\n0 6\n0000000000 65535 f \n';
+  for(var i=1;i<=5;i++)x+=('0000000000'+off[i]).slice(-10)+' 00000 n \n';
+  add(x+'trailer\n<< /Size 6 /Root 1 0 R /Info << /Title ('+fileBase().replace(/[()\\]/g,'')+') /Creator (WILDMUC Kartenmacherei) >> >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+function makePdf(done){
+  printCanvas(function(cv){
+    cv.toBlob(function(b){b.arrayBuffer().then(function(buf){done(pdfFromJpeg(new Uint8Array(buf),cv.width,cv.height));});},'image/jpeg',.93);
+  });
+}
+$('pdf').addEventListener('click',function(){makePdf(function(pdf){save(pdf,fileBase()+'.pdf');});});
+
+// ---------- Bestellen (Prototyp: Druckdatei + Mail, wie die bestehende Bestellvorlage) ----------
+function updateOrder(){$('order').disabled=!(S.img&&$('rights').checked);}
+$('rights').addEventListener('change',updateOrder);
+$('order').addEventListener('click',function(){
+  makePdf(function(pdf){
+    var name=fileBase()+'.pdf';save(pdf,name);
+    var t=(S.title||'').trim()||'ohne Titel';
+    var subject='Bestellung WILDMUC: Eigenes Motiv „'+t+'“ (Poster)';
+    var body='Hallo,\n\nich möchte mein eigenes Motiv als Poster bestellen:\n\n'+
+      'Titel: '+t+'\nFormat: Poster 30 × 40 cm, ohne Rahmen\nStückzahl: 1\nPreis: 39 €\n'+
+      'Druckdatei: '+name+' (im Anhang)\n'+
+      'Einstellungen: '+[S.mood,'Farben '+S.colors,'Details '+S.detail,'Linien '+S.lines,'rau '+S.rough,'Körnung '+S.grain].join(', ')+'\n\n'+
+      'Lieferadresse:\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\n'+
+      'Das Foto habe ich selbst gemacht oder darf es verwenden. Die Bedingungen und die Hinweise zum Widerruf auf https://wildmuc.de habe ich gelesen.\n\nViele Grüße\n';
+    $('dlgfile').textContent=name;$('dlgbody').textContent=body;
+    $('dlgmail').href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  });
+});
+$('dlgclose').addEventListener('click',function(){$('dlg').close();});
+
+// ---------- Start ----------
+sync();
+(document.fonts?document.fonts.load('700 26px "Josefin Sans"'):Promise.resolve()).then(draw,draw);
+window.__wildmuc={S:S,load:load,renderPoster:renderPoster,makePdf:makePdf};
+})();
+</script>
+</body>
+</html>
