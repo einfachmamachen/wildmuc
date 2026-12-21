@@ -40,3 +40,11 @@ an `site/motifs/` oder `site/posters/` die Bilder neu erzeugen und mit einchecke
 
     python3 tools/render-images.py            # alle
     python3 tools/render-images.py campfire   # nur ein Motiv
+
+## Eigene Motive (Werkstatt)
+
+Neue Motive aus Kundenfotos zeichnet Claude im Desktop im Format von `site/posters/*.html`. Daraus die Druckdateien:
+
+    python3 tools/render-print.py motiv.html "WILDMUC Titel" out/   # PNG 2700 x 3600 und PDF 30 x 40 cm
+
+Unter `wildmuc.de/werkstatt/` (intern, nicht verlinkt, noindex) das PNG hochladen: Wandvorschau als JPG für die Kundin und PDF für Gelato.

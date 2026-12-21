@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Werkstatt · WILDMUC</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Interne Werkstatt: fertige WILDMUC-Motive an der Wand ansehen und als Druckdatei speichern.">
+<style>
+@font-face{font-family:'Josefin Sans';font-weight:300;font-display:swap;src:url(../fonts/josefin-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(../fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:700;font-display:swap;src:url(../fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+:root{--sand:#F4ECDD;--paper:#EFE6D2;--ink:#2E2A25;--soft:#7A6F62;--terra:#C4623A;--ochre:#D99A3D;--sea:#5E8C96;--line:#DCCDB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'Josefin Sans',sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.top a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top svg{width:46px;height:31px}
+.top span{font-size:15px;letter-spacing:.36em;padding-top:3px}
+.top .proto{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);border:1px dashed var(--line);padding:5px 9px 3px}
+.head{text-align:center;padding:34px 22px 10px}
+.caps{font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.1;color:var(--terra);margin:8px 0 10px}
+.head p.lead{max-width:34em;margin:0 auto;font-size:15.5px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 70px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:44px;align-items:start}
+.stage{position:sticky;top:18px}
+.frame{position:relative}
+#view{width:100%;height:auto;display:block;background:var(--paper);box-shadow:0 22px 44px -24px rgba(40,30,20,.6),0 0 0 1px var(--line);touch-action:none;cursor:grab;border-radius:1px}
+#view.drag{cursor:grabbing}
+.drop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;border:2px dashed var(--line);background:rgba(239,230,210,.92);color:var(--soft);font-size:15px;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--terra);background:rgba(239,230,210,.98)}
+.drop[hidden]{display:none}
+.drop svg{width:56px;height:56px;color:var(--terra)}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
+.busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--sand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px 8px;border-radius:2px;pointer-events:none}
+.busy[hidden]{display:none}
+.panel h2{font-weight:400;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel h2 b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#FBF7EE;font-weight:700;font-size:11px;letter-spacing:0;padding-top:2px}
+.step{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.btn{text-decoration:none;display:inline-block;text-align:center;font:inherit;font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:11px 16px 9px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--sand)}
+.btn.main{background:var(--terra);border-color:var(--terra);color:#FBF7EE}
+.btn.main:hover,.btn.main:focus-visible{background:#A9512E;border-color:#A9512E}
+.btn:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
+.btn.main:disabled{background:var(--terra);color:#FBF7EE}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{font:inherit;font-size:14px;background:none;border:0;border-bottom:1px solid var(--terra);padding:0 0 1px;cursor:pointer;color:var(--ink)}
+.ctl{display:grid;grid-template-columns:7.2em 1fr 2.2em;align-items:center;gap:12px;margin:0 0 10px;font-size:14.5px}
+.ctl output{text-align:right;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--terra);margin-top:-8px;border:2px solid var(--sand);box-shadow:0 0 0 1px var(--terra)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--terra);border:2px solid var(--sand);box-shadow:0 0 0 1px var(--terra)}
+input[type=range]:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.mood{font:inherit;font-size:12.5px;letter-spacing:.06em;background:none;border:1px solid var(--line);border-radius:2px;padding:8px 4px 6px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px}
+.mood i{display:flex;width:100%;height:10px}
+.mood i u{flex:1}
+.mood[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
+.txt{width:100%;font:inherit;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;padding:11px 12px 8px;border:1px solid var(--line);background:#FBF7EE;color:var(--ink);border-radius:2px}
+.txt:focus{outline:2px solid var(--terra);outline-offset:1px}
+.small{font-size:13px;color:var(--soft);margin:8px 0 0}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
+.price .amt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:34px;color:var(--terra);line-height:1}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:0 0 14px}
+.check input{margin-top:3px;accent-color:var(--terra)}
+.actions{display:grid;gap:10px}
+.actions .btn{width:100%}
+dialog{max-width:520px;width:calc(100% - 32px);border:0;border-radius:3px;background:var(--sand);color:var(--ink);padding:28px 26px 22px;box-shadow:0 30px 60px -20px rgba(40,30,20,.6)}
+dialog::backdrop{background:rgba(46,42,37,.55)}
+dialog h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:30px;color:var(--terra);margin:0 0 10px;line-height:1.1}
+dialog ol{padding-left:1.2em;margin:10px 0 16px;font-size:14.5px}
+dialog ol li{margin:0 0 6px}
+dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;border:1px solid var(--line);padding:12px;max-height:190px;overflow:auto;margin:0 0 14px}
+.room{position:relative;margin:0 0 4px}
+#room{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+.room .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--soft);background:rgba(244,236,221,.7)}
+.room .ph[hidden]{display:none}
+.note{font-size:12.5px;color:var(--soft);border-left:2px solid var(--ochre);padding:2px 0 2px 10px;margin:14px 0}
+@media (max-width:860px){.grid{grid-template-columns:1fr;gap:28px}.stage{position:static}h1{font-size:34px}}
+.wall{position:relative}
+.wall canvas{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 22px 44px -24px rgba(40,30,20,.6),0 0 0 1px var(--line)}
+.wall .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:15px;color:var(--soft);background:rgba(244,236,221,.75)}
+.wall .ph[hidden]{display:none}
+.thumb{display:flex;gap:14px;align-items:center;margin-top:14px}
+.thumb img{width:84px;height:112px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.thumb p{margin:0;font-size:13.5px;color:var(--soft)}
+.warn{color:var(--terra)!important}
+select.txt{font-weight:400;letter-spacing:.04em;text-transform:none}
+.how{background:#FBF7EE;border:1px solid var(--line);padding:16px 18px;font-size:14.5px}
+.how ol{margin:8px 0 0;padding-left:1.2em}.how li{margin:0 0 5px}
+.how code{font-size:13px;background:var(--sand);padding:1px 5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../" aria-label="Zur Startseite von WILDMUC"><svg viewBox="0 0 60 40" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M16,26 A14,14 0 0 1 44,26 Z" fill="#D99A3D" stroke="#C4623A" stroke-width="2"></path><path d="M30,7 L30,3 M17,13 L14,10 M43,13 L46,10" stroke="#C4623A" stroke-width="2"></path><path d="M4,30 C12,24 18,36 26,30 S40,24 48,30 S54,34 57,31" stroke="#5E8C96" stroke-width="2.5"></path><path d="M10,37 C17,33 22,40 29,36 S41,33 48,37" stroke="#C4623A" stroke-width="1.6"></path></g></svg><span>WILDMUC</span></a>
+  <span class="proto">Intern</span>
+</header>
+
+<section class="head">
+  <p class="caps">Werkstatt</p>
+  <h1>Motiv an die Wand</h1>
+  <p class="lead">Fertiges Motiv hochladen, an der Wand ansehen, Vorschau für die Kundin speichern und die Druckdatei für Gelato holen.</p>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="stage">
+      <div class="wall">
+        <canvas id="room" width="1800" height="1200" aria-label="Das Motiv im Holzrahmen an der Wand"></canvas>
+        <div class="ph" id="roomph">Lade rechts ein Motiv hoch<br>oder nimm eins der bestehenden Poster.</div>
+      </div>
+      <p class="hint">Holzrahmen nur zur Ansicht.</p>
+    </div>
+
+    <div class="panel">
+      <div class="step">
+        <h2><b>1</b>Motiv</h2>
+        <div class="row">
+          <button type="button" class="btn" id="pick">Motiv hochladen</button>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <p class="small">PNG oder JPG im Hochformat 3 : 4, am besten 2700 × 3600 px. Du kannst die Datei auch auf die Wand ziehen.</p>
+        <label class="small" for="existing" style="display:block;margin-top:14px">Oder ein bestehendes Poster zum Vergleich:</label>
+        <select class="txt" id="existing" style="margin-top:6px"><option value="">Bestehendes Poster wählen …</option></select>
+        <div class="thumb" id="thumb" hidden><img id="thumbimg" alt=""><p id="info"></p></div>
+      </div>
+
+      <div class="step">
+        <h2><b>2</b>Name</h2>
+        <input class="txt" id="name" maxlength="40" value="Eigenes Motiv" aria-label="Name für die Dateien" style="font-weight:400;letter-spacing:.04em;text-transform:none">
+        <p class="small">Für die Dateinamen, zum Beispiel der Titel oder der Name der Kundin.</p>
+      </div>
+
+      <div class="step">
+        <h2><b>3</b>Speichern</h2>
+        <div class="actions">
+          <button type="button" class="btn" id="savewall" disabled>Wandbild speichern (JPG)</button>
+          <button type="button" class="btn main" id="savepdf" disabled>Druckdatei 30 × 40 cm (PDF)</button>
+        </div>
+        <p class="small">Das Wandbild kannst du der Kundin als Vorschau schicken. Die Druckdatei geht an Gelato.</p>
+      </div>
+
+      <div class="step">
+        <div class="how">
+          <strong>So entsteht ein neues Motiv</strong>
+          <ol>
+            <li>Im Claude-Desktop das Foto in den Chat legen und schreiben: <code>Zeichne daraus ein WILDMUC-Motiv, Titel …</code></li>
+            <li>Claude zeichnet es im Format der Poster und gibt dir die Datei <code>… 30x40.png</code>.</li>
+            <li>Die Datei hier hochladen.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var PAPER=[239,230,210],S={img:null,name:'Eigenes Motiv'};
+var POSTERS=[['fair','Griaß di Minga'],['tiny','Isar Beach House'],['river','Isar Breath'],['reeds','Isar Garden'],['campfire','Brezn on fire'],['trails','Isar Trails'],['boat','Isar River Ride'],['wave','No Sea No Problem'],['volksbad','Müller’s Bath Club'],['dom','Zwiebl’samkeit'],['hearts','I mog di'],['dusk','Carry on, Minga'],['onward','From Sunrise to Sunset'],['tower','Minga ist bunt'],['bavaria','Welcome to Bavaria']];
+
+// ---------- Wandvorschau: Szene von /b2b/ (Holzrahmen), Poster mit Licht und Schatten der Szene ----------
+var SC={x:0,y:0,w:900,h:600,poster:[317.8,149.9,198.3,264.3],mat:[278.5,110.5,277.8,343.4]};
+var room=$('room'),rctx=room.getContext('2d'),scene=null,light=null,RS=room.width/SC.w;
+(function(){var i=new Image();i.onload=function(){scene=i;
+  // leeres Passepartout der Szene als Licht-Karte
+  var m=SC.mat,x=Math.floor(m[0])-1,y=Math.floor(m[1])-1,w=Math.ceil(m[2])+3,h=Math.ceil(m[3])+3;
+  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(i,-x,-y);
+  var d=g.getImageData(0,0,w,h),p=d.data,lum=[];for(var k=0;k<p.length;k+=16)lum.push(Math.max(p[k],p[k+1],p[k+2]));
+  lum.sort(function(a,b){return a-b;});var gn=Math.min(1.45,250/Math.max(1,lum[Math.floor(lum.length*.95)]));
+  for(k=0;k<p.length;k+=4){p[k]=Math.min(255,p[k]*gn);p[k+1]=Math.min(255,p[k+1]*gn);p[k+2]=Math.min(255,p[k+2]*gn);}
+  g.putImageData(d,0,0);light={c:c,x:x,y:y};drawRoom();};i.src='../b2b/scene.jpg';})();
+function drawRoom(){
+  if(!scene)return;
+  rctx.setTransform(1,0,0,1,0,0);rctx.globalCompositeOperation='source-over';
+  rctx.drawImage(scene,SC.x,SC.y,SC.w,SC.h,0,0,room.width,room.height);rctx.setTransform(RS,0,0,RS,0,0);
+  $('roomph').hidden=!!S.img;
+  if(!S.img)return;
+  var m=SC.mat,p=SC.poster;
+  rctx.fillStyle='rgb('+PAPER.join(',')+')';rctx.fillRect(m[0]-.5,m[1]-.5,m[2]+1,m[3]+1);
+  rctx.imageSmoothingQuality='high';rctx.drawImage(S.img,p[0],p[1],p[2],p[3]);
+  rctx.save();rctx.beginPath();rctx.rect(m[0]-.5,m[1]-.5,m[2]+1,m[3]+1);rctx.clip();
+  rctx.globalCompositeOperation='multiply';rctx.drawImage(light.c,light.x,light.y);rctx.restore();
+  rctx.globalCompositeOperation='source-over';
+}
+
+
+function pdfFromJpeg(bytes,wpx,hpx){
+  var wpt=(30/2.54*72).toFixed(2),hpt=(40/2.54*72).toFixed(2),parts=[],off=[],len=0;
+  function add(x){var b=typeof x==='string'?latin(x):x;parts.push(b);len+=b.length;}
+  function latin(s){var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a;}
+  var content='q '+wpt+' 0 0 '+hpt+' 0 0 cm /Im0 Do Q';
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  off[1]=len;add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  off[2]=len;add('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  off[3]=len;add('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+wpt+' '+hpt+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream\nendobj\n');
+  off[5]=len;add('5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\nendobj\n');
+  var xref=len,x='xref\n0 6\n0000000000 65535 f \n';
+  for(var i=1;i<=5;i++)x+=('0000000000'+off[i]).slice(-10)+' 00000 n \n';
+  add(x+'trailer\n<< /Size 6 /Root 1 0 R /Info << /Title ('+fileBase().replace(/[()\\]/g,'')+') /Creator (WILDMUC) >> >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+function fileBase(){return 'WILDMUC '+((S.name||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Motiv')+' 30x40';}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);}
+
+function use(img,label){
+  // Hochformat 3 : 4 erzwingen: mittig zuschneiden, falls das Seitenverhältnis abweicht
+  var w=img.naturalWidth,h=img.naturalHeight,cw=w,ch=h;
+  if(Math.abs(w/h-.75)>.005){if(w/h>.75){cw=Math.round(h*.75);}else{ch=Math.round(w/.75);}}
+  var c=document.createElement('canvas');c.width=cw;c.height=ch;
+  c.getContext('2d').drawImage(img,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cw,ch);
+  S.img=c;
+  $('thumbimg').src=img.src;$('thumb').hidden=false;
+  var dpi=Math.round(cw/(30/2.54)),info=$('info');
+  info.textContent=label+' · '+cw+' × '+ch+' px · rund '+dpi+' dpi auf 30 × 40 cm'+(cw!==w||ch!==h?' · auf 3 : 4 zugeschnitten':'')+(dpi<150?' · zu klein für einen guten Druck':'');
+  info.className=dpi<150?'warn':'';
+  $('savewall').disabled=false;$('savepdf').disabled=false;
+  drawRoom();
+}
+function loadSrc(src,label){var i=new Image();i.onload=function(){use(i,label);};i.onerror=function(){$('info').textContent='Diese Datei kann ich nicht öffnen. Bitte PNG oder JPG.';$('thumb').hidden=false;};i.src=src;}
+function fromFile(f){if(!f||!/^image\//.test(f.type))return;loadSrc(URL.createObjectURL(f),f.name);
+  var n=f.name.replace(/\.[^.]+$/,'').replace(/^WILDMUC\s*/i,'').replace(/\s*30x40$/i,'').trim();if(n){S.name=n;$('name').value=n;}}
+$('pick').addEventListener('click',function(){$('file').click();});
+$('file').addEventListener('change',function(e){fromFile(e.target.files[0]);e.target.value='';});
+['dragenter','dragover'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();});});
+document.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files[0])fromFile(e.dataTransfer.files[0]);});
+var sel=$('existing');
+POSTERS.forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];sel.appendChild(o);});
+sel.addEventListener('change',function(){var p=POSTERS.filter(function(x){return x[0]===sel.value;})[0];if(!p)return;S.name=p[1];$('name').value=p[1];loadSrc('../img/poster/'+p[0]+'.webp',p[1]);});
+$('name').addEventListener('input',function(e){S.name=e.target.value;});
+
+$('savewall').addEventListener('click',function(){room.toBlob(function(b){save(b,'WILDMUC '+(S.name||'Motiv')+' an der Wand.jpg');},'image/jpeg',.9);});
+$('savepdf').addEventListener('click',function(){
+  var c=S.img;
+  c.toBlob(function(b){b.arrayBuffer().then(function(buf){save(pdfFromJpeg(new Uint8Array(buf),c.width,c.height),fileBase()+'.pdf');});},'image/jpeg',.95);
+});
+})();
+</script>
+</body>
+</html>
