@@ -41,7 +41,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:
 .panel h2 b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#FBF7EE;font-weight:700;font-size:11px;letter-spacing:0;padding-top:2px}
 .step{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
 .step:last-child{border-bottom:0}
-.btn{font:inherit;font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:11px 16px 9px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn{text-decoration:none;display:inline-block;text-align:center;font:inherit;font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);padding:11px 16px 9px;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--sand)}
 .btn.main{background:var(--terra);border-color:var(--terra);color:#FBF7EE}
 .btn.main:hover,.btn.main:focus-visible{background:#A9512E;border-color:#A9512E}
@@ -77,6 +77,10 @@ dialog h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-
 dialog ol{padding-left:1.2em;margin:10px 0 16px;font-size:14.5px}
 dialog ol li{margin:0 0 6px}
 dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;border:1px solid var(--line);padding:12px;max-height:190px;overflow:auto;margin:0 0 14px}
+.room{position:relative;margin:0 0 4px}
+#room{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+.room .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--soft);background:rgba(244,236,221,.7)}
+.room .ph[hidden]{display:none}
 .note{font-size:12.5px;color:var(--soft);border-left:2px solid var(--ochre);padding:2px 0 2px 10px;margin:14px 0}
 @media (max-width:860px){.grid{grid-template-columns:1fr;gap:28px}.stage{position:static}h1{font-size:34px}}
 </style>
@@ -138,11 +142,17 @@ dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;b
       </div>
 
       <div class="step">
-        <h2><b>4</b>Mitnehmen</h2>
-        <div class="price"><span>Poster 30 × 40 cm, gedruckt und zugeschickt</span><span class="amt">39 €</span></div>
+        <h2><b>4</b>So hängt es bei dir</h2>
+        <div class="room"><canvas id="room" width="900" height="600" aria-label="Vorschau: dein Poster im Holzrahmen an der Wand"></canvas><div class="ph" id="roomph">Erst ein Foto wählen</div></div>
+        <p class="small">Holzrahmen nur zur Ansicht, er ist nicht im Lieferumfang.</p>
+      </div>
+
+      <div class="step">
+        <h2><b>5</b>Bestellen</h2>
+        <div class="price"><span>Poster 30 × 40 cm, gedruckt und zugeschickt, Versand inklusive</span><span class="amt">39 €</span></div>
         <label class="check"><input type="checkbox" id="rights"> <span>Das Foto habe ich selbst gemacht oder darf es verwenden. Erkennbare Personen sind einverstanden.</span></label>
         <div class="actions">
-          <button type="button" class="btn main" id="order" disabled>Als Poster bestellen</button>
+          <button type="button" class="btn main" id="order" disabled>Per E-Mail bestellen</button>
           <button type="button" class="btn" id="pdf" disabled>PDF zum Selbstdrucken</button>
         </div>
         <p class="small">Das PDF hat 30 × 40 cm und druckt auch verkleinert auf A4. Nur für den privaten Gebrauch.</p>
@@ -153,15 +163,15 @@ dialog pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#FBF7EE;b
 
 <dialog id="dlg">
   <h3>Fast geschafft</h3>
-  <p style="margin:0;font-size:15px">So kommt dein Poster zu dir:</p>
   <ol>
-    <li>Die Druckdatei ist gerade auf deinem Gerät gespeichert worden: <strong id="dlgfile"></strong></li>
-    <li>Schick die Bestell-Mail unten ab und <strong>häng die Druckdatei an</strong>.</li>
-    <li>Du bekommst eine Rechnung. Sobald sie bezahlt ist, geht dein Poster in den Druck.</li>
+    <li>Deine Druckdatei ist gespeichert: <strong id="dlgfile"></strong></li>
+    <li>Schick die Mail an <strong id="dlgto"></strong> und <strong>häng die Druckdatei an</strong>. Lieferadresse eintragen nicht vergessen.</li>
+    <li>Du bekommst eine Rechnung. Ist sie bezahlt, geht dein Poster in den Druck.</li>
   </ol>
   <pre id="dlgbody"></pre>
   <div class="row">
-    <a class="btn main" id="dlgmail" href="#">Bestell-Mail öffnen</a>
+    <a class="btn main" id="dlgmail" href="#">Mail öffnen</a>
+    <button type="button" class="btn" id="dlgcopy">Text kopieren</button>
     <button type="button" class="btn" id="dlgclose">Schließen</button>
   </div>
   <p class="note">Prototyp: Später läuft das direkt hier auf der Seite, mit Bezahlung und automatischem Druckauftrag bei Gelato.</p>
@@ -443,13 +453,38 @@ function grainOut(c,w,h,s,g){
   c.globalCompositeOperation='source-over';
 }
 
+// ---------- Wandvorschau: Szene von /b2b/ (Holzrahmen), Poster mit Licht und Schatten der Szene ----------
+var SC={x:0,y:0,w:900,h:600,poster:[317.8,149.9,198.3,264.3],mat:[278.5,110.5,277.8,343.4]};
+var room=$('room'),rctx=room.getContext('2d'),scene=null,light=null;
+(function(){var i=new Image();i.onload=function(){scene=i;
+  // leeres Passepartout der Szene als Licht-Karte
+  var m=SC.mat,x=Math.floor(m[0])-1,y=Math.floor(m[1])-1,w=Math.ceil(m[2])+3,h=Math.ceil(m[3])+3;
+  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(i,-x,-y);
+  var d=g.getImageData(0,0,w,h),p=d.data,lum=[];for(var k=0;k<p.length;k+=16)lum.push(Math.max(p[k],p[k+1],p[k+2]));
+  lum.sort(function(a,b){return a-b;});var gn=Math.min(1.45,250/Math.max(1,lum[Math.floor(lum.length*.95)]));
+  for(k=0;k<p.length;k+=4){p[k]=Math.min(255,p[k]*gn);p[k+1]=Math.min(255,p[k+1]*gn);p[k+2]=Math.min(255,p[k+2]*gn);}
+  g.putImageData(d,0,0);light={c:c,x:x,y:y};drawRoom();};i.src='../b2b/scene.jpg';})();
+function drawRoom(){
+  if(!scene)return;
+  rctx.globalCompositeOperation='source-over';
+  rctx.drawImage(scene,SC.x,SC.y,SC.w,SC.h,0,0,room.width,room.height);
+  $('roomph').hidden=!!S.img;
+  if(!S.img)return;
+  var m=SC.mat,p=SC.poster;
+  rctx.fillStyle='rgb('+PAPER.join(',')+')';rctx.fillRect(m[0]-.5,m[1]-.5,m[2]+1,m[3]+1);
+  rctx.imageSmoothingQuality='high';rctx.drawImage(view,p[0],p[1],p[2],p[3]);
+  rctx.save();rctx.beginPath();rctx.rect(m[0]-.5,m[1]-.5,m[2]+1,m[3]+1);rctx.clip();
+  rctx.globalCompositeOperation='multiply';rctx.drawImage(light.c,light.x,light.y);rctx.restore();
+  rctx.globalCompositeOperation='source-over';
+}
+
 // ---------- Vorschau ----------
 var pending=false;
 function draw(){
   if(pending)return;pending=true;
   requestAnimationFrame(function(){pending=false;
     if(!S.img){empty();return;}
-    var cv=renderPoster(1);vctx.drawImage(cv,0,0);
+    var cv=renderPoster(1);vctx.drawImage(cv,0,0);drawRoom();
   });
 }
 function empty(){
@@ -557,12 +592,17 @@ $('order').addEventListener('click',function(){
       'Einstellungen: '+[S.mood,'Farben '+S.colors,'Details '+S.detail,'Linien '+S.lines,'rau '+S.rough,'Körnung '+S.grain].join(', ')+'\n\n'+
       'Lieferadresse:\nName: \nStraße und Hausnummer: \nPLZ und Ort: \n\n'+
       'Das Foto habe ich selbst gemacht oder darf es verwenden. Die Bedingungen und die Hinweise zum Widerruf auf https://wildmuc.de habe ich gelesen.\n\nViele Grüße\n';
-    $('dlgfile').textContent=name;$('dlgbody').textContent=body;
+    $('dlgfile').textContent=name;$('dlgto').textContent=ORDER_MAIL;$('dlgcopy').textContent='Text kopieren';$('dlgbody').textContent=body;
     $('dlgmail').href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+    setTimeout(function(){location.href=$('dlgmail').href;},600);
   });
 });
 $('dlgclose').addEventListener('click',function(){$('dlg').close();});
+$('dlgcopy').addEventListener('click',function(){
+  var t=$('dlgbody').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('dlgcopy').textContent='Kopiert';},function(){var r=document.createRange();r.selectNodeContents($('dlgbody'));var g=getSelection();g.removeAllRanges();g.addRange(r);});
+});
 
 // ---------- Start ----------
 sync();
