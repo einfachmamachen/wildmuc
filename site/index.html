@@ -626,6 +626,8 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       <p>Wenn du als Verbraucherin oder Verbraucher bestellst, kannst du den Kauf innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt an dem Tag, an dem du die Ware erhalten hast. Das gilt auch für Poster, die erst auf deine Bestellung gedruckt werden.</p>
       <p>Dafür genügt eine eindeutige Nachricht an Wildmuc, Inhaberin Nicole Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a>, zum Beispiel per E-Mail oder Brief. Du kannst dafür das Muster unten verwenden, musst es aber nicht. Schick die Ware dann innerhalb von 14 Tagen zurück. <strong>Die Kosten der Rücksendung trägst du selbst.</strong></p>
       <p>Ich erstatte dir den Kaufpreis einschließlich der Kosten für den Standardversand innerhalb von 14 Tagen nach deinem Widerruf.</p>
+      <p>Du kannst auch online widerrufen: über „Vertrag widerrufen“, hier und ganz unten auf dieser Seite.</p>
+      <p><a class="btn alt wdrgo" href="#vertrag-widerrufen">Vertrag widerrufen</a></p>
       <p><strong>Muster-Widerrufsformular</strong><br>(Wenn du den Vertrag widerrufen willst, fülle bitte dieses Formular aus und sende es zurück.)</p>
       <p>An Wildmuc, Inhaberin Nicole Breyer, c/o Impact Hub Munich, Gotzinger Straße 8, 81371 München, servus@wildmuc.de:</p>
       <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br>Bestellt am (*) / erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum</p>
@@ -666,7 +668,7 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
 <footer class="foot">
   <svg class="wave" viewBox="0 0 120 12" aria-hidden="true" style="margin:0 auto 22px"><path d="M2,6 C12,0 20,12 30,6 S50,0 60,6 S80,12 90,6 S110,0 118,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
   <p class="wish"><span class="hand" data-en="Wishing for a special motif?">Du wünschst dir ein spezielles Motiv?</span><br><span data-en="Write to me:">Schreib mir:</span> <a class="maplink" href="mailto:servus@wildmuc.de">servus@wildmuc.de</a></p>
-  <p class="footlinks"><a href="#ablauf" data-en="How to order">So bestellst du</a><a href="#bedingungen" data-en="Terms">Bedingungen</a><a href="#widerruf" data-en="Withdrawal">Widerruf</a><a href="#datenschutz" data-en="Privacy">Datenschutz</a><a href="#impressum" data-en="Legal notice">Impressum</a><a href="b2b/" data-en="For cafés &amp; shops">Für Cafés &amp; Läden</a></p>
+  <p class="footlinks"><a href="#ablauf" data-en="How to order">So bestellst du</a><a href="#bedingungen" data-en="Terms">Bedingungen</a><a href="#widerruf" data-en="Withdrawal">Widerruf</a><a class="wdrgo" href="#vertrag-widerrufen" data-en="Withdraw from contract">Vertrag widerrufen</a><a href="#datenschutz" data-en="Privacy">Datenschutz</a><a href="#impressum" data-en="Legal notice">Impressum</a><a href="b2b/" data-en="For cafés &amp; shops">Für Cafés &amp; Läden</a></p>
 </footer>
 
 <style>
@@ -721,6 +723,42 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
       <button type="button" class="cls" id="tplclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span data-en="Close">Schließen</span></button>
     </div>
     <p class="terms" data-en="Your order is subject to the &lt;a href=&quot;#bedingungen&quot;&gt;terms&lt;/a&gt;, the &lt;a href=&quot;#widerruf&quot;&gt;right of withdrawal&lt;/a&gt; and the &lt;a href=&quot;#datenschutz&quot;&gt;privacy&lt;/a&gt; notes (in German). Posters are printed and shipped by the print provider Gelato; I pass your delivery address on to them for this.">Für deine Bestellung gelten die <a href="#bedingungen">Bedingungen</a>, das <a href="#widerruf">Widerrufsrecht</a> und die Hinweise zum <a href="#datenschutz">Datenschutz</a>. Poster druckt und verschickt der Druckdienstleister Gelato; dafür gebe ich deine Lieferadresse an ihn weiter.</p>
+  </div>
+</dialog>
+
+<style>
+.tpl .wf{margin:0}
+.tpl .fld{display:block;margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--soft)}
+.tpl .fld input,.tpl .fld textarea{display:block;box-sizing:border-box;width:100%;margin:4px 0 0;padding:10px 12px;background:#FFFEFB;border:1px solid var(--line);border-radius:0;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);resize:vertical}
+.tpl .fld input:focus-visible,.tpl .fld textarea:focus-visible{outline:2px solid var(--terra);outline-offset:1px}
+.tpl [hidden]{display:none}
+@media (max-width:560px){.tpl .wf,.tpl .wdone{flex:1 1 auto;min-height:0;overflow:auto}}
+</style>
+<dialog class="tpl" id="wdr" aria-labelledby="wdrh">
+  <div class="in">
+    <button type="button" class="xbtn" id="wdrx" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+    <div class="hd"><h3>WILDMUC</h3></div>
+    <form class="wf" id="wdrform">
+      <p class="trust" data-en="&lt;span class=&quot;hand&quot; id=&quot;wdrh&quot;&gt;Withdraw from contract&lt;/span&gt;Fill in the three fields. “Confirm withdrawal” opens your email app with the finished declaration. Your withdrawal is made once you send that email. I will confirm receipt by email."><span class="hand" id="wdrh">Vertrag widerrufen</span>Füll die drei Felder aus. „Widerruf bestätigen“ öffnet dein E-Mail-Programm mit der fertigen Erklärung. Erklärt ist der Widerruf, sobald du diese E-Mail abschickst. Den Eingang bestätige ich dir per E-Mail.</p>
+      <label class="fld"><span data-en="Your name">Dein Name</span><input type="text" id="wdrname" autocomplete="name" required></label>
+      <label class="fld"><span data-en="Which order? (items and order date, or “the whole order”)">Welche Bestellung? (Ware und Bestelldatum, oder „die ganze Bestellung“)</span><textarea id="wdrwhat" rows="3" required></textarea></label>
+      <label class="fld"><span data-en="Email address for the confirmation of receipt">E-Mail-Adresse für die Eingangsbestätigung</span><input type="email" id="wdrmail" autocomplete="email" required></label>
+      <div class="acts">
+        <button type="submit" class="btn" data-en="Confirm withdrawal">Widerruf bestätigen</button>
+        <button type="button" class="cls wdrclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span data-en="Close">Schließen</span></button>
+      </div>
+      <p class="terms" data-en="Nothing is stored or sent by this page. Details on the &lt;a href=&quot;#widerruf&quot;&gt;right of withdrawal&lt;/a&gt; (in German).">Diese Seite speichert und überträgt dabei nichts. Alles zum <a href="#widerruf">Widerrufsrecht</a>.</p>
+    </form>
+    <div class="wdone" id="wdrdone" hidden>
+      <p class="trust" data-en="&lt;span class=&quot;hand&quot;&gt;Now send the email&lt;/span&gt;Your email app should have opened. Your withdrawal is made once you send this email. If nothing opened: copy the text and send it to servus@wildmuc.de."><span class="hand">Jetzt die E-Mail abschicken</span>Dein E-Mail-Programm sollte sich geöffnet haben. Erklärt ist der Widerruf, sobald du diese E-Mail abschickst. Hat sich nichts geöffnet: Text kopieren und an servus@wildmuc.de schicken.</p>
+      <p class="to"><span data-en="To:">An:</span> servus@wildmuc.de<br><span data-en="Subject:">Betreff:</span> <span id="wdrsub"></span></p>
+      <pre id="wdrbody"></pre>
+      <div class="acts">
+        <a class="btn" id="wdrmailto" href="#" data-en="Open email">E-Mail öffnen</a>
+        <button type="button" class="lnk" id="wdrcopy">Text kopieren</button>
+        <button type="button" class="cls wdrclose"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span data-en="Close">Schließen</span></button>
+      </div>
+    </div>
   </div>
 </dialog>
 
@@ -1041,6 +1079,46 @@ body[data-wall="grau"] .wall{--w1:#CFCFCC;--w2:#C4C4C0;--f1:#ADABA6;--f2:#A5A39E
     var w=bt.getAttribute('data-wall');document.body.setAttribute('data-wall',w);
     Array.prototype.forEach.call(document.querySelectorAll('.walls button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-wall')===w?'true':'false');});
   });
+  // Vertrag widerrufen: kleines Formular, das die fertige Widerrufserklärung als E-Mail öffnet. Gespeichert oder übertragen wird von der Seite nichts.
+  (function(){
+    var w=document.getElementById('wdr'),form=document.getElementById('wdrform'),done=document.getElementById('wdrdone'),copy=document.getElementById('wdrcopy');
+    function open(){
+      if(dlg.open){dlg.close();}
+      form.hidden=false;done.hidden=true;copy.textContent=T('Text kopieren','Copy text');
+      if(w.open){return;}
+      if(w.showModal){w.showModal();}else{w.setAttribute('open','');}
+    }
+    function shut(){if(w.close){w.close();}else{w.removeAttribute('open');}}
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest('.wdrgo');
+      if(a){ev.preventDefault();open();return;}
+      if(ev.target.closest('.wdrclose')||ev.target.closest('#wdrx')||ev.target===w){shut();return;}
+      if(w.open&&ev.target.closest('#wdr a[href^="#"]')){shut();}
+    });
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var name=document.getElementById('wdrname').value.trim(),what=document.getElementById('wdrwhat').value.trim(),mail=document.getElementById('wdrmail').value.trim();
+      var day=new Date().toLocaleDateString(LANG==='en'?'en-GB':'de-DE');
+      var subject=T('Widerruf WILDMUC','WILDMUC withdrawal');
+      var body=LANG==='en'?('Hello,\n\nI hereby withdraw from my contract for the purchase of the following goods:\n\n'+what+'\n\nName: '+name+'\nEmail for the confirmation of receipt: '+mail+'\nDate: '+day+'\n\nBest regards\n'+name+'\n'):
+        ('Hallo,\n\nhiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Waren:\n\n'+what+'\n\nName: '+name+'\nE-Mail für die Eingangsbestätigung: '+mail+'\nDatum: '+day+'\n\nViele Grüße\n'+name+'\n');
+      var href='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      document.getElementById('wdrsub').textContent=subject;
+      document.getElementById('wdrbody').textContent=body;
+      document.getElementById('wdrmailto').href=href;
+      form.hidden=true;done.hidden=false;
+      location.href=href;
+    });
+    copy.addEventListener('click',function(){
+      var txt=T('Betreff: ','Subject: ')+document.getElementById('wdrsub').textContent+'\n\n'+document.getElementById('wdrbody').textContent;
+      function fin(ok){copy.textContent=ok?T('Kopiert','Copied'):T('Bitte Text markieren und kopieren','Please select and copy the text');}
+      try{navigator.clipboard.writeText(txt).then(function(){fin(true);},function(){fin(false);});}catch(e){fin(false);}
+    });
+    langHooks.push(function(){copy.textContent=T('Text kopieren','Copy text');});
+    // wildmuc.de/#vertrag-widerrufen öffnet das Formular direkt.
+    function byHash(){if(location.hash==='#vertrag-widerrufen'){open();}}
+    window.addEventListener('hashchange',byHash);byHash();
+  })();
   // Sprunglinks innerhalb der Seite: Abschnitt öffnen und hinscrollen
   document.addEventListener('click',function(ev){
     var a=ev.target.closest('a[href^="#"]');if(!a){return;}
